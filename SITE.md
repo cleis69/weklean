@@ -104,7 +104,7 @@ Le 4 décembre 2026, comparaison avec bekleen.net : repris le champ « Société
 
 - **WhatsApp** : vérifier que le 07 65 75 62 00 a bien un compte WhatsApp (sinon, les boutons WhatsApp ne mènent nulle part).
 - **Tarifs des simulateurs** (`TARIFS`) : calés sur le marché, mais pas encore sur vos coûts ni sur les prix déjà facturés à vos conciergeries. La ligne « Soit, TVA comprise » suppose une TVA à 20 % (`tva` : 0 la retire si la société n’en facture pas).
-- **Nom** : **We Klean** (en deux mots depuis le 7 décembre), choisi le 6 décembre 2026 (We Klean avant, le 4). Recherche INPI pas faite. Vu le 4 décembre : une société de ménage WEKLEAN existe déjà dans le Val-de-Marne, plusieurs sociétés « WE CLEAN » aussi (dont trois dans le Rhône), et weklean.com est pris.
+- **Nom** : **We Klean** (en deux mots depuis le 7 décembre), choisi le 6 décembre 2026 (Queen Klean avant, le 4). Recherche INPI pas faite. Vu le 4 décembre : une société de ménage WEKLEAN existe déjà dans le Val-de-Marne, plusieurs sociétés « WE CLEAN » aussi (dont trois dans le Rhône), et weklean.com est pris.
 - **Ancien nom écarté** : une entreprise de nettoyage « Oui Clean » (ouiclean.fr, Lyon 3e et Bron) existe déjà, dans le même métier, et a déposé la marque « oui clean la qualité d’un service responsable » (INPI n° 4091104, 2014, renouvelée, classes 37 et 44). Deux autres marques proches existent en classe 37 : « OuiClean » (n° 4672343, 2020) et « Ouïe Clean » (n° 4398303, 2017). D’où le changement de nom.
 - **E-mail et Instagram** : encore à l’ancien nom (`contact@ms-vdk.fr`, `madame.vdk`).
 - **Raison sociale** : B FIND IMMO (mentions légales). Forme juridique, capital, RCS, TVA et directeur de la publication restent à compléter.
