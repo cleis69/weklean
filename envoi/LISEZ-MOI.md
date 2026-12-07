@@ -13,7 +13,7 @@ Tant que `ENVOI_API` est vide dans `outils/build.py`, la fenêtre de l’offre e
 ## Où on en est (4 décembre 2026)
 
 - ✅ Le service est en ligne sur le compte Cloudflare de contact@ultravisionagency.com : `https://ouiklean-envoi.winter-bonus-4740.workers.dev`. Il est **inactif** : pas encore de clé Brevo, et le site n’y est pas encore branché.
-- ⏳ Choix faits : un **compte Brevo neuf, propre à WeKlean**, et une **adresse d’envoi sur le domaine WeKlean**. Ni le domaine ni les adresses n’existent encore.
+- ⏳ Choix faits : un **compte Brevo neuf, propre à We Klean**, et une **adresse d’envoi sur le domaine We Klean**. Ni le domaine ni les adresses n’existent encore.
 - Le jour où le domaine et l’adresse existent :
   1. Brevo : étapes 1, 2 et 5 ci-dessous (compte, domaine authentifié, clé API).
   2. `wrangler.toml` : mettre la nouvelle adresse dans `EXPEDITEUR` et `DESTINATAIRE`.

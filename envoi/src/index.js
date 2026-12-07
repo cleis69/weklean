@@ -1,4 +1,4 @@
-// WeKlean — le service d'envoi des e-mails (Cloudflare Worker + Brevo).
+// We Klean — le service d'envoi des e-mails (Cloudflare Worker + Brevo).
 //
 //   POST /offre  { email, offres, site_web }                 → le code de bienvenue, par e-mail
 //   POST /devis  { type, valeurs | profil…, contact, code }  → l'estimation au client, la demande à l'équipe
@@ -153,7 +153,7 @@ function demande(d) {
   if (!prestations.length) return null;
   const profil = dans(DEMANDE.profil, d.profil), rythme = dans(DEMANDE.rythme, d.rythme);
   const resume = [['Vous êtes', profil], ['Prestations', prestations.join(', ')], ['Rythme', rythme]].filter((l) => l[1]);
-  return { demande: true, nom: 'Demande de devis', resume, message: ['Bonjour WeKlean, je souhaite un devis.', ''].concat(resume.map((l) => `${l[0]} : ${l[1]}`)) };
+  return { demande: true, nom: 'Demande de devis', resume, message: ['Bonjour We Klean, je souhaite un devis.', ''].concat(resume.map((l) => `${l[0]} : ${l[1]}`)) };
 }
 
 function estimation(r) {

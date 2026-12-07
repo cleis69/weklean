@@ -1,4 +1,4 @@
-/* WeKlean — le calcul des trois simulateurs.
+/* We Klean — le calcul des trois simulateurs.
    Un seul fichier pour deux usages : le site (estimation à l'écran, message WhatsApp)
    et le service d'envoi (envoi/), qui refait le calcul avant d'envoyer un devis par e-mail.
    Les prix ne sont pas ici : ils viennent de TARIFS, en haut de outils/build.py. */
@@ -74,7 +74,7 @@
       var resume = [
         ['Logements', v.logements + ' (' + lib('taille') + ')'],
         ['Ménages', v.rotations + ' par mois et par logement'],
-        ['Linge', v.linge === 'fourni' ? 'fourni et lavé par WeKlean' : 'le vôtre, déjà sur place']
+        ['Linge', v.linge === 'fourni' ? 'fourni et lavé par We Klean' : 'le vôtre, déjà sur place']
       ];
       if (v.option.length) resume.push(['En plus', lib('option').toLowerCase()]);
       return {
@@ -83,7 +83,7 @@
         annonce: euros(prix) + ' euros hors taxes par ménage, ' + euros(mois) + ' euros par mois.',
         resume: resume,
         estimation: euros(prix) + ' € HT par ménage, soit ' + euros(mois) + ' € HT par mois',
-        message: ['Bonjour WeKlean, je souhaite un devis pour le ménage de mes locations saisonnières.', '']
+        message: ['Bonjour We Klean, je souhaite un devis pour le ménage de mes locations saisonnières.', '']
           .concat(resume.map(function (r) { return r[0] + ' : ' + r[1]; }))
           .concat(['', 'Estimation du simulateur : ' + euros(prix) + ' € HT par ménage, soit ' + euros(mois) + ' € HT par mois.'])
       };
@@ -110,7 +110,7 @@
         annonce: euros(mois) + ' euros hors taxes par mois.',
         resume: resume,
         estimation: euros(mois) + ' € HT par mois',
-        message: ['Bonjour WeKlean, je souhaite un devis pour l’entretien de mes locaux.', '']
+        message: ['Bonjour We Klean, je souhaite un devis pour l’entretien de mes locaux.', '']
           .concat(resume.map(function (r) { return r[0] + ' : ' + r[1]; }))
           .concat(['', 'Estimation du simulateur : ' + euros(mois) + ' € HT par mois.'])
       };
@@ -131,7 +131,7 @@
         annonce: euros(mois) + ' euros par mois, ' + euros(net) + ' euros après crédit d’impôt.',
         resume: resume,
         estimation: euros(mois) + ' € TTC par mois, ' + euros(net) + ' € après crédit d’impôt',
-        message: ['Bonjour WeKlean, je souhaite un forfait de ménage à domicile.', '']
+        message: ['Bonjour We Klean, je souhaite un forfait de ménage à domicile.', '']
           .concat(resume.map(function (r) { return r[0] + ' : ' + r[1]; }))
           .concat(['', 'Estimation du simulateur : ' + euros(mois) + ' € TTC par mois, ' + euros(net) + ' € après crédit d’impôt.'])
       };

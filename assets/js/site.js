@@ -1,4 +1,4 @@
-/* WeKlean — interactions, puis mouvement (GSAP + ScrollTrigger + SplitText + Lenis).
+/* We Klean — interactions, puis mouvement (GSAP + ScrollTrigger + SplitText + Lenis).
    Sans JavaScript, sans CDN ou en « mouvement réduit », tout reste lisible : rien n'attend ce script. */
 (function () {
   var h = document.documentElement;
@@ -226,7 +226,7 @@
       e.preventDefault();
       var d = collecter(); if (!d) return;
       var c = coordonnees(form), code = codeOffre();
-      var lignes = ['Bonjour WeKlean, je souhaite un devis.', '', 'Je suis : ' + d.profil, 'Besoin : ' + d.prestations.join(', ')];
+      var lignes = ['Bonjour We Klean, je souhaite un devis.', '', 'Je suis : ' + d.profil, 'Besoin : ' + d.prestations.join(', ')];
       if (d.rythme) lignes.push('Rythme : ' + d.rythme);
       lignes.push('Code postal : ' + c.cp);
       if (c.prenom) lignes.push('Prénom : ' + c.prenom);

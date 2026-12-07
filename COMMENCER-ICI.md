@@ -1,6 +1,6 @@
 # Commencer ici
 
-Mettre le site WeKlean en ligne avec **GitHub Desktop**.
+Mettre le site We Klean en ligne avec **GitHub Desktop**.
 **Environ 10 minutes.** Pas de ligne de commande, pas de token.
 
 Avant de publier : remplace le **numéro provisoire** en haut de `outils/build.py`, puis lance `python3 outils/build.py` (voir `PUBLIER.md`).

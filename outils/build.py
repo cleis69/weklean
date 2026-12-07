@@ -25,9 +25,9 @@ from urllib.parse import quote, urlparse
 SITE_URL = "https://cleis69.github.io/weklean/"
 
 # Le nom, là où le flacon ne peut pas être dessiné (onglet, Google, partages, WhatsApp).
-NOM = "WeKlean"   # choisi le 06/12/2026 (avant : Queen Klean, Oui Klean)
+NOM = "We Klean"   # choisi le 06/12/2026 (avant : Queen Klean, Oui Klean)
 
-# Contact, repris du site ms-vdk.fr (Ms. VDK devient WeKlean).
+# Contact, repris du site ms-vdk.fr (Ms. VDK devient We Klean).
 TEL_AFFICHE = "07 65 75 62 00"      # tel qu'on le lit sur le site
 TEL_INTERNATIONAL = "33765756200"   # le même, sans « + » ni espaces (WhatsApp et appel)
 EMAIL = "contact@ms-vdk.fr"         # ⚠️ à remplacer par l'adresse du nouveau domaine
@@ -109,8 +109,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PARTS = Path(__file__).resolve().parent / "partials"
 SRC = ROOT / "src"
 
-# Le nom dans le texte : « WeK », le flacon à la place du « l », « ean! ».
-MARQUE = f'<span class="marque"><span aria-hidden="true">WeK{{{{flacon_l}}}}ean<b>!</b></span><span class="sr">{NOM}</span></span>'
+# Le nom dans le texte : « We K », le flacon à la place du « l », « ean! ».
+MARQUE = f'<span class="marque"><span aria-hidden="true">We K{{{{flacon_l}}}}ean<b>!</b></span><span class="sr">{NOM}</span></span>'
 # La réponse « oui », avec le flacon qui pschitte à son arrivée à l'écran.
 OUI = '<span class="oui" aria-hidden="true">ou{{flacon}}</span><span class="sr">Oui.</span>'
 
@@ -140,7 +140,7 @@ FLACON = ('<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true">'
           '<g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/>'
           '<circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg>')
 
-# Le logo WeKlean : le même flacon, aussi haut que le « K », prend la place du « l » de « Klean ».
+# Le logo We Klean : le même flacon, aussi haut que le « K », prend la place du « l » de « Klean ».
 FLACON_L = ('<svg class="flacon flacon--l" viewBox="0 0 44 100" aria-hidden="true">'
                 '<path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/>'
                 '<path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/>'
@@ -235,7 +235,7 @@ LOGOS = ('<span class="logo-a" aria-hidden="true">ou<b class="bang">!</b>klean<b
          '<span class="logo-b" aria-hidden="true">ou{{eclat}}klean{{eclat}}</span>'
          '<span class="logo-c" aria-hidden="true"><span class="bulle">oui</span>klean<b>!</b></span>'
          '<span class="logo-d" aria-hidden="true"><span class="savon"><span>oui</span></span>klean<b>!</b></span>'
-         '<span class="logo-e" aria-hidden="true">WeK{{flacon_l}}ean<b>!</b></span>'
+         '<span class="logo-e" aria-hidden="true">We K{{flacon_l}}ean<b>!</b></span>'
          '<span class="logo-f" aria-hidden="true">{{eponge}}klean<b>!</b></span>'
          '<span class="logo-g" aria-hidden="true">{{maison}}</span>'
          '<span class="logo-h" aria-hidden="true">{{obulle}}{{seau}}{{flacon}}klean<b>!</b></span>')

@@ -824,7 +824,7 @@ html.lenis, html.lenis body { height: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* WeKlean : le flacon prend la place du « l ». Aussi haut que le « K » : on lit un « l ». */
+/* We Klean : le flacon prend la place du « l ». Aussi haut que le « K » : on lit un « l ». */
 .flacon--l { height: 1em; width: .44em; margin: 0 -.02em 0 .01em; }
 .logo { white-space: nowrap; }
 .logo .flacon--l { margin-top: .2em; }
@@ -832,3 +832,5 @@ html.lenis, html.lenis body { height: auto; }
 .hero__oui--nom { font-size: clamp(60px, 8.6vw, 136px); line-height: .84; letter-spacing: -.06em; white-space: nowrap; padding-top: .12em; }
 @media (max-width: 899px) { .hero__oui--nom { font-size: clamp(36px, 19vw, 118px); } }
 @media (max-width: 440px) { .entete .logo { font-size: 21px; } }
+/* Très petits écrans : le logo « We Klean! » garde toute sa place, la barre se resserre autour. */
+@media (max-width: 360px) { .entete .logo { flex-shrink: 0; } .pilule { gap: 10px; padding-left: 16px; } .entete__cta { padding: 0 14px; } }

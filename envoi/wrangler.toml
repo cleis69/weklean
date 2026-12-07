@@ -1,13 +1,13 @@
-# WeKlean — service d'envoi des e-mails (voir LISEZ-MOI.md).
+# We Klean — service d'envoi des e-mails (voir LISEZ-MOI.md).
 name = "ouiklean-envoi"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
 [vars]
 # Adresse d'envoi : elle doit être validée dans Brevo (Expéditeurs, domaines et IP dédiées).
-# ⚠️ Provisoire : à remplacer par l'adresse du domaine WeKlean quand il existera (décidé le 04/12/2026).
+# ⚠️ Provisoire : à remplacer par l'adresse du domaine We Klean quand il existera (décidé le 04/12/2026).
 EXPEDITEUR = "contact@ms-vdk.fr"
-EXPEDITEUR_NOM = "WeKlean"
+EXPEDITEUR_NOM = "We Klean"
 # Reçoit chaque demande de devis et, si NOTIFIER_OFFRE vaut "oui", chaque code de bienvenue envoyé.
 # ⚠️ Provisoire, comme EXPEDITEUR.
 DESTINATAIRE = "contact@ms-vdk.fr"
