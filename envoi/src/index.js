@@ -14,7 +14,7 @@ const EMAIL_OK = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
 const PRENOM_OK = /^\p{L}[\p{L}' .-]{0,39}$/u;
 const NOM_OK = /^[\p{L}\p{N}][\p{L}\p{N}&'’ .,()-]{1,79}$/u;   // nom ou entreprise : pas de lien ni de balise
 const CODE_OK = /^OUI-[A-Z0-9]{6}$/;
-const ACCENT = R.accent || '#E0528A', ENCRE = '#0F1419', GRIS = '#55606B', LINGE = '#F6F7F4';
+const ACCENT = R.accent || '#A84B67', ENCRE = '#14171A', GRIS = '#5A6068', LINGE = '#FAF7F5';
 
 // Les choix du formulaire de devis (src/devis.html). Une puce ajoutée là-bas doit l'être ici aussi.
 const DEMANDE = {

@@ -7,6 +7,8 @@
   var euros = function (n) { return Math.round(n).toLocaleString('fr-FR').replace(/\s/g, ' '); };
   var duree = function (h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh + ' h' + (mm ? ' ' + (mm < 10 ? '0' : '') + mm : ''); };
   var pluriel = function (n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); };
+  // Le rythme des particuliers : 0,5 ménage par semaine, c'est un ménage tous les quinze jours.
+  var rythme = function (f) { return f === .5 ? '1 ménage tous les quinze jours' : pluriel(f, 'ménage') + ' par semaine'; };
 
   // Les choix possibles de chaque simulateur, avec le texte des puces de la page.
   // Une puce ajoutée dans la page doit l'être ici aussi.
@@ -25,11 +27,11 @@
       option: { repassage: 'Repassage, 1 heure de plus' }
     }
   };
-  // Les nombres : [minimum, maximum, valeur par défaut], comme dans la page.
+  // Les nombres : [minimum, maximum, valeur par défaut, valeurs permises (des entiers si absent)], comme dans la page.
   var NOMBRES = {
     conciergerie: { logements: [1, 200, 1], rotations: [1, 31, 8] },
     bureaux: { surface: [20, 1500, 150], passages: [1, 5, 3], sanitaires: [0, 20, 1] },
-    particuliers: { frequence: [1, 3, 1], duree: [2, 4, 3] }
+    particuliers: { frequence: [.5, 3, 1, [.5, 1, 2, 3]], duree: [2, 4, 3] }
   };
   var NOMS = { conciergerie: 'Locations saisonnières', bureaux: 'Bureaux et commerces', particuliers: 'Forfait ménage à domicile' };
 
@@ -39,7 +41,9 @@
     brut = brut || {};
     var v = { option: [] };
     Object.keys(n).forEach(function (k) {
-      var x = Math.round(+brut[k]);
+      var x = +brut[k], permis = n[k][3];
+      if (permis) x = isNaN(x) ? NaN : permis.reduce(function (a, b) { return Math.abs(b - x) < Math.abs(a - x) ? b : a; });
+      else x = Math.round(x);
       v[k] = isNaN(x) ? n[k][2] : Math.min(n[k][1], Math.max(n[k][0], x));
     });
     Object.keys(c).forEach(function (k) {
@@ -94,7 +98,7 @@
       var minimum = v.passages === 1 && t.minimum_hebdo ? t.minimum_hebdo : t.minimum;
       var heures = Math.ceil(Math.max(minimum, v.surface / t.cadence[v.local] + v.sanitaires * t.sanitaire + (t.fixe || 0)) * 4) / 4;
       var passages = v.passages * SEMAINES, entretien = heures * t.taux * passages;
-      var lignes = [['Entretien, ' + duree(heures) + ' par passage', entretien], ['Passages par mois', '≈ ' + Math.round(passages)]];
+      var lignes = [['Entretien mensuel (' + duree(heures) + ' par passage)', entretien], ['Passages par mois', '≈ ' + Math.round(passages)]];
       var mois = entretien;
       if (v.option.indexOf('vitres') > -1) { var vi = Math.max(t.vitres_min, v.surface * t.vitres); mois += vi; lignes.push(['Vitres intérieures, une fois par mois', vi]); }
       if (v.option.indexOf('consommables') > -1 && v.sanitaires) { var co = v.sanitaires * t.consommables * passages; mois += co; lignes.push(['Papier, savon et sacs', co]); }
@@ -119,12 +123,12 @@
       var t = T.particuliers, h = v.duree + (v.option.indexOf('repassage') > -1 ? t.repassage : 0);
       var heures = h * v.frequence * SEMAINES, mois = heures * t.taux, net = mois * (1 - t.credit / 100);
       var resume = [
-        ['Rythme', pluriel(v.frequence, 'ménage') + ' par semaine'],
+        ['Rythme', rythme(v.frequence)],
         ['Durée', h + ' heures par ménage' + (v.option.length ? ', repassage compris' : '')]
       ];
       return {
         prix: mois, unite: 'TTC par mois',
-        lignes: [[pluriel(v.frequence, 'ménage') + ' de ' + duree(h) + ' par semaine', '≈ ' + Math.round(heures) + ' h par mois'],
+        lignes: [[v.frequence === .5 ? '1 ménage de ' + duree(h) + ' tous les quinze jours' : pluriel(v.frequence, 'ménage') + ' de ' + duree(h) + ' par semaine', '≈ ' + Math.round(heures) + ' h par mois'],
                  ['Prix de l’heure', t.taux + ' € TTC'],
                  ['Crédit d’impôt de ' + t.credit + ' %', '−' + euros(mois - net) + ' €']],
         bas: ['Après crédit d’impôt', euros(net) + ' € par mois'],

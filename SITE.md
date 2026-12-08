@@ -9,15 +9,15 @@ Les polices (Google Fonts) et les animations (GSAP, Lenis) se chargent en ligne.
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Accueil, **pros d’abord** : hero en trois scènes (location, bureaux, domicile) qui tournent ensemble (la question, les trois volets photo, la liste « C’est fait »), réponse « ou! », trois garanties sous les boutons, bandeau défilant ponctué du flacon, accès direct aux trois simulateurs, les trois métiers, « Vos questions, une seule réponse » (questions de conciergeries et d’entreprises), quatre étapes, zones avec test du code postal, crédit d’impôt, questions fréquentes |
-| `particuliers.html` | Ménage à domicile : prestations, **forfait mensuel** (`#forfait`, 1, 2 ou 3 ménages par semaine), nettoyages spécialisés (`#specialises` : canapés, moquettes, avant et après punaises de lit), réassurance, crédit d’impôt détaillé |
+| `index.html` | Accueil refait le 08/12/2026 d’après la maquette du dossier : titre « Votre ménage fait, sans y penser. », test du code postal (`#verifier`), photo et carte « Inclus à chaque passage » ; cartes « Vous êtes… » (locations, bureaux, domicile, avec le prix de départ) ; « Nos engagements » ; « Comment ça se passe » en quatre étapes ; « Ils nous confient leur ménage » (`CLIENTS`) ; zones et crédit d’impôt ; une seule FAQ |
+| `particuliers.html` | Ménage à domicile : prestations, **forfait mensuel** (`#forfait`, un ménage tous les quinze jours, ou 1, 2 ou 3 par semaine), nettoyages spécialisés (`#specialises` : canapés, moquettes, avant et après punaises de lit), réassurance, crédit d’impôt détaillé |
 | `locations.html` | Locations saisonnières : prestations, **simulateur conciergeries** (`#simulateur`), réassurance |
 | `entreprises.html` | Bureaux, commerces, hôtels et résidences, restaurants, copropriétés, moquettes, fin de chantier et remise en état (`#chantier`), **simulateur bureaux** (`#simulateur`), « Comment on démarre » (visite, cahier des charges, intervenant, suivi) |
 | `conseils.html` | Trois guides : ménage entre deux voyageurs (check-list), fréquence de nettoyage des bureaux, cahier des charges du nettoyage. Pages `conseils-….html`, liées depuis le pied de page |
 | `recrutement.html` | « Rejoignez l’équipe » : candidature sur WhatsApp ou par e-mail, liée depuis le pied de page |
 | `devis.html` | Demande de devis par puces (propriétaire ou conciergerie, entreprise ou commerce, particulier), envoyée par e-mail ou toute prête sur WhatsApp. Champ « Société » pour les pros, aussi dans les simulateurs Locations et Bureaux |
 | `marque.html` | Archive des propositions de logo (non indexée, liée nulle part). Logo retenu : E, le flacon |
-| `mentions-legales.html` | À compléter (champs surlignés). Contient les conditions de l’offre (`#offre`) et les données personnelles (`#donnees`), liées depuis la fenêtre et les e-mails |
+| `mentions-legales.html` | Éditeur : VDK Conciergerie (Jenna Kasraoui, EI, SIREN 977 617 893). Contient les conditions de l’offre (`#offre`) et les données personnelles (`#donnees`), liées depuis la fenêtre et les e-mails |
 
 **Conversion :** simulateurs et devis gratuit (envoi par e-mail ou message WhatsApp tout prêt), WhatsApp direct, téléphone, e-mail. Sur mobile, une barre reste en bas de l’écran.
 
@@ -33,11 +33,11 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 |---|---|
 | Idée | Le nom We Klean, avec un vaporisateur rose à la place du « l ». Les questions du client reçoivent toujours la même réponse : « oui » (le « i » y reste un vaporisateur). |
 | Logo | « We K », le vaporisateur à la place du « l », puis « ean! ». Le flacon est aussi haut que le « K ». Le nom s’écrit pareil dans le texte des pages. Le flacon seul fait l’icône d’onglet. |
-| Couleurs | le **rose domine** : rose pâle « papier toilette » `#F5B6CD` (proche du Pantone 1895 C, à vérifier sur nuancier) pour les grands aplats (mur de faïence, « Vos questions », appel final, rideau d’ouverture), fond rose très pâle `#FDEFF4`, rose soutenu `#E0528A` pour le « ! », le flacon et les petits traits ; encre `#0F1419` pour le texte et les boutons ; blanc pour les cartes |
+| Couleurs | palette **« rose poudré »** du dossier du 08/12/2026 : fond `#FAF7F5`, cartes blanches `#FFFFFF`, encre `#14171A` (texte, boutons, bande de l’offre, « Nos engagements »), gris `#5A6068`, rose `#A84B67` (le « ! », le flacon, les liens, les surtitres), rose poudré `#EFDCD8` (carte crédit d’impôt, appel final), voile rose `#F3E6E3`. Elle remplace le rose bonbon `#F5B6CD` / `#E0528A` |
 | Polices | Bricolage Grotesque (titres, logo) et Figtree (texte), Google Fonts |
-| Haut de page | trois questions qui se relaient (locations, bureaux, particuliers) au-dessus d’un « We Klean! » géant, sur une seule ligne. À droite, trois volets photo côte à côte sur un mur de faïence rose qui file jusqu’au bord de l’écran : le volet de la scène en cours s’ouvre en grand, les deux autres se replient en bandes étiquetées ; la liste « C’est fait » se coche en même temps. Survoler un raccourci ou un volet affiche sa scène, cliquer ouvre sa page. Sur mobile, les volets remontent juste sous le nom. |
-| Signature | le flacon qui pschitte à son arrivée à l’écran (on appuie, la brume part) : haut de page, bandeau défilant (entre les mots), rideau d’ouverture, liste des réponses, test du code postal, appel final, signature du pied de page, logo au survol |
-| Mouvement | rideau d’ouverture (première visite sur ordinateur), volets du haut de page, titres ligne par ligne, photos dévoilées, bandeau qui défile, boutons magnétiques, signature géante en pied de page. Tout s’arrête si le visiteur a réduit les animations. |
+| Haut de page | bande noire de l’offre sur toutes les pages, puis une barre blanche qui reste en haut (menu complet dès 1024 px, bouton menu en dessous). Accueil : titre fixe à gauche avec le test du code postal, photo du salon à droite. |
+| Signature | le flacon qui pschitte à son arrivée à l’écran (on appuie, la brume part) : logo, rideau d’ouverture, réponse « oui » du test du code postal et de l’appel final |
+| Mouvement | rideau d’ouverture (première visite sur ordinateur), apparition douce du haut de page et des cartes. Tout s’arrête si le visiteur a réduit les animations. |
 
 ## Réglages (en haut de `outils/build.py`)
 
@@ -52,7 +52,10 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 | `OFFRE` | l’offre de bienvenue : `active` (`False` retire la fenêtre et les mentions), `titre`, `condition`, `validite_mois` (3 : durée de validité du code), `fin` (date de fin affichée, ex. `31/03/2027`, vide : pas de date) |
 | `ENVOI_API` | adresse du service d’envoi des e-mails. ⚠️ Vide : en ligne, la fenêtre de l’offre et les boutons e-mail sont cachés (voir `envoi/LISEZ-MOI.md`) |
 | `FORFAIT_PARTICULIERS` | `True` : le forfait mensuel est en ligne. `False` le retire de la page Particuliers (« on ouvrira plus tard ») |
-| `COULEUR` | couleur du site : `rose` (choisi le 4 décembre 2026, après le vert `menthe`), ou `mandarine`, `menthe`, `bleu`, `violet`. Le rose soutenu du « ! » est dans `VIFS` |
+| `COULEUR` | couleur du site : `rose` (rose poudré depuis le 8 décembre 2026), ou `mandarine`, `menthe`, `bleu`, `violet`. Le rose du « ! » est dans `VIFS` |
+| `PRIX` | les prix « à partir de » de l’accueil (`{{prix_location}}`, `{{prix_bureaux}}`, `{{prix_domicile}}`, `{{prix_domicile_net}}`), tirés de `TARIFS` |
+| `CLIENTS` | les clients cités sur l’accueil, en noms (Subease Conciergerie, Flateo, Stay&Care). Vide : la section disparaît |
+| `AVIS`, `NOTE_GOOGLE` | vides : rien ne s’affiche. À remplir seulement avec de vrais avis et la vraie note |
 | `LOGO` | `e`, le flacon (**choisi le 03/12/2026**). Les autres pistes restent disponibles : `f` l’éponge, `g` la maison, `h` les outils, `c` la bulle, `d` la bulle de savon, `a`, `b` |
 | `SELECTEUR` | `False` : le sélecteur de logo de la maquette est retiré du site. `True` le remet en bas de page pour comparer. |
 
@@ -107,8 +110,10 @@ Le 4 décembre 2026, comparaison avec bekleen.net : repris le champ « Société
 - **Nom** : **We Klean** (en deux mots depuis le 7 décembre), choisi le 6 décembre 2026 (Queen Klean avant, le 4). Recherche INPI pas faite. Vu le 4 décembre : une société de ménage WEKLEAN existe déjà dans le Val-de-Marne, plusieurs sociétés « WE CLEAN » aussi (dont trois dans le Rhône), et weklean.com est pris.
 - **Ancien nom écarté** : une entreprise de nettoyage « Oui Clean » (ouiclean.fr, Lyon 3e et Bron) existe déjà, dans le même métier, et a déposé la marque « oui clean la qualité d’un service responsable » (INPI n° 4091104, 2014, renouvelée, classes 37 et 44). Deux autres marques proches existent en classe 37 : « OuiClean » (n° 4672343, 2020) et « Ouïe Clean » (n° 4398303, 2017). D’où le changement de nom.
 - **E-mail et Instagram** : encore à l’ancien nom (`contact@ms-vdk.fr`, `madame.vdk`).
-- **Raison sociale** : B FIND IMMO (mentions légales). Forme juridique, capital, RCS, TVA et directeur de la publication restent à compléter.
+- **Éditeur** : VDK Conciergerie, Jenna Kasraoui, EI, 34 avenue de l’Europe, 69140 Rillieux-la-Pape, SIREN 977 617 893, SIRET 977 617 893 00028 (vérifié sur l’annuaire des entreprises le 08/12/2026 ; l’ancien SIREN du site était celui de B FIND IMMO). Restent à donner : l’immatriculation au RCS (si elle existe) et le numéro de TVA. Le registre européen (VIES) ne trouve pas de numéro de TVA valide, alors que les simulateurs affichent une TVA à 20 %.
 - **Déclaration « services à la personne »** : indispensable pour annoncer le crédit d’impôt de 50 %. Son numéro va dans les mentions légales.
+- **Forfait particuliers « lissé sur 12 mois »** : dire ce qui se passe pendant les congés du client (ménages reportés, mois non facturé…).
+- **Créneau bureaux** : la page dit « même prix à toute heure ». À changer s’il y a un supplément tôt le matin ou le soir.
 - **Promesses de service** affichées : intervenant attitré, remplacement en cas d’absence, sans engagement, linge fourni pour les locations, réassort des consommables, facture mensuelle pour les entreprises. À retirer si l’une n’est pas tenue.
 - **Ajouts du 4 décembre** (comparaison avec Be Kleen) : restaurants et parties communes de copropriété (page Bureaux et devis), remise en état, visite des locaux avant le devis (« Comment on démarre »), page Recrutement (étapes : message, appel, rencontre, premiers passages accompagnés). À retirer ce que vous ne faites pas.
 - **Pied de page** : « Produits écologiques, équipe formée. » (repris de l’ancien site) : à confirmer, ou à retirer.

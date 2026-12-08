@@ -1,9 +1,14 @@
 <section class="appel" aria-labelledby="appel-t">
   <div class="wrap">
-    <h2 id="appel-t" data-sans-split><span class="appel__q">On s’occupe de votre ménage&nbsp;?</span> {{oui}}</h2>
-    <div class="appel__actions apparait">
-      <a class="btn btn--clair" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
-      <a class="btn btn--contour" href="{{wa}}" target="_blank" rel="noopener">{{icon:wa}} Écrire sur WhatsApp</a>
+    <div class="appel__carte">
+      <div>
+        <h2 id="appel-t" data-sans-split><span class="appel__q">On s’occupe de votre ménage&nbsp;?</span> {{oui}}</h2>
+        <!-- offre --><p class="appel__offre">Nouveau client&nbsp;: votre premier ménage est offert.</p><!-- /offre -->
+      </div>
+      <div class="appel__actions apparait">
+        <a class="btn btn--plein" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
+        <a class="btn btn--clair" href="{{tel}}">{{tel_affiche}}</a>
+      </div>
     </div>
   </div>
 </section>
@@ -33,10 +38,10 @@
       <div>
         <h3>Où nous intervenons</h3>
         <ul>
-          <li>Lyon et Rhône-Alpes</li>
+          <li>Lyon et Auvergne-Rhône-Alpes</li>
           <li>Paris et Île-de-France</li>
           <li>Ailleurs en France, sur demande</li>
-          <li><a href="index.html#zones">Vérifier mon code postal</a></li>
+          <li><a href="index.html#verifier">Vérifier mon code postal</a></li>
         </ul>
       </div>
       <div>
@@ -55,7 +60,6 @@
       <span class="pied__liens"><a href="conseils.html">Conseils</a><a href="recrutement.html">Nous rejoindre</a><a href="mentions-legales.html">Mentions légales</a></span>
     </div>
   </div>
-  <div class="signature" data-vu aria-hidden="true"><span>We K{{flacon_l}}ean<b>!</b></span></div>
   <template id="t-oui">{{oui}}</template>
 </footer>
 <!-- offre --><!-- fenetre -->

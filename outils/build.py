@@ -70,6 +70,16 @@ TARIFS = {
     },
 }
 
+# Les conciergeries clientes, nommées sur l'accueil (« Ils nous confient leur ménage »), données le 08/12/2026.
+# Vide : la liste disparaît.
+CLIENTS = ["Subease Conciergerie", "Flateo", "Stay&Care"]
+
+# Les avis clients de l'accueil : seulement de vrais avis, copiés mot pour mot, avec l'accord du client.
+# Exemple : {"texte": "…", "prenom": "Claire", "cas": "Location saisonnière"}. Vide : les cases d'avis disparaissent.
+AVIS = []
+# La note Google, quand la fiche existe : par exemple {"note": "4,9", "nombre": 23}. None : rien n'est affiché.
+NOTE_GOOGLE = None
+
 # Le forfait mensuel des particuliers (page Particuliers). False : la section disparaît du site.
 FORFAIT_PARTICULIERS = True
 
@@ -88,12 +98,11 @@ OFFRE = {
 # Vide : rien n'est envoyé. En local, le site simule l'envoi ; en ligne, la fenêtre et les boutons e-mail restent cachés.
 ENVOI_API = ""
 
-# Couleur du « ! » : rose (choisie le 04/12/2026, après menthe), ou mandarine, menthe, bleu, violet.
-# Le rose est un rose pâle « papier toilette », proche du Pantone 1895 C (à vérifier sur un nuancier papier avant impression ou peinture).
-# VIFS : le rose plus soutenu du « ! », du flacon et des e-mails.
+# Couleur : la palette « rose poudré » (dossier du 08/12/2026 ; avant : rose bonbon #E0528A / #F5B6CD, abandonné).
+# VIFS : le rose ancien du « ! », du flacon, des liens et des e-mails. COULEURS : le rose poudré des blocs doux.
 COULEUR = "rose"
-VIFS = {"rose": "#E0528A"}
-COULEURS = {"rose": "#F5B6CD", "mandarine": "#FF5A1F", "menthe": "#00A66A", "bleu": "#2B50FF", "violet": "#7A3CFF"}
+VIFS = {"rose": "#A84B67"}
+COULEURS = {"rose": "#EFDCD8", "mandarine": "#FF5A1F", "menthe": "#00A66A", "bleu": "#2B50FF", "violet": "#7A3CFF"}
 
 # Logo, voir marque.html. Le mot devient l'objet : "f" (l'éponge), "g" (la maison), "h" (les outils).
 # La bulle : "c" (la bulle), "d" (la bulle de savon), "e" (le flacon).
@@ -110,7 +119,7 @@ PARTS = Path(__file__).resolve().parent / "partials"
 SRC = ROOT / "src"
 
 # Le nom dans le texte : « We K », le flacon à la place du « l », « ean! ».
-MARQUE = f'<span class="marque"><span aria-hidden="true">We K{{{{flacon_l}}}}ean<b>!</b></span><span class="sr">{NOM}</span></span>'
+MARQUE = f'<span class="marque" role="img" aria-label="{NOM}">We K{{{{flacon_l}}}}ean<b>!</b></span>'
 # La réponse « oui », avec le flacon qui pschitte à son arrivée à l'écran.
 OUI = '<span class="oui" aria-hidden="true">ou{{flacon}}</span><span class="sr">Oui.</span>'
 
@@ -141,7 +150,7 @@ FLACON = ('<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true">'
           '<circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg>')
 
 # Le logo We Klean : le même flacon, aussi haut que le « K », prend la place du « l » de « Klean ».
-FLACON_L = ('<svg class="flacon flacon--l" viewBox="0 0 44 100" aria-hidden="true">'
+FLACON_L = ('<span class="sr">l</span><svg class="flacon flacon--l" viewBox="0 0 44 100" aria-hidden="true">'
                 '<path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/>'
                 '<path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/>'
                 '<rect x="22" y="21" width="10" height="9" rx="1.5"/>'
@@ -231,26 +240,75 @@ OBULLE = ('<svg class="obulle" viewBox="0 0 58 58" aria-hidden="true"><circle cx
 SEAU = ('<svg class="seau" viewBox="0 0 60 72" aria-hidden="true"><path class="seau__anse" d="M7 22C7 0 53 0 53 22"/>'
         '<path d="M1 19h12l4 39c.2 1.5 1.2 2 2.6 2h20.8c1.4 0 2.4-.5 2.6-2l4-39h12l-6 46c-.6 4.4-3.6 7-8 7H15c-4.4 0-7.4-2.6-8-7z"/></svg>')
 
-LOGOS = ('<span class="logo-a" aria-hidden="true">ou<b class="bang">!</b>klean<b>!</b></span>'
+LOGOS_TOUS = ('<span class="logo-a" aria-hidden="true">ou<b class="bang">!</b>klean<b>!</b></span>'
          '<span class="logo-b" aria-hidden="true">ou{{eclat}}klean{{eclat}}</span>'
          '<span class="logo-c" aria-hidden="true"><span class="bulle">oui</span>klean<b>!</b></span>'
          '<span class="logo-d" aria-hidden="true"><span class="savon"><span>oui</span></span>klean<b>!</b></span>'
-         '<span class="logo-e" aria-hidden="true">We K{{flacon_l}}ean<b>!</b></span>'
+         '<span class="logo-e">We K{{flacon_l}}ean<b>!</b></span>'
          '<span class="logo-f" aria-hidden="true">{{eponge}}klean<b>!</b></span>'
          '<span class="logo-g" aria-hidden="true">{{maison}}</span>'
          '<span class="logo-h" aria-hidden="true">{{obulle}}{{seau}}{{flacon}}klean<b>!</b></span>')
+# Sans le sélecteur de maquette, la page ne contient que le logo choisi.
+LOGOS = LOGOS_TOUS if SELECTEUR else re.search(r'<span class="logo-%s".*?</span>(?=<span class="logo-|$)' % LOGO, LOGOS_TOUS).group(0)
+
+
+def _prix(n):
+    return f"{n:g}".replace(".", ",")
+
+# Les prix « à partir de » de l'accueil viennent des tarifs : ils changent avec eux.
+PRIX = {
+    "prix_location": _prix(min(TARIFS["conciergerie"]["menage"].values())),
+    "prix_bureaux": _prix(TARIFS["bureaux"]["taux"]),
+    "prix_domicile": _prix(TARIFS["particuliers"]["taux"]),
+    "prix_domicile_net": _prix(TARIFS["particuliers"]["taux"] * (1 - TARIFS["particuliers"]["credit"] / 100)),
+    "credit": _prix(TARIFS["particuliers"]["credit"]),
+}
+
+
+def _clients():
+    """La section « Ils nous confient leur ménage » : les clients nommés, puis les vrais avis s'il y en a."""
+    if not CLIENTS and not AVIS:
+        return ""
+    import html as h
+    note = (f'<p class="clients__note">{h.escape(NOTE_GOOGLE["note"])}&nbsp;/&nbsp;5 sur Google · {NOTE_GOOGLE["nombre"]}&nbsp;avis</p>'
+            if NOTE_GOOGLE else "")
+    noms = "".join(f"<li>{h.escape(c)}</li>" for c in CLIENTS)
+    avis = "".join(f'<figure class="avis"><blockquote>{h.escape(a["texte"])}</blockquote>'
+                   f'<figcaption>{h.escape(a["prenom"])} · {h.escape(a["cas"])}</figcaption></figure>' for a in AVIS)
+    return ('<section class="bloc bloc--accueil clients" aria-labelledby="clients-t"><div class="wrap">'
+            f'<div class="clients__tete"><h2 id="clients-t">Ils nous confient leur ménage</h2>{note}</div>'
+            + (f'<p class="clients__intro apparait">Les conciergeries qui nous confient le ménage de leurs logements entre deux voyageurs&nbsp;:</p>'
+               f'<ul class="clients__noms apparait">{noms}</ul>' if CLIENTS else "")
+            + (f'<div class="clients__avis apparait">{avis}</div>' if AVIS else "")
+            + "</div></section>")
+
+
+def faq_jsonld(page):
+    """Les questions déclarées à Google reprennent, mot pour mot, les questions et réponses affichées ([data-faq])."""
+    import html as h
+    bloc = re.search(r"<div[^>]*data-faq[^>]*>(.*?)</div>", page, re.S)
+    if not bloc:
+        return page
+    propre = lambda x: re.sub(r"\s+", " ", h.unescape(re.sub(r"<[^>]+>", "", x))).strip()
+    qr = [{"@type": "Question", "name": propre(q), "acceptedAnswer": {"@type": "Answer", "text": propre(r)}}
+          for q, r in re.findall(r"<summary>(.*?)</summary>\s*(.*?)</details>", bloc.group(1), re.S)]
+    js = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qr}, ensure_ascii=False)
+    return page.replace("</main>", f'<script type="application/ld+json">{js}</script>\n</main>', 1)
 
 
 def jetons(s):
     """Remplace les raccourcis communs à toutes les pages."""
     wa = f"https://wa.me/{TEL_INTERNATIONAL}?text={quote(MESSAGE_WA)}"
+    for k, v in PRIX.items():
+        s = s.replace("{{" + k + "}}", v)
+    s = s.replace("{{clients}}", _clients())
     s = s.replace("{{marque}}", MARQUE).replace("{{oui}}", OUI)
     s = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: ICONS[m.group(1)], s)
     s = s.replace("{{logo}}", LOGOS).replace("{{eclat}}", ECLAT).replace("{{flacon_l}}", FLACON_L).replace("{{flacon}}", FLACON).replace("{{defs}}", DEFS)
     for jeton, svg in (("eponge", EPONGE), ("maison_i", MAISON_I), ("maison", MAISON),
                        ("obulle", OBULLE), ("seau", SEAU)):
         s = s.replace("{{" + jeton + "}}", svg)
-    return (s.replace("{{accent_hex}}", COULEURS[COULEUR].replace("#", "%23"))
+    return (s.replace("{{accent_hex}}", COULEURS[COULEUR].replace("#", "%23")).replace("{{vif_hex}}", VIFS.get(COULEUR, COULEURS[COULEUR]).replace("#", "%23"))
              .replace("{{wa}}", wa).replace("{{wa_nu}}", f"https://wa.me/{TEL_INTERNATIONAL}")
              .replace("{{tel}}", f"tel:+{TEL_INTERNATIONAL}").replace("{{tel_affiche}}", TEL_AFFICHE)
              .replace("{{tel_intl}}", TEL_INTERNATIONAL).replace("{{nom}}", NOM).replace("{{email}}", EMAIL)
@@ -303,7 +361,7 @@ def build():
         # Une empreinte du fichier dans l'adresse : après une mise à jour, les navigateurs rechargent le style et le script.
         for f in ("assets/css/main.css", "assets/js/calculs.js", "assets/js/site.js"):
             out = out.replace(f'{f}"', f'{f}?v={hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]}"')
-        (ROOT / src.name).write_text(jetons(out.replace("{{site}}", site)))
+        (ROOT / src.name).write_text(faq_jsonld(jetons(out.replace("{{site}}", site))))
         print("✓", src.name)
 
     # Le service d'envoi (envoi/) lit les mêmes prix et les mêmes réglages que le site.

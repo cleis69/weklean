@@ -1,6 +1,6 @@
 <!--
 title: Nettoyage de bureaux et de commerces à Lyon et à Paris · We Klean
-desc: Entretien de bureaux, de commerces, d’hôtels, de restaurants et de copropriétés, fin de chantier et remise en état, à Lyon, à Paris, en Rhône-Alpes et en Île-de-France. Simulateur de prix et devis gratuit.
+desc: Entretien de bureaux, de commerces, d’hôtels, de restaurants et de copropriétés, fin de chantier et remise en état, à Lyon, à Paris, en Auvergne-Rhône-Alpes et en Île-de-France. Simulateur de prix et devis gratuit.
 page: entreprises
 -->
 <section class="tete">
@@ -8,7 +8,7 @@ page: entreprises
     <div class="tete__grille">
       <div>
         <p class="surtitre" data-intro-fondu>Bureaux et commerces</p>
-        <h1 data-intro-fondu>Des locaux nets avant le premier café<b>!</b></h1>
+        <h1 data-intro-fondu>Des locaux nets avant le premier café&#8239;<b>!</b></h1>
       </div>
       <div data-intro-fondu>
         <p>L’entretien de vos bureaux et de votre commerce, aux heures où personne ne travaille&nbsp;: tôt le matin, le soir ou le week-end.</p>
@@ -46,7 +46,7 @@ page: entreprises
   <div class="wrap">
     <div class="bloc__tete">
       <h2>Estimez votre contrat d’entretien.</h2>
-      <p class="apparait">Surface, sanitaires, passages&nbsp;: un ordre de prix mensuel tout de suite. Le devis gratuit le confirme après une visite.</p>
+      <p class="apparait">Surface, sanitaires, passages&nbsp;: un ordre de grandeur du prix mensuel tout de suite. Le devis gratuit le confirme après une visite.</p>
     </div>
     <form class="simu" data-simu="bureaux" data-wa="{{tel_intl}}" action="devis.html#entreprise" novalidate>
       <div class="fiche">
@@ -83,7 +83,7 @@ page: entreprises
           </div>
         </div>
         <fieldset class="champ">
-          <legend>Créneau souhaité</legend>
+          <legend>Créneau souhaité <small>même prix à toute heure</small></legend>
           <div class="puces">
             <label class="puce"><input type="radio" name="creneau" value="tot" checked><span>Tôt le matin</span></label>
             <label class="puce"><input type="radio" name="creneau" value="journee"><span>En journée</span></label>
@@ -94,7 +94,7 @@ page: entreprises
           <legend>En plus <small>facultatif</small></legend>
           <div class="puces">
             <label class="puce"><input type="checkbox" name="option" value="vitres"><span>Vitres intérieures, une fois par mois</span></label>
-            <label class="puce"><input type="checkbox" name="option" value="consommables"><span>Papier, savon et sacs fournis</span></label>
+            <label class="puce" data-besoin="sanitaires"><input type="checkbox" name="option" value="consommables"><span>Papier, savon et sacs fournis</span></label>
           </div>
         </fieldset>
         <fieldset class="champ champ--dernier coord">
@@ -137,7 +137,7 @@ page: entreprises
     <ul>
       <li class="reponse"><h3>En dehors de vos heures d’ouverture&nbsp;?</h3><p>Tôt le matin, le soir ou le week-end&nbsp;: nous passons quand vos équipes ne sont pas là.</p>{{oui}}</li>
       <li class="reponse"><h3>Un interlocuteur unique&nbsp;?</h3><p>Une seule personne à contacter pour tout ajuster&nbsp;: horaires, consignes, besoins ponctuels.</p>{{oui}}</li>
-      <li class="reponse"><h3>Une facture par mois&nbsp;?</h3><p>Une facture mensuelle, claire, à votre nom de société.</p>{{oui}}</li>
+      <li class="reponse"><h3>Une facture par mois&nbsp;?</h3><p>Une facture mensuelle, claire, au nom de votre société.</p>{{oui}}</li>
       <li class="reponse"><h3>Plusieurs sites, à Lyon et à Paris&nbsp;?</h3><p>Nous intervenons dans les deux régions, avec le même cahier des charges.</p>{{oui}}</li>
     </ul>
   </div>
@@ -146,7 +146,7 @@ page: entreprises
 <section class="bloc">
   <div class="wrap">
     <div class="bloc__tete">
-      <h2>Comment on démarre.</h2>
+      <h2>Comment démarrer&nbsp;?</h2>
       <p class="apparait">De la visite au premier passage, tout est écrit avant de commencer.</p>
     </div>
     <ol class="etapes">

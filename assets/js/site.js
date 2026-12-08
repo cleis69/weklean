@@ -274,7 +274,17 @@
         if (k < 1) prixEl._raf = requestAnimationFrame(pas);
       })(t0);
     }
-    function maj() {
+    // Une option qui dépend d'un nombre (les fournitures sans bloc sanitaire) est grisée tant qu'il vaut 0.
+    function besoins() {
+      $('[data-besoin]', form).forEach(function (l) {
+        var n = form.querySelector('[name="' + l.getAttribute('data-besoin') + '"]'), i = l.querySelector('input');
+        var off = !n || !(+n.value > 0);
+        i.disabled = off; if (off) i.checked = false;
+        l.classList.toggle('puce--grisee', off);
+      });
+    }
+    function maj(tout_de_suite) {
+      besoins();
       var r = K.calculer(type, T, lire());
       $('.glisse', form).forEach(function (g) {
         g.style.setProperty('--p', (g.value - g.min) / (g.max - g.min) * 100 + '%');
@@ -286,17 +296,19 @@
         return '<li><span>' + l[0] + '</span><b>' + (typeof l[1] === 'number' ? K.euros(l[1]) + ' €' : l[1]) + '</b></li>';
       }).join('');
       sortie('bas').innerHTML = '<span>' + r.bas[0] + '</span><b>' + r.bas[1] + '</b>';
+      // Le texte lu par les lecteurs d'écran suit l'affichage : tout de suite après un choix, un peu après la fin d'un glissement.
       clearTimeout(delai);
-      delai = setTimeout(function () { sortie('annonce').textContent = 'Estimation : ' + r.annonce; }, 700);
+      var annonce = function () { sortie('annonce').textContent = 'Estimation : ' + r.annonce; };
+      if (tout_de_suite) annonce(); else delai = setTimeout(annonce, 400);
       return r;
     }
     form.addEventListener('input', function (e) { if (CONTACT.indexOf(e.target.name) < 0) maj(); });
-    form.addEventListener('change', function (e) { if (CONTACT.indexOf(e.target.name) < 0) maj(); });
+    form.addEventListener('change', function (e) { if (CONTACT.indexOf(e.target.name) < 0) maj(true); });
     $('[data-pas]', form).forEach(function (b) {
       b.addEventListener('click', function () {
         var i = b.parentNode.querySelector('input'), n = (+i.value || 0) + +b.getAttribute('data-pas');
         i.value = Math.min(+i.max, Math.max(+i.min, n));
-        maj();
+        maj(true);
       });
     });
     rappeler(form);
@@ -322,7 +334,8 @@
   // et plus du tout pendant 14 jours après « Non merci », ni après l'envoi du code.
   // Sur téléphone, elle s'ouvre seule en bas de l'écran, sans bloquer la page.
   var fenetre = document.getElementById('offre');
-  if (!fenetre || !fenetre.showModal) $('[data-ouvrir-offre]').forEach(function (b) { (b.closest('li') || b).hidden = true; });
+  // Sans fenêtre, les boutons de l'offre disparaissent ; la bande du haut reste : c'est un lien vers les conditions.
+  if (!fenetre || !fenetre.showModal) $('[data-ouvrir-offre]').forEach(function (b) { if (!b.hasAttribute('href')) (b.closest('li') || b).hidden = true; });
   if (fenetre && parEmail && fenetre.showModal) {
     var etat = memoire('ok-offre') || {};
     var feuille = matchMedia('(max-width: 640px)');
@@ -349,7 +362,7 @@
     $('[data-fermer]', fenetre).forEach(function (b) { b.addEventListener('click', fermer); });
     fenetre.addEventListener('click', function (e) { if (e.target === fenetre) fermer(); });   // clic sur le fond
     fenetre.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
-    $('[data-ouvrir-offre]').forEach(function (b) { b.addEventListener('click', function () { ouvrir(false); }); });
+    $('[data-ouvrir-offre]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); ouvrir(false); }); });
 
     var recemment = etat.ferme && Date.now() - etat.ferme < 14 * 864e5;
     var dejaVue = false; try { dejaVue = sessionStorage.getItem('ok-offre-vue'); } catch (err) {}
