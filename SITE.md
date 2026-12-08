@@ -9,7 +9,7 @@ Les polices (Google Fonts) et les animations (GSAP, Lenis) se chargent en ligne.
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Accueil refait le 08/12/2026 d’après la maquette du dossier : titre « Votre ménage fait, sans y penser. », test du code postal (`#verifier`), photo et carte « Inclus à chaque passage » ; cartes « Vous êtes… » (locations, bureaux, domicile, avec le prix de départ) ; « Nos engagements » ; « Comment ça se passe » en quatre étapes ; « Ils nous confient leur ménage » (`CLIENTS`) ; zones et crédit d’impôt ; une seule FAQ |
+| `index.html` | Accueil refait le 08/12/2026 d’après la maquette du dossier, avec les bons éléments de la version d’avant remis le même jour : titre « Votre ménage fait, sans y penser. », test du code postal (`#verifier`), photo sur le mur de faïence et fiche cochée « Inclus à chaque passage » ; bandeau qui défile ; cartes « Vous êtes… » (avec le prix de départ) ; « Vos questions. Une seule réponse. » (les six engagements, chacun avec son grand « oui ») ; « Comment ça se passe » ; « Ils nous confient leur ménage » (`CLIENTS`) ; zones en pastilles et crédit d’impôt avec la barre coupée en deux ; une seule FAQ |
 | `particuliers.html` | Ménage à domicile : prestations, **forfait mensuel** (`#forfait`, un ménage tous les quinze jours, ou 1, 2 ou 3 par semaine), nettoyages spécialisés (`#specialises` : canapés, moquettes, avant et après punaises de lit), réassurance, crédit d’impôt détaillé |
 | `locations.html` | Locations saisonnières : prestations, **simulateur conciergeries** (`#simulateur`), réassurance |
 | `entreprises.html` | Bureaux, commerces, hôtels et résidences, restaurants, copropriétés, moquettes, fin de chantier et remise en état (`#chantier`), **simulateur bureaux** (`#simulateur`), « Comment on démarre » (visite, cahier des charges, intervenant, suivi) |
@@ -35,9 +35,9 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 | Logo | « We K », le vaporisateur à la place du « l », puis « ean! ». Le flacon est aussi haut que le « K ». Le nom s’écrit pareil dans le texte des pages. Le flacon seul fait l’icône d’onglet. |
 | Couleurs | palette **« rose poudré »** du dossier du 08/12/2026 : fond `#FAF7F5`, cartes blanches `#FFFFFF`, encre `#14171A` (texte, boutons, bande de l’offre, « Nos engagements »), gris `#5A6068`, rose `#A84B67` (le « ! », le flacon, les liens, les surtitres), rose poudré `#EFDCD8` (carte crédit d’impôt, appel final), voile rose `#F3E6E3`. Elle remplace le rose bonbon `#F5B6CD` / `#E0528A` |
 | Polices | Bricolage Grotesque (titres, logo) et Figtree (texte), Google Fonts |
-| Haut de page | bande noire de l’offre sur toutes les pages, puis une barre blanche qui reste en haut (menu complet dès 1024 px, bouton menu en dessous). Accueil : titre fixe à gauche avec le test du code postal, photo du salon à droite. |
-| Signature | le flacon qui pschitte à son arrivée à l’écran (on appuie, la brume part) : logo, rideau d’ouverture, réponse « oui » du test du code postal et de l’appel final |
-| Mouvement | rideau d’ouverture (première visite sur ordinateur), apparition douce du haut de page et des cartes. Tout s’arrête si le visiteur a réduit les animations. |
+| Haut de page | bande noire de l’offre sur toutes les pages, puis la capsule blanche flottante qui reste en haut (menu complet dès 1024 px, bouton menu en dessous). Accueil : titre fixe à gauche avec le test du code postal ; à droite, la photo du salon sur un mur de faïence rose poudré qui file jusqu’au bord de l’écran, et la fiche cochée. |
+| Signature | le flacon qui pschitte à son arrivée à l’écran (on appuie, la brume part) : rideau d’ouverture, fiche cochée, bandeau qui défile (entre les mots), les « oui » des engagements, du test du code postal et de l’appel final, logo géant du pied de page |
+| Mouvement | rideau d’ouverture (première visite sur ordinateur), titre ligne par ligne, coches de la fiche une à une, photos dévoilées de bas en haut, bandeau qui défile, barre du crédit d’impôt qui se remplit, boutons magnétiques, logo géant en pied de page. Tout s’arrête si le visiteur a réduit les animations. |
 
 ## Réglages (en haut de `outils/build.py`)
 

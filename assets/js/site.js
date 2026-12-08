@@ -494,7 +494,8 @@
     $('[data-image]').forEach(function (cadre) {
       var img = cadre.querySelector('img'); if (!img) return;
       var par = cadre.hasAttribute('data-parallax');
-      gsap.fromTo(cadre, { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: cadre, start: 'top 90%', once: true } });
+      var rond = cadre.getAttribute('data-image-rayon') || '24px';   // 0px : la photo du haut d'une carte, déjà arrondie par la carte
+      gsap.fromTo(cadre, { clipPath: 'inset(100% 0% 0% 0% round ' + rond + ')' }, { clipPath: 'inset(0% 0% 0% 0% round ' + rond + ')', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: cadre, start: 'top 90%', once: true } });
       gsap.fromTo(img, { scale: par ? 1.38 : 1.25 }, { scale: par ? 1.14 : 1, duration: 1.9, ease: E, scrollTrigger: { trigger: cadre, start: 'top 90%', once: true } });
     });
     $('[data-parallax]').forEach(function (cadre) {

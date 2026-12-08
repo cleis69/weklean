@@ -1,14 +1,16 @@
 <section class="appel" aria-labelledby="appel-t">
   <div class="wrap">
+    <!-- La question à gauche, le grand « oui » au flacon à droite, comme dans la version d'avant. -->
     <div class="appel__carte">
-      <div>
-        <h2 id="appel-t" data-sans-split><span class="appel__q">On s’occupe de votre ménage&nbsp;?</span> {{oui}}</h2>
+      <div class="appel__texte">
+        <h2 id="appel-t" data-sans-split><span class="appel__q">On s’occupe de votre ménage&nbsp;?</span> <span class="sr">Oui.</span></h2>
         <!-- offre --><p class="appel__offre">Nouveau client&nbsp;: votre premier ménage est offert.</p><!-- /offre -->
+        <div class="appel__actions apparait">
+          <a class="btn btn--plein" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
+          <a class="btn btn--clair" href="{{tel}}">{{tel_affiche}}</a>
+        </div>
       </div>
-      <div class="appel__actions apparait">
-        <a class="btn btn--plein" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
-        <a class="btn btn--clair" href="{{tel}}">{{tel_affiche}}</a>
-      </div>
+      <p class="appel__oui" aria-hidden="true" data-vu><span class="oui">ou{{flacon}}</span></p>
     </div>
   </div>
 </section>
@@ -60,6 +62,7 @@
       <span class="pied__liens"><a href="conseils.html">Conseils</a><a href="recrutement.html">Nous rejoindre</a><a href="mentions-legales.html">Mentions légales</a></span>
     </div>
   </div>
+  <div class="signature" data-vu aria-hidden="true"><span>We K{{flacon_l}}ean<b>!</b></span></div>
   <template id="t-oui">{{oui}}</template>
 </footer>
 <!-- offre --><!-- fenetre -->

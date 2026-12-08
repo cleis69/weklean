@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=eabc2732">
+<link rel="stylesheet" href="assets/css/main.css?v=7ea4e219">
 <script>
 (function(h){
   h.classList.add('js');
@@ -66,7 +66,7 @@
   <div class="wrap ouverture__grille">
     <div class="ouverture__texte">
       <p class="surtitre surtitre--rose" data-intro-fondu>Société de ménage · Lyon et Paris</p>
-      <h1 class="ouverture__titre" data-intro-fondu>Votre ménage fait, <em>sans y penser.</em></h1>
+      <h1 class="ouverture__titre"><span class="ligne" data-intro><span>Votre ménage fait,</span></span> <span class="ligne" data-intro><span><em>sans y penser.</em></span></span></h1>
       <p class="ouverture__intro" data-intro-fondu>Locations saisonnières, bureaux, commerces et domiciles. Toujours le même intervenant, des produits écologiques, un devis gratuit et sans engagement.</p>
       <div class="ouverture__actions" data-intro-fondu>
         <a class="btn btn--plein" href="devis.html">Demander un devis gratuit <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -83,23 +83,30 @@
     </div>
     <div class="ouverture__visuel" data-intro-image>
       <div class="ouverture__photo"><img src="assets/img/salon.webp" alt="Salon clair et rangé, coussins en place et sol net" width="2200" height="1244" fetchpriority="high"></div>
-      <div class="inclus">
-        <p class="inclus__titre">Inclus à chaque passage</p>
-        <ul><li>Intervenant attitré</li><li>Remplaçant en cas d’absence</li><li>Sans engagement</li></ul>
+      <div class="inclus" data-vu>
+        <p class="inclus__tete"><span class="inclus__flacon" aria-hidden="true"><svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span>Inclus à chaque passage</span></p>
+        <ul><li style="--i:0">Intervenant attitré</li><li style="--i:1">Remplaçant en cas d’absence</li><li style="--i:2">Sans engagement</li></ul>
       </div>
     </div>
   </div>
 </section>
 
+<div class="defilant" data-defilant aria-hidden="true">
+  <div class="rangs">
+    <div class="rang">Entre deux voyageurs <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Linge de maison <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Bureaux <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Commerces <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Hôtels <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Fin de chantier <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Vitres <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Moquettes <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Grand nettoyage <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Ménage régulier <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Repassage <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Canapés <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></div>
+    <div class="rang">Entre deux voyageurs <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Linge de maison <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Bureaux <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Commerces <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Hôtels <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Fin de chantier <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Vitres <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Moquettes <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Grand nettoyage <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Ménage régulier <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Repassage <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg> Canapés <svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></div>
+  </div>
+</div>
+
 <section class="bloc bloc--accueil" aria-labelledby="cas-t">
   <div class="wrap">
-    <div class="cas__tete">
+    <div class="bloc__tete">
       <h2 id="cas-t">Vous êtes…</h2>
       <p class="apparait">Choisissez votre cas&nbsp;: prix estimé en une minute, devis confirmé gratuitement.</p>
     </div>
     <div class="cas">
       <article class="cas__carte apparait">
-        <div class="cas__photo"><img src="assets/img/studio.webp" alt="" width="1200" height="1490" loading="lazy"></div>
+        <div class="cas__photo" data-image data-image-rayon="0px" data-parallax="6"><img src="assets/img/studio.webp" alt="" width="1200" height="1490" loading="lazy"></div>
         <div class="cas__corps">
           <p class="surtitre surtitre--rose">Propriétaire ou conciergerie</p>
           <h3><a href="locations.html#simulateur">Locations saisonnières</a></h3>
@@ -109,7 +116,7 @@
         </div>
       </article>
       <article class="cas__carte apparait">
-        <div class="cas__photo"><img src="assets/img/bureau.webp" alt="" width="1200" height="1490" loading="lazy"></div>
+        <div class="cas__photo" data-image data-image-rayon="0px" data-parallax="6"><img src="assets/img/bureau.webp" alt="" width="1200" height="1490" loading="lazy"></div>
         <div class="cas__corps">
           <p class="surtitre surtitre--rose">Entreprise ou commerce</p>
           <h3><a href="entreprises.html#simulateur">Bureaux et commerces</a></h3>
@@ -119,7 +126,7 @@
         </div>
       </article>
       <article class="cas__carte apparait">
-        <div class="cas__photo"><img src="assets/img/chambre.webp" alt="" width="1200" height="1490" loading="lazy"></div>
+        <div class="cas__photo" data-image data-image-rayon="0px" data-parallax="6"><img src="assets/img/chambre.webp" alt="" width="1200" height="1490" loading="lazy"></div>
         <div class="cas__corps">
           <p class="surtitre surtitre--rose">Particulier</p>
           <h3><a href="particuliers.html#forfait">Ménage à domicile</a></h3>
@@ -134,21 +141,27 @@
 
 <section class="engagements" aria-labelledby="engagements-t">
   <div class="wrap">
-    <h2 id="engagements-t">Nos engagements</h2>
+    <div class="bloc__tete">
+      <h2 id="engagements-t">Vos questions. Une seule réponse.</h2>
+      <p class="apparait"><span class="surtitre surtitre--rose">Nos engagements</span> Ce que nous demandent les conciergeries, les entreprises et les particuliers avant un premier passage.</p>
+    </div>
     <ul class="engagements__liste">
-      <li class="apparait"><b>Devis gratuit</b> Et sans engagement&nbsp;: vous décidez après l’avoir lu.</li>
-      <li class="apparait"><b>Toujours la même personne</b> Un intervenant attitré qui connaît vos lieux et vos consignes.</li>
-      <li class="apparait"><b>Remplacé s’il est absent</b> Nous organisons le remplacement et vous prévenons.</li>
-      <li class="apparait"><b>En dehors de vos horaires</b> Tôt le matin, le soir ou le week-end.</li>
-      <li class="apparait"><b>Le linge, aussi</b> Lit fait, linge changé entre deux voyageurs.</li>
-      <li class="apparait"><b>Une facture par mois</b> Claire, au nom de votre société ou de votre foyer.</li>
+      <li class="apparait" data-vu><h3>Le devis est gratuit&nbsp;?</h3><span class="oui" aria-hidden="true">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span class="sr">Oui.</span><p>Et sans engagement&nbsp;: vous décidez après l’avoir lu.</p></li>
+      <li class="apparait" data-vu><h3>Toujours la même personne&nbsp;?</h3><span class="oui" aria-hidden="true">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span class="sr">Oui.</span><p>Un intervenant attitré, qui connaît vos lieux et vos consignes.</p></li>
+      <li class="apparait" data-vu><h3>Et s’il est absent&nbsp;?</h3><span class="oui" aria-hidden="true">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span class="sr">Oui.</span><p>Nous organisons son remplacement et nous vous prévenons.</p></li>
+      <li class="apparait" data-vu><h3>En dehors de vos horaires&nbsp;?</h3><span class="oui" aria-hidden="true">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span class="sr">Oui.</span><p>Tôt le matin, le soir ou le week-end.</p></li>
+      <li class="apparait" data-vu><h3>Le linge, aussi&nbsp;?</h3><span class="oui" aria-hidden="true">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span class="sr">Oui.</span><p>Lit fait, linge changé entre deux voyageurs.</p></li>
+      <li class="apparait" data-vu><h3>Une facture par mois&nbsp;?</h3><span class="oui" aria-hidden="true">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span class="sr">Oui.</span><p>Claire, au nom de votre société ou de votre foyer.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="bloc bloc--accueil" aria-labelledby="etapes-t">
   <div class="wrap">
-    <h2 class="titre-section" id="etapes-t">Comment ça se passe</h2>
+    <div class="bloc__tete">
+      <h2 id="etapes-t">Comment ça se passe</h2>
+      <p class="apparait">Quatre étapes, puis vous n’y pensez plus.</p>
+    </div>
     <ol class="parcours">
       <li class="apparait"><span class="parcours__n" aria-hidden="true">1</span><h3>Vous nous écrivez</h3><p>WhatsApp, téléphone ou formulaire&nbsp;: où, quoi, à quel rythme.</p></li>
       <li class="apparait"><span class="parcours__n" aria-hidden="true">2</span><h3>Nous faisons le point</h3><p>Surface, pièces, habitudes, accès.</p></li>
@@ -158,20 +171,31 @@
   </div>
 </section>
 
-<section class="bloc bloc--accueil clients" aria-labelledby="clients-t"><div class="wrap"><div class="clients__tete"><h2 id="clients-t">Ils nous confient leur ménage</h2></div><p class="clients__intro apparait">Les conciergeries qui nous confient le ménage de leurs logements entre deux voyageurs&nbsp;:</p><ul class="clients__noms apparait"><li>Subease Conciergerie</li><li>Flateo</li><li>Stay&amp;Care</li></ul></div></section>
+<section class="bloc bloc--accueil clients" aria-labelledby="clients-t"><div class="wrap"><div class="bloc__tete"><h2 id="clients-t">Ils nous confient leur ménage</h2><div class="apparait"><p>Les conciergeries qui nous confient le ménage de leurs logements entre deux voyageurs.</p></div></div><ul class="clients__noms apparait"><li>Subease Conciergerie</li><li>Flateo</li><li>Stay&amp;Care</li></ul></div></section>
 
 <section class="bloc bloc--accueil" aria-label="Zones et crédit d’impôt">
   <div class="wrap duo">
     <div class="duo__carte duo__carte--blanche apparait" id="zones">
       <h2>Lyon, Paris et alentours</h2>
-      <p>Auvergne-Rhône-Alpes&nbsp;: Rhône, Ain, Isère, Loire, Savoie, Haute-Savoie, Drôme, Ardèche.</p>
-      <p>Île-de-France&nbsp;: Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne, Yvelines, Essonne, Val-d’Oise, Seine-et-Marne.</p>
+      <div class="zone">
+        <h3>Lyon et Auvergne-Rhône-Alpes</h3>
+        <ul><li>Rhône</li><li>Ain</li><li>Isère</li><li>Loire</li><li>Savoie</li><li>Haute-Savoie</li><li>Drôme</li><li>Ardèche</li></ul>
+      </div>
+      <div class="zone">
+        <h3>Paris et Île-de-France</h3>
+        <ul><li>Paris</li><li>Hauts-de-Seine</li><li>Seine-Saint-Denis</li><li>Val-de-Marne</li><li>Yvelines</li><li>Essonne</li><li>Val-d’Oise</li><li>Seine-et-Marne</li></ul>
+      </div>
       <p>Ailleurs en France&nbsp;: sur demande. <a href="#verifier">Vérifier mon code postal</a></p>
     </div>
     <div class="duo__carte duo__carte--rose apparait">
       <p class="surtitre surtitre--rose">Particuliers</p>
       <h2>50&nbsp;% vous revient en crédit d’impôt</h2>
       <p class="credit-prix" role="img" aria-label="30 euros de l’heure, soit 15 euros après crédit d’impôt"><s aria-hidden="true">30&nbsp;€</s> <span aria-hidden="true">→</span> <b aria-hidden="true">15&nbsp;€</b> <small aria-hidden="true">de l’heure</small></p>
+      <div class="moitie__barre" aria-hidden="true"><i></i><i></i></div>
+      <div class="moitie__legende" aria-hidden="true">
+        <div><b>15&nbsp;€</b>ce que vous payez</div>
+        <div><b>15&nbsp;€</b>votre crédit d’impôt</div>
+      </div>
       <p>Ménage et repassage à domicile, imposable ou non. Attestation fiscale envoyée chaque année. Dans la limite des plafonds légaux.</p>
       <a class="lien" href="particuliers.html#credit">Comprendre le crédit d’impôt <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -179,7 +203,7 @@
 </section>
 
 <section class="bloc bloc--accueil" aria-labelledby="faq-t">
-  <div class="wrap faq-une">
+  <div class="wrap faq">
     <h2 id="faq-t">Questions fréquentes</h2>
     <div class="apparait" data-faq>
       <details>
@@ -213,15 +237,17 @@
 </main>
 <section class="appel" aria-labelledby="appel-t">
   <div class="wrap">
+    <!-- La question à gauche, le grand « oui » au flacon à droite, comme dans la version d'avant. -->
     <div class="appel__carte">
-      <div>
-        <h2 id="appel-t" data-sans-split><span class="appel__q">On s’occupe de votre ménage&nbsp;?</span> <span class="oui" aria-hidden="true">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span class="sr">Oui.</span></h2>
+      <div class="appel__texte">
+        <h2 id="appel-t" data-sans-split><span class="appel__q">On s’occupe de votre ménage&nbsp;?</span> <span class="sr">Oui.</span></h2>
         <!-- offre --><p class="appel__offre">Nouveau client&nbsp;: votre premier ménage est offert.</p><!-- /offre -->
+        <div class="appel__actions apparait">
+          <a class="btn btn--plein" href="devis.html">Demander un devis gratuit <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--clair" href="tel:+33765756200">07 65 75 62 00</a>
+        </div>
       </div>
-      <div class="appel__actions apparait">
-        <a class="btn btn--plein" href="devis.html">Demander un devis gratuit <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--clair" href="tel:+33765756200">07 65 75 62 00</a>
-      </div>
+      <p class="appel__oui" aria-hidden="true" data-vu><span class="oui">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span></p>
     </div>
   </div>
 </section>
@@ -273,6 +299,7 @@
       <span class="pied__liens"><a href="conseils.html">Conseils</a><a href="recrutement.html">Nous rejoindre</a><a href="mentions-legales.html">Mentions légales</a></span>
     </div>
   </div>
+  <div class="signature" data-vu aria-hidden="true"><span>We K<span class="sr">l</span><svg class="flacon flacon--l" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6 6c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="21" r="1.8"/></g></svg>ean<b>!</b></span></div>
   <template id="t-oui"><span class="oui" aria-hidden="true">ou<svg class="flacon" viewBox="0 0 44 100" aria-hidden="true"><path d="M38 4a4 4 0 0 0-4-4H18L4 4v7l14 2v5h16a4 4 0 0 0 4-4z"/><path d="M18 13h-4c-3 5-1 9 1 11h3c-2-3-2-7 0-11z"/><rect x="22" y="21" width="10" height="9" rx="1.5"/><path d="M14 40c0-6.5 3.5-10 9-10.5h8c5.5.5 9 4 9 10.5v53.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 14 93.5z"/><rect class="flacon__etiquette" x="18.5" y="52" width="17" height="28" rx="3"/><g class="flacon__brume"><path d="M-6-2c.8 4.7 1.6 5.6 6.5 7-4.9 1.4-5.7 2.3-6.5 7-.8-4.7-1.6-5.6-6.5-7 4.9-1.4 5.7-2.3 6.5-7z"/><circle cx="-17" cy="13" r="1.8"/><circle cx="-15" cy="-4" r="1.5"/></g></svg></span><span class="sr">Oui.</span></template>
 </footer>
 <!-- offre --><!-- fenetre -->
@@ -319,6 +346,6 @@
   <a class="rond" href="tel:+33765756200" aria-label="Appeler le 07 65 75 62 00"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
 </div>
 <script src="assets/js/calculs.js?v=531e4182" defer></script>
-<script src="assets/js/site.js?v=0a7d3a5b" defer></script>
+<script src="assets/js/site.js?v=0cb750e7" defer></script>
 </body>
 </html>

@@ -275,10 +275,10 @@ def _clients():
     noms = "".join(f"<li>{h.escape(c)}</li>" for c in CLIENTS)
     avis = "".join(f'<figure class="avis"><blockquote>{h.escape(a["texte"])}</blockquote>'
                    f'<figcaption>{h.escape(a["prenom"])} · {h.escape(a["cas"])}</figcaption></figure>' for a in AVIS)
+    intro = "Les conciergeries qui nous confient le ménage de leurs logements entre deux voyageurs." if CLIENTS else ""
     return ('<section class="bloc bloc--accueil clients" aria-labelledby="clients-t"><div class="wrap">'
-            f'<div class="clients__tete"><h2 id="clients-t">Ils nous confient leur ménage</h2>{note}</div>'
-            + (f'<p class="clients__intro apparait">Les conciergeries qui nous confient le ménage de leurs logements entre deux voyageurs&nbsp;:</p>'
-               f'<ul class="clients__noms apparait">{noms}</ul>' if CLIENTS else "")
+            f'<div class="bloc__tete"><h2 id="clients-t">Ils nous confient leur ménage</h2><div class="apparait"><p>{intro}</p>{note}</div></div>'
+            + (f'<ul class="clients__noms apparait">{noms}</ul>' if CLIENTS else "")
             + (f'<div class="clients__avis apparait">{avis}</div>' if AVIS else "")
             + "</div></section>")
 
