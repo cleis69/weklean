@@ -52,7 +52,7 @@ TARIFS = {
     },
     # Bureaux et commerces : prix à l'heure, en € HT.
     "bureaux": {
-        "taux": 28,
+        "taux": 32,          # grille tarifaire We Klean de décembre 2026 (avant : 28). Aussi le « à partir de » de l'accueil.
         "cadence": {"bureaux": 220, "commerce": 180, "sante": 140},  # m² entretenus en une heure
         "sanitaire": .15,    # heure ajoutée par bloc sanitaire, à chaque passage
         "fixe": .25,         # heure ajoutée à chaque passage : arrivée, chariot, poubelles, fermeture

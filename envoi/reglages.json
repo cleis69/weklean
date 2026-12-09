@@ -45,7 +45,7 @@
       "tva": 20
     },
     "bureaux": {
-      "taux": 28,
+      "taux": 32,
       "cadence": {
         "bureaux": 220,
         "commerce": 180,

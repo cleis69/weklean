@@ -70,9 +70,9 @@ Le calcul des simulateurs est dans `assets/js/calculs.js`, partagé par le site 
   - À Paris, le ménage seul coûte 42 à 45 € pour un studio, 57 à 69 € pour un T2 (Plamby, Urkey…).
   - Les conciergeries descendent avec les remises de volume (−5 % dès 20 ménages par mois, −10 % dès 50, −15 % dès 100) : 38 € le studio à −15 %.
   - Le linge reste à 14 € par lit (marché : 8 à 15 €). Le réassort passe à 6 € et les photos à 5 € (Veonet 9 €, Nettoyage Lyon 10 €).
-- **Bureaux, 28 € HT de l’heure.** C’est la médiane de Lyon (20 à 36 €). À Paris, les prix d’appel vont de 20 à 26 €.
+- **Bureaux, 32 € HT de l’heure** depuis le 09/12/2026, d’après la grille tarifaire We Klean de décembre 2026 (avant : 28 €, la médiane de Lyon, 20 à 36 € ; à Paris, prix d’appel de 20 à 26 €). Avec 32 €, le simulateur retombe sur les exemples de la grille : 208 € HT pour 150 m² une fois par semaine, 520 € trois fois, 832 € pour 300 m² trois fois.
   - 15 minutes sont ajoutées à chaque passage, et un passage par semaine dure au moins 1 h 30.
-  - Avec ces règles, les totaux mensuels tombent au niveau des devis publiés : 182 € pour 70 à 100 m² une fois par semaine (Be Kleen 190 €, LouClean 180–220 €), 728 € pour 300 m² trois fois par semaine (Be Kleen 600–800 €).
+  - À 28 €, les totaux tombaient au niveau des devis publiés : 182 € pour 70 à 100 m² une fois par semaine (Be Kleen 190 €, LouClean 180–220 €), 728 € pour 300 m² trois fois par semaine (Be Kleen 600–800 €). À 32 €, ils passent à 208 € et 832 €.
 
 ## Modifier le site
 
