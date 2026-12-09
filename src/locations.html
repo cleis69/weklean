@@ -79,12 +79,30 @@ page: locations
             <label class="puce"><input type="radio" name="linge" value="fourni" checked><span>Fourni et lavé par nous</span></label>
             <label class="puce"><input type="radio" name="linge" value="sur-place"><span>Le vôtre, déjà sur place</span></label>
           </div>
+          <div class="deux deux--sous" data-si="linge=fourni">
+            <div class="champ">
+              <label for="sc-doubles">Lits doubles <small>15&nbsp;€&nbsp;HT le set</small></label>
+              <div class="pas">
+                <button type="button" data-pas="-1" aria-label="Un lit double de moins">−</button>
+                <input id="sc-doubles" name="doubles" type="number" inputmode="numeric" min="0" max="10" value="1">
+                <button type="button" data-pas="1" aria-label="Un lit double de plus">+</button>
+              </div>
+            </div>
+            <div class="champ">
+              <label for="sc-simples">Lits simples <small>10&nbsp;€&nbsp;HT le set</small></label>
+              <div class="pas">
+                <button type="button" data-pas="-1" aria-label="Un lit simple de moins">−</button>
+                <input id="sc-simples" name="simples" type="number" inputmode="numeric" min="0" max="10" value="0">
+                <button type="button" data-pas="1" aria-label="Un lit simple de plus">+</button>
+              </div>
+            </div>
+          </div>
         </fieldset>
         <fieldset class="champ">
           <legend>En plus <small>facultatif</small></legend>
           <div class="puces">
             <label class="puce"><input type="checkbox" name="option" value="reassort"><span>Réassort des consommables</span></label>
-            <label class="puce"><input type="checkbox" name="option" value="photos"><span>Compte rendu photo</span></label>
+            <label class="puce"><input type="checkbox" name="option" value="urgence"><span>Urgence, dimanche ou jour férié</span></label>
           </div>
         </fieldset>
         <fieldset class="champ champ--dernier coord">
@@ -111,7 +129,7 @@ page: locations
         </div>
         <p class="simu__retour" role="status" aria-live="polite" data-envoi-email></p>
         <p class="simu__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
-        <p class="simu__note">Prix indicatifs hors taxes. Remise de 5&nbsp;% dès 20 ménages par mois, 10&nbsp;% dès 50, 15&nbsp;% dès 100. Le devis gratuit confirme le prix.</p>
+        <p class="simu__note">Prix indicatifs hors taxes. Set de linge&nbsp;: draps et serviettes. Urgence (moins de 3&nbsp;h), dimanche ou jour férié&nbsp;: +20&nbsp;% sur le ménage. Remise de 5&nbsp;% dès 20 ménages par mois, 10&nbsp;% dès 50, 15&nbsp;% dès 100. Le devis gratuit confirme le prix.</p>
       </aside>
     </form>
   </div>

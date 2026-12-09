@@ -5,6 +5,8 @@
 (function (g) {
   var SEMAINES = 52 / 12;
   var euros = function (n) { return Math.round(n).toLocaleString('fr-FR').replace(/\s/g, ' '); };
+  // Avec les centimes quand il y en a (97,50 € après crédit d'impôt, comme sur la grille tarifaire).
+  var centimes = function (n) { var c = Math.round(n * 100); return c % 100 ? euros(Math.floor(c / 100)) + ',' + ('0' + c % 100).slice(-2) : euros(c / 100); };
   var duree = function (h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh + ' h' + (mm ? ' ' + (mm < 10 ? '0' : '') + mm : ''); };
   var pluriel = function (n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); };
   // Le rythme des particuliers : 0,5 ménage par semaine, c'est un ménage tous les quinze jours.
@@ -16,22 +18,23 @@
     conciergerie: {
       taille: { studio: 'Studio', t2: '2 pièces', t3: '3 pièces', t4: '4 pièces et plus' },
       linge: { fourni: 'Fourni et lavé par nous', 'sur-place': 'Le vôtre, déjà sur place' },
-      option: { reassort: 'Réassort des consommables', photos: 'Compte rendu photo' }
+      option: { reassort: 'Réassort des consommables', urgence: 'Urgence, dimanche ou jour férié' }
     },
     bureaux: {
       local: { bureaux: 'Bureaux', commerce: 'Commerce ou boutique', sante: 'Cabinet médical ou paramédical' },
-      creneau: { tot: 'Tôt le matin', journee: 'En journée', soir: 'Le soir' },
+      creneau: { tot: 'Tôt le matin', journee: 'En journée', soir: 'Le soir', weekend: 'Le week-end ou un jour férié' },
       option: { vitres: 'Vitres intérieures, une fois par mois', consommables: 'Papier, savon et sacs fournis' }
     },
     particuliers: {
+      formule: { forfait: 'Ménage régulier, au forfait mensuel', ponctuel: 'Prestation ponctuelle' },
       option: { repassage: 'Repassage, 1 heure de plus' }
     }
   };
   // Les nombres : [minimum, maximum, valeur par défaut, valeurs permises (des entiers si absent)], comme dans la page.
   var NOMBRES = {
-    conciergerie: { logements: [1, 200, 1], rotations: [1, 31, 8] },
+    conciergerie: { logements: [1, 200, 1], rotations: [1, 31, 8], doubles: [0, 10, 1], simples: [0, 10, 0] },
     bureaux: { surface: [20, 1500, 150], passages: [1, 5, 3], sanitaires: [0, 20, 1] },
-    particuliers: { frequence: [.5, 3, 1, [.5, 1, 2, 3]], duree: [2, 4, 3] }
+    particuliers: { frequence: [.5, 3, 1, [.5, 1, 2, 3]], duree: [2, 4, 3], heures: [2, 12, 4] }
   };
   var NOMS = { conciergerie: 'Locations saisonnières', bureaux: 'Bureaux et commerces', particuliers: 'Forfait ménage à domicile' };
 
@@ -62,13 +65,42 @@
 
   // Chaque simulateur rend : le grand prix, le détail, la ligne surlignée,
   // le résumé des choix (e-mail) et le message WhatsApp.
+  // La prestation ponctuelle des particuliers (grand nettoyage, vitres, emménagement, déménagement) :
+  // un prix à l'heure, 2 heures au moins, et le même crédit d'impôt.
+  function ponctuel(t, v) {
+    var prix = v.heures * t.ponctuel, net = prix * (1 - t.credit / 100);
+    var resume = [['Prestation', 'ponctuelle (grand nettoyage, vitres, emménagement ou déménagement)'], ['Durée', duree(v.heures)]];
+    return {
+      nom: 'Ménage ponctuel à domicile',
+      prix: prix, unite: 'TTC la prestation',
+      lignes: [['Prestation ponctuelle', duree(v.heures)],
+               ['Prix de l’heure', t.ponctuel + ' € TTC'],
+               ['Crédit d’impôt de ' + t.credit + ' %', '−' + centimes(prix - net) + ' €']],
+      bas: ['Après crédit d’impôt', centimes(net) + ' €'],
+      annonce: euros(prix) + ' euros, ' + centimes(net) + ' euros après crédit d’impôt.',
+      resume: resume,
+      estimation: euros(prix) + ' € TTC, ' + centimes(net) + ' € après crédit d’impôt',
+      message: ['Bonjour We Klean, je souhaite une prestation ponctuelle de ménage à domicile.', '']
+        .concat(resume.map(function (r) { return r[0] + ' : ' + r[1]; }))
+        .concat(['', 'Estimation du simulateur : ' + euros(prix) + ' € TTC, ' + centimes(net) + ' € après crédit d’impôt.'])
+    };
+  }
+
   var CALCULS = {
     conciergerie: function (T, v, lib) {
-      var t = T.conciergerie, lits = t.lits[v.taille], prix = t.menage[v.taille];
-      var lignes = [['Ménage complet, lits faits', prix]];
-      if (v.linge === 'fourni') { prix += lits * t.linge; lignes.push(['Linge pour ' + pluriel(lits, 'lit'), lits * t.linge]); }
+      var t = T.conciergerie, menage = t.menage[v.taille], prix = menage;
+      var lignes = [['Ménage complet, lits faits', menage]];
+      // Urgence (moins de 3 h), dimanche ou jour férié : le ménage est majoré, pas le linge ni le réassort.
+      if (v.option.indexOf('urgence') > -1 && t.urgence) { var ur = menage * t.urgence / 100; prix += ur; lignes.push(['Urgence, dimanche ou jour férié, +' + t.urgence + ' %', ur]); }
+      // Le linge se compte par set (draps et serviettes) : un prix pour un lit double, un autre pour un lit simple.
+      var sets = [], linge = 0;
+      if (v.linge === 'fourni') {
+        if (v.doubles) { sets.push(v.doubles + (v.doubles > 1 ? ' lits doubles' : ' lit double')); linge += v.doubles * t.linge.double; }
+        if (v.simples) { sets.push(v.simples + (v.simples > 1 ? ' lits simples' : ' lit simple')); linge += v.simples * t.linge.simple; }
+        if (linge) { prix += linge; lignes.push(['Linge fourni et lavé, ' + sets.join(' et '), linge]); }
+      }
       if (v.option.indexOf('reassort') > -1) { prix += t.reassort; lignes.push(['Réassort des consommables', t.reassort]); }
-      if (v.option.indexOf('photos') > -1) { prix += t.photos; lignes.push(['Compte rendu photo', t.photos]); }
+      lignes.push(['Compte rendu photo et dégâts signalés', 'offert']);
       var nb = v.logements * v.rotations, remise = 0;
       t.remises.forEach(function (r) { if (nb >= r[0]) remise = r[1]; });
       if (remise) { lignes.push(['Remise, ' + nb + ' ménages par mois', '−' + remise + ' %']); prix *= 1 - remise / 100; }
@@ -78,7 +110,7 @@
       var resume = [
         ['Logements', v.logements + ' (' + lib('taille') + ')'],
         ['Ménages', v.rotations + ' par mois et par logement'],
-        ['Linge', v.linge === 'fourni' ? 'fourni et lavé par We Klean' : 'le vôtre, déjà sur place']
+        ['Linge', v.linge !== 'fourni' ? 'le vôtre, déjà sur place' : sets.length ? 'fourni et lavé par We Klean, ' + sets.join(' et ') : 'aucun lit à faire']
       ];
       if (v.option.length) resume.push(['En plus', lib('option').toLowerCase()]);
       return {
@@ -100,6 +132,8 @@
       var passages = v.passages * SEMAINES, entretien = heures * t.taux * passages;
       var lignes = [['Entretien mensuel (' + duree(heures) + ' par passage)', entretien], ['Passages par mois', '≈ ' + Math.round(passages)]];
       var mois = entretien;
+      // Le week-end et les jours fériés sont majorés ; tôt le matin, en journée ou le soir, même prix.
+      if (v.creneau === 'weekend' && t.weekend) { var we = entretien * t.weekend / 100; mois += we; lignes.push(['Week-end et jours fériés, +' + t.weekend + ' %', we]); }
       if (v.option.indexOf('vitres') > -1) { var vi = Math.max(t.vitres_min, v.surface * t.vitres); mois += vi; lignes.push(['Vitres intérieures, une fois par mois', vi]); }
       if (v.option.indexOf('consommables') > -1 && v.sanitaires) { var co = v.sanitaires * t.consommables * passages; mois += co; lignes.push(['Papier, savon et sacs', co]); }
       var resume = [
@@ -120,6 +154,7 @@
       };
     },
     particuliers: function (T, v) {
+      if (v.formule === 'ponctuel') return ponctuel(T.particuliers, v);
       var t = T.particuliers, h = v.duree + (v.option.indexOf('repassage') > -1 ? t.repassage : 0);
       var heures = h * v.frequence * SEMAINES, mois = heures * t.taux, net = mois * (1 - t.credit / 100);
       var resume = [
@@ -130,14 +165,14 @@
         prix: mois, unite: 'TTC par mois',
         lignes: [[v.frequence === .5 ? '1 ménage de ' + duree(h) + ' tous les quinze jours' : pluriel(v.frequence, 'ménage') + ' de ' + duree(h) + ' par semaine', '≈ ' + Math.round(heures) + ' h par mois'],
                  ['Prix de l’heure', t.taux + ' € TTC'],
-                 ['Crédit d’impôt de ' + t.credit + ' %', '−' + euros(mois - net) + ' €']],
-        bas: ['Après crédit d’impôt', euros(net) + ' € par mois'],
-        annonce: euros(mois) + ' euros par mois, ' + euros(net) + ' euros après crédit d’impôt.',
+                 ['Crédit d’impôt de ' + t.credit + ' %', '−' + centimes(mois - net) + ' €']],
+        bas: ['Après crédit d’impôt', centimes(net) + ' € par mois'],
+        annonce: euros(mois) + ' euros par mois, ' + centimes(net) + ' euros après crédit d’impôt.',
         resume: resume,
-        estimation: euros(mois) + ' € TTC par mois, ' + euros(net) + ' € après crédit d’impôt',
+        estimation: euros(mois) + ' € TTC par mois, ' + centimes(net) + ' € après crédit d’impôt',
         message: ['Bonjour We Klean, je souhaite un forfait de ménage à domicile.', '']
           .concat(resume.map(function (r) { return r[0] + ' : ' + r[1]; }))
-          .concat(['', 'Estimation du simulateur : ' + euros(mois) + ' € TTC par mois, ' + euros(net) + ' € après crédit d’impôt.'])
+          .concat(['', 'Estimation du simulateur : ' + euros(mois) + ' € TTC par mois, ' + centimes(net) + ' € après crédit d’impôt.'])
       };
     }
   };
@@ -145,7 +180,7 @@
   function calculer(type, T, brut) {
     var v = normaliser(type, brut); if (!v || !T || !T[type]) return null;
     var r = CALCULS[type](T, v, function (cle) { return libelle(type, cle, v); });
-    r.type = type; r.nom = NOMS[type]; r.valeurs = v;
+    r.type = type; r.nom = r.nom || NOMS[type]; r.valeurs = v;
     return r;
   }
 

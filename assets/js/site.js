@@ -283,7 +283,15 @@
         l.classList.toggle('puce--grisee', off);
       });
     }
+    // Un champ qui ne vaut que pour un choix (data-si="linge=fourni") n'apparaît qu'avec ce choix.
+    function conditions() {
+      $('[data-si]', form).forEach(function (el) {
+        var c = el.getAttribute('data-si').split('='), coche = form.querySelector('[name="' + c[0] + '"]:checked');
+        el.hidden = !coche || coche.value !== c[1];
+      });
+    }
     function maj(tout_de_suite) {
+      conditions();
       besoins();
       var r = K.calculer(type, T, lire());
       $('.glisse', form).forEach(function (g) {
@@ -292,6 +300,7 @@
         if (o) o.textContent = (+g.value).toLocaleString('fr-FR') + ' m²' + (+g.value >= +g.max ? ' et plus' : '');
       });
       compter(r.prix);
+      if (sortie('unite')) sortie('unite').textContent = r.unite;
       sortie('lignes').innerHTML = r.lignes.map(function (l) {
         return '<li><span>' + l[0] + '</span><b>' + (typeof l[1] === 'number' ? K.euros(l[1]) + ' €' : l[1]) + '</b></li>';
       }).join('');

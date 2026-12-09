@@ -62,17 +62,21 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 Les départements desservis par le test du code postal sont dans `assets/js/site.js` (`ZONES`). Hors de ces départements, la réponse est « Sur demande ».
 Le calcul des simulateurs est dans `assets/js/calculs.js`, partagé par le site et le service d’envoi (le prix envoyé par e-mail est recalculé côté serveur) ; les prix, eux, ne se changent que dans `TARIFS`. Après un changement de prix, refaites le build puis `npm run deploy` dans `envoi/`, sinon les e-mails gardent les anciens prix.
 
-**D’où viennent les prix (relevés le 04/12/2026 sur les sites des concurrents) :**
+**D’où viennent les prix : la grille tarifaire We Klean de décembre 2026** (la même que les plaquettes et les flyers), reprise dans `TARIFS` le 09/12/2026. Un prix qui change sur la grille se change dans `TARIFS`, puis build. Le simulateur retombe sur chaque exemple de la grille (vérifié le 09/12/2026).
 
-- **Particuliers, 30 € TTC de l’heure** (15 € après crédit d’impôt). C’est la médiane des entreprises avec salariés : 29,95 € à Lyon, 30,90 € à Paris. Les prix vont de 23,20 € (plateformes d’indépendants) à 36 € (Tylliance, Lyon). Wecasa est à 28,90 € et O2 à 32,10–36,10 € à Lyon.
-- **Locations, à partir de 45 / 55 / 70 / 90 € HT** (studio, T2, T3, T4), lits faits avec le linge du propriétaire :
-  - À Lyon, les spécialistes demandent 65 à 79 € pour un studio (Nettoyage Lyon, Veonet). La plateforme BNB Cleaning est à 23–37 €.
-  - À Paris, le ménage seul coûte 42 à 45 € pour un studio, 57 à 69 € pour un T2 (Plamby, Urkey…).
-  - Les conciergeries descendent avec les remises de volume (−5 % dès 20 ménages par mois, −10 % dès 50, −15 % dès 100) : 38 € le studio à −15 %.
-  - Le linge reste à 14 € par lit (marché : 8 à 15 €). Le réassort passe à 6 € et les photos à 5 € (Veonet 9 €, Nettoyage Lyon 10 €).
-- **Bureaux, 32 € HT de l’heure** depuis le 09/12/2026, d’après la grille tarifaire We Klean de décembre 2026 (avant : 28 €, la médiane de Lyon, 20 à 36 € ; à Paris, prix d’appel de 20 à 26 €). Avec 32 €, le simulateur retombe sur les exemples de la grille : 208 € HT pour 150 m² une fois par semaine, 520 € trois fois, 832 € pour 300 m² trois fois.
-  - 15 minutes sont ajoutées à chaque passage, et un passage par semaine dure au moins 1 h 30.
-  - À 28 €, les totaux tombaient au niveau des devis publiés : 182 € pour 70 à 100 m² une fois par semaine (Be Kleen 190 €, LouClean 180–220 €), 728 € pour 300 m² trois fois par semaine (Be Kleen 600–800 €). À 32 €, ils passent à 208 € et 832 €.
+- **Locations saisonnières, en € HT par ménage** : studio 45, 2 pièces 50, 3 pièces 70, 4 pièces et plus 110 (avant : 55 et 90 pour le 2 et le 4 pièces).
+  - Linge fourni et lavé, par set (draps et serviettes) : 15 € par lit double, 10 € par lit simple. Le client indique ses lits dans le simulateur (avant : 14 € par lit, nombre de lits deviné d’après la taille).
+  - Réassort des consommables : 6 €. Compte rendu photo et dégâts signalés : offerts (avant : 5 € en option).
+  - Urgence (moins de 3 h), dimanche ou jour férié : +20 % sur le ménage, en option dans le simulateur.
+  - Remises de volume : −5 % dès 20 ménages par mois, −10 % dès 50, −15 % dès 100.
+- **Bureaux et commerces, 32 € HT de l’heure** (avant : 28 €). Même prix tôt le matin, en journée ou le soir ; +25 % le week-end et les jours fériés (choix « Le week-end ou un jour férié » du créneau).
+  - Durée : 1 h minimum, 1 h 30 s’il n’y a qu’un passage par semaine ; 15 minutes ajoutées à chaque passage.
+  - Vitres intérieures 0,15 € le m², 45 € au moins. Consommables 1,50 € par sanitaire et par passage.
+  - Exemples de la grille : 208 € HT pour 150 m² une fois par semaine, 520 € trois fois, 832 € pour 300 m² trois fois.
+- **Ménage à domicile, 30 € TTC de l’heure** au forfait mensuel (15 € après crédit d’impôt) : 195 € tous les 15 jours 3 h, 260 € une fois 2 h par semaine, 390 € une fois 3 h, 780 € deux fois 3 h, 1 170 € trois fois 3 h.
+  - Prestation ponctuelle (grand nettoyage, vitres, emménagement, déménagement) : 35 € TTC de l’heure, 2 h minimum. Choix « Une fois » dans le simulateur.
+
+Pour mémoire, les relevés du 04/12/2026 chez les concurrents : particuliers 29,95 € à Lyon et 30,90 € à Paris (médianes) ; studio en location 65 à 79 € chez les spécialistes lyonnais, 42 à 45 € à Paris ; bureaux 20 à 36 € de l’heure à Lyon.
 
 ## Modifier le site
 
@@ -106,7 +110,7 @@ Le 4 décembre 2026, comparaison avec bekleen.net : repris le champ « Société
 ## À valider avant la mise en ligne
 
 - **WhatsApp** : vérifier que le 07 65 75 62 00 a bien un compte WhatsApp (sinon, les boutons WhatsApp ne mènent nulle part).
-- **Tarifs des simulateurs** (`TARIFS`) : calés sur le marché, mais pas encore sur vos coûts ni sur les prix déjà facturés à vos conciergeries. La ligne « Soit, TVA comprise » suppose une TVA à 20 % (`tva` : 0 la retire si la société n’en facture pas).
+- **Tarifs des simulateurs** (`TARIFS`) : alignés sur la grille tarifaire de décembre 2026 le 09/12/2026. La ligne « Soit, TVA comprise » suppose une TVA à 20 % (`tva` : 0 la retire si la société n’en facture pas). Le service d’envoi des e-mails garde les anciens prix tant que `npm run deploy` n’a pas été relancé dans `envoi/`.
 - **Nom** : **We Klean** (en deux mots depuis le 7 décembre), choisi le 6 décembre 2026 (Queen Klean avant, le 4). Recherche INPI pas faite. Vu le 4 décembre : une société de ménage WEKLEAN existe déjà dans le Val-de-Marne, plusieurs sociétés « WE CLEAN » aussi (dont trois dans le Rhône), et weklean.com est pris.
 - **Ancien nom écarté** : une entreprise de nettoyage « Oui Clean » (ouiclean.fr, Lyon 3e et Bron) existe déjà, dans le même métier, et a déposé la marque « oui clean la qualité d’un service responsable » (INPI n° 4091104, 2014, renouvelée, classes 37 et 44). Deux autres marques proches existent en classe 37 : « OuiClean » (n° 4672343, 2020) et « Ouïe Clean » (n° 4398303, 2017). D’où le changement de nom.
 - **E-mail et Instagram** : encore à l’ancien nom (`contact@ms-vdk.fr`, `madame.vdk`).

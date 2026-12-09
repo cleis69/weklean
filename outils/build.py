@@ -35,24 +35,25 @@ HORAIRES = "Du lundi au vendredi, 9\u00a0h\u00a0–\u00a018\u00a0h<br>Le samedi,
 FACEBOOK = "https://www.facebook.com/profile.php?id=61579621933304"
 INSTAGRAM = "https://www.instagram.com/madame.vdk"
 
-# ⚠️ TARIFS : la base des simulateurs. Ajustés le 4 décembre 2026 sur les prix publiés par les
-# concurrents à Lyon et à Paris (voir SITE.md). À confronter à vos coûts réels avant la mise en ligne.
+# ⚠️ TARIFS : la base des simulateurs et des prix « à partir de » de l'accueil.
+# Repris le 9 décembre 2026 de la grille tarifaire We Klean de décembre 2026, qui fait référence
+# (la même que les plaquettes et les flyers). Un prix qui change sur la grille change ici.
 TARIFS = {
-    # Conciergeries et propriétaires : prix par ménage entre deux voyageurs, en € HT.
-    # Le prix de base vise les propriétaires en direct ; les conciergeries, qui commandent
-    # beaucoup de ménages, descendent avec les remises de volume.
+    # Conciergeries et propriétaires : prix par ménage entre deux voyageurs, en € HT, hors linge.
+    # Les conciergeries, qui commandent beaucoup de ménages, descendent avec les remises de volume.
     "conciergerie": {
-        "menage": {"studio": 45, "t2": 55, "t3": 70, "t4": 90},  # ménage complet, lits faits
-        "lits": {"studio": 1, "t2": 1, "t3": 2, "t4": 3},          # lits à faire, selon la taille
-        "linge": 14,       # par lit : draps et serviettes fournis, lavés, repassés
-        "reassort": 6,     # réassort des consommables du propriétaire
-        "photos": 5,       # compte rendu photo après chaque passage
+        "menage": {"studio": 45, "t2": 50, "t3": 70, "t4": 110},  # ménage complet, lits faits
+        "linge": {"double": 15, "simple": 10},  # par set (draps + serviettes), fourni et lavé
+        "reassort": 6,     # réassort des consommables, par ménage
+        "urgence": 20,     # urgence (moins de 3 h), dimanche ou jour férié : + X % sur le ménage
         "remises": [[20, 5], [50, 10], [100, 15]],  # à partir de N ménages par mois : − X %
         "tva": 20,         # taux de TVA, pour afficher aussi le prix TTC (0 : ligne retirée)
+        # Le compte rendu photo et le signalement des dégâts sont offerts : une ligne « offert » dans le détail.
     },
     # Bureaux et commerces : prix à l'heure, en € HT.
     "bureaux": {
-        "taux": 32,          # grille tarifaire We Klean de décembre 2026 (avant : 28). Aussi le « à partir de » de l'accueil.
+        "taux": 32,          # tarif horaire. Aussi le « à partir de » de l'accueil.
+        "weekend": 25,       # week-end et jours fériés : + X % (tôt le matin ou le soir : même prix)
         "cadence": {"bureaux": 220, "commerce": 180, "sante": 140},  # m² entretenus en une heure
         "sanitaire": .15,    # heure ajoutée par bloc sanitaire, à chaque passage
         "fixe": .25,         # heure ajoutée à chaque passage : arrivée, chariot, poubelles, fermeture
@@ -62,9 +63,12 @@ TARIFS = {
         "vitres_min": 45,
         "consommables": 1.5, # papier, savon, sacs : € HT par sanitaire et par passage
     },
-    # Particuliers : forfait mensuel, 1, 2 ou 3 ménages par semaine de 2, 3 ou 4 heures. Prix à l'heure en € TTC.
+    # Particuliers, prix à l'heure en € TTC :
+    # le forfait mensuel (tous les 15 jours, ou 1, 2 ou 3 ménages par semaine de 2, 3 ou 4 heures)
+    # et la prestation ponctuelle (grand nettoyage, vitres, emménagement, déménagement), 2 h au moins.
     "particuliers": {
         "taux": 30,
+        "ponctuel": 35,
         "repassage": 1,      # heure ajoutée à chaque ménage
         "credit": 50,        # crédit d'impôt, en %
     },
@@ -387,7 +391,7 @@ def build():
         cname.write_text(u.hostname + "\n")
         print("✓ CNAME", u.hostname)
     print("✓ sitemap.xml, robots.txt —", site)
-    print("⚠️  Tarifs provisoires : les simulateurs utilisent TARIFS, en haut de outils/build.py.")
+    print("✓ Tarifs : grille tarifaire We Klean de décembre 2026 (TARIFS, en haut de outils/build.py)")
     if OFFRE["active"] and not ENVOI_API:
         print("⚠️  Envoi des e-mails : ENVOI_API est vide. En ligne, la fenêtre de l'offre et les boutons e-mail restent cachés.")
     if "ms-vdk" in EMAIL:

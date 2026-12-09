@@ -48,6 +48,23 @@ page: particuliers
     <form class="simu" data-simu="particuliers" data-wa="{{tel_intl}}" action="devis.html#particulier" novalidate>
       <div class="fiche">
         <fieldset class="champ">
+          <legend>Votre besoin</legend>
+          <div class="puces">
+            <label class="puce"><input type="radio" name="formule" value="forfait" checked><span>Un ménage régulier, au forfait mensuel</span></label>
+            <label class="puce"><input type="radio" name="formule" value="ponctuel"><span>Une fois&nbsp;: grand nettoyage, vitres, emménagement, déménagement</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="champ" data-si="formule=ponctuel">
+          <legend>Nombre d’heures <small>2&nbsp;h minimum, 35&nbsp;€&nbsp;TTC de l’heure</small></legend>
+          <div class="deux deux--sous">
+            <div class="pas">
+              <button type="button" data-pas="-1" aria-label="Une heure de moins">−</button>
+              <input id="sp-heures" name="heures" type="number" inputmode="numeric" min="2" max="12" value="4" aria-label="Nombre d’heures">
+              <button type="button" data-pas="1" aria-label="Une heure de plus">+</button>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset class="champ" data-si="formule=forfait">
           <legend>Rythme des ménages</legend>
           <div class="puces puces--grandes puces--quatre">
             <label class="puce"><input type="radio" name="frequence" value="0.5"><span><em>1</em> tous les 15&nbsp;jours</span></label>
@@ -56,7 +73,7 @@ page: particuliers
             <label class="puce"><input type="radio" name="frequence" value="3"><span><em>3</em> par semaine</span></label>
           </div>
         </fieldset>
-        <fieldset class="champ">
+        <fieldset class="champ" data-si="formule=forfait">
           <legend>Durée de chaque ménage <small>2 h pour un studio, 3 h pour un 3 pièces, 4 h pour une maison</small></legend>
           <div class="puces">
             <label class="puce"><input type="radio" name="duree" value="2"><span>2 heures</span></label>
@@ -64,7 +81,7 @@ page: particuliers
             <label class="puce"><input type="radio" name="duree" value="4"><span>4 heures</span></label>
           </div>
         </fieldset>
-        <fieldset class="champ">
+        <fieldset class="champ" data-si="formule=forfait">
           <legend>En plus <small>facultatif</small></legend>
           <div class="puces">
             <label class="puce"><input type="checkbox" name="option" value="repassage"><span>Repassage, 1 heure de plus</span></label>
@@ -93,7 +110,7 @@ page: particuliers
         </div>
         <p class="simu__retour" role="status" aria-live="polite" data-envoi-email></p>
         <p class="simu__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
-        <p class="simu__note">Forfait calculé sur 52 semaines et lissé sur 12 mois. Prix indicatif, confirmé par un devis gratuit. Crédit d’impôt dans la limite des plafonds légaux.</p>
+        <p class="simu__note">Forfait calculé sur 52 semaines et lissé sur 12 mois. Prestation ponctuelle&nbsp;: 35&nbsp;€&nbsp;TTC de l’heure, 2&nbsp;h minimum. Prix indicatif, confirmé par un devis gratuit. Crédit d’impôt dans la limite des plafonds légaux.</p>
       </aside>
     </form>
   </div>

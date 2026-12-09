@@ -15,19 +15,16 @@
     "conciergerie": {
       "menage": {
         "studio": 45,
-        "t2": 55,
+        "t2": 50,
         "t3": 70,
-        "t4": 90
+        "t4": 110
       },
-      "lits": {
-        "studio": 1,
-        "t2": 1,
-        "t3": 2,
-        "t4": 3
+      "linge": {
+        "double": 15,
+        "simple": 10
       },
-      "linge": 14,
       "reassort": 6,
-      "photos": 5,
+      "urgence": 20,
       "remises": [
         [
           20,
@@ -46,6 +43,7 @@
     },
     "bureaux": {
       "taux": 32,
+      "weekend": 25,
       "cadence": {
         "bureaux": 220,
         "commerce": 180,
@@ -61,6 +59,7 @@
     },
     "particuliers": {
       "taux": 30,
+      "ponctuel": 35,
       "repassage": 1,
       "credit": 50
     }

@@ -518,6 +518,11 @@ textarea.saisie { resize: vertical; min-height: 110px; }
 .bloc--blanc .simu .puce input:checked + span { background: var(--encre); }
 .champ--dernier { margin-bottom: 0; }
 .simu .deux { margin-bottom: clamp(26px, 3vw, 36px); }
+/* Les nombres rattachés à un choix (les lits du linge fourni, les heures d'une prestation ponctuelle). */
+.simu .deux.deux--sous { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px 16px; margin-bottom: 0; }   /* côte à côte s'il y a la place, l'un sous l'autre sur téléphone */
+.puces + .deux--sous { margin-top: 20px; }
+.deux--sous .champ { margin-bottom: 0; }
+.deux--sous .champ > label { font-size: 17px; margin-bottom: 10px; }
 .saisie--courte { max-width: 12em; }
 .champ__valeur { margin-left: 10px; color: var(--encre); font-weight: 700; font-variant-numeric: tabular-nums; }
 .puces--chiffres .puce span { justify-content: center; min-width: 58px; padding: 0 12px; font: 700 19px/1 var(--titres); }
