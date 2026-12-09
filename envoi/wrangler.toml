@@ -5,12 +5,12 @@ compatibility_date = "2026-11-01"
 
 [vars]
 # Adresse d'envoi : elle doit être validée dans Brevo (Expéditeurs, domaines et IP dédiées).
-# ⚠️ Provisoire : à remplacer par l'adresse du domaine We Klean quand il existera (décidé le 04/12/2026).
-EXPEDITEUR = "contact@ms-vdk.fr"
+# Depuis le 09/12/2026. ⚠️ Le domaine weklean.fr doit d'abord exister et être authentifié dans Brevo.
+EXPEDITEUR = "contact@weklean.fr"
 EXPEDITEUR_NOM = "We Klean"
 # Reçoit chaque demande de devis et, si NOTIFIER_OFFRE vaut "oui", chaque code de bienvenue envoyé.
-# ⚠️ Provisoire, comme EXPEDITEUR.
-DESTINATAIRE = "contact@ms-vdk.fr"
+# ⚠️ Ne reçoit rien tant que la boîte mail de weklean.fr n'est pas créée.
+DESTINATAIRE = "contact@weklean.fr"
 NOTIFIER_OFFRE = "oui"
 # Numéros des listes Brevo (Contacts > Listes). Vide : le contact n'est rangé dans aucune liste.
 LISTE_OFFRE = ""        # « Offre de bienvenue » : chaque adresse qui reçoit un code

@@ -46,7 +46,7 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 | `SITE_URL` | adresse publique (GitHub Pages, puis le vrai domaine) |
 | `NOM` | le nom en texte brut, là où le flacon ne se dessine pas (onglet, Google, partages, WhatsApp) : **We Klean** |
 | `TEL_AFFICHE`, `TEL_INTERNATIONAL` | 07 65 75 62 00, repris de ms-vdk.fr (appel et WhatsApp) |
-| `EMAIL` | ⚠️ encore `contact@ms-vdk.fr` : à remplacer par l’adresse du nouveau domaine |
+| `EMAIL` | `contact@weklean.fr` depuis le 09/12/2026 (avant : `contact@ms-vdk.fr`) |
 | `HORAIRES`, `FACEBOOK`, `INSTAGRAM` | repris de ms-vdk.fr (pied de page, devis) |
 | `TARIFS` | ⚠️ prix des trois simulateurs, **calés le 04/12/2026 sur les prix publiés des concurrents** (voir plus bas) : conciergeries (€ HT par ménage, linge, options, remises de volume, TVA pour la ligne TTC), bureaux (taux horaire, m² par heure selon le local, sanitaires, temps fixe par passage, minimum, vitres, consommables), particuliers (taux horaire TTC, repassage, crédit d’impôt) |
 | `OFFRE` | l’offre de bienvenue : `active` (`False` retire la fenêtre et les mentions), `titre`, `condition`, `validite_mois` (3 : durée de validité du code), `fin` (date de fin affichée, ex. `31/03/2027`, vide : pas de date) |
@@ -113,7 +113,8 @@ Le 4 décembre 2026, comparaison avec bekleen.net : repris le champ « Société
 - **Tarifs des simulateurs** (`TARIFS`) : alignés sur la grille tarifaire de décembre 2026 le 09/12/2026. La ligne « Soit, TVA comprise » suppose une TVA à 20 % (`tva` : 0 la retire si la société n’en facture pas). Le service d’envoi des e-mails garde les anciens prix tant que `npm run deploy` n’a pas été relancé dans `envoi/`.
 - **Nom** : **We Klean** (en deux mots depuis le 7 décembre), choisi le 6 décembre 2026 (Queen Klean avant, le 4). Recherche INPI pas faite. Vu le 4 décembre : une société de ménage WEKLEAN existe déjà dans le Val-de-Marne, plusieurs sociétés « WE CLEAN » aussi (dont trois dans le Rhône), et weklean.com est pris.
 - **Ancien nom écarté** : une entreprise de nettoyage « Oui Clean » (ouiclean.fr, Lyon 3e et Bron) existe déjà, dans le même métier, et a déposé la marque « oui clean la qualité d’un service responsable » (INPI n° 4091104, 2014, renouvelée, classes 37 et 44). Deux autres marques proches existent en classe 37 : « OuiClean » (n° 4672343, 2020) et « Ouïe Clean » (n° 4398303, 2017). D’où le changement de nom.
-- **E-mail et Instagram** : encore à l’ancien nom (`contact@ms-vdk.fr`, `madame.vdk`).
+- **E-mail** : le site affiche `contact@weklean.fr` depuis le 09/12/2026, mais le domaine weklean.fr n’était pas encore enregistré ce jour-là. Tant que le domaine et la boîte mail ne sont pas créés, les e-mails envoyés à cette adresse reviennent en erreur. Le service d’envoi (`envoi/wrangler.toml`) utilise la même adresse : il faudra aussi authentifier le domaine dans Brevo.
+- **Instagram** : encore à l’ancien nom (`madame.vdk`).
 - **Éditeur** : VDK Conciergerie, Jenna Kasraoui, EI, 34 avenue de l’Europe, 69140 Rillieux-la-Pape, SIREN 977 617 893, SIRET 977 617 893 00028 (vérifié sur l’annuaire des entreprises le 08/12/2026 ; l’ancien SIREN du site était celui de B FIND IMMO). Restent à donner : l’immatriculation au RCS (si elle existe) et le numéro de TVA. Le registre européen (VIES) ne trouve pas de numéro de TVA valide, alors que les simulateurs affichent une TVA à 20 %.
 - **Déclaration « services à la personne »** : indispensable pour annoncer le crédit d’impôt de 50 %. Son numéro va dans les mentions légales.
 - **Forfait particuliers « lissé sur 12 mois »** : dire ce qui se passe pendant les congés du client (ménages reportés, mois non facturé…).

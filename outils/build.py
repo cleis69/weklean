@@ -30,7 +30,7 @@ NOM = "We Klean"   # choisi le 06/12/2026 (avant : Queen Klean, Oui Klean)
 # Contact, repris du site ms-vdk.fr (Ms. VDK devient We Klean).
 TEL_AFFICHE = "07 65 75 62 00"      # tel qu'on le lit sur le site
 TEL_INTERNATIONAL = "33765756200"   # le même, sans « + » ni espaces (WhatsApp et appel)
-EMAIL = "contact@ms-vdk.fr"         # ⚠️ à remplacer par l'adresse du nouveau domaine
+EMAIL = "contact@weklean.fr"        # depuis le 09/12/2026 (avant : contact@ms-vdk.fr). ⚠️ weklean.fr pas encore enregistré ce jour-là
 HORAIRES = "Du lundi au vendredi, 9\u00a0h\u00a0–\u00a018\u00a0h<br>Le samedi, 9\u00a0h\u00a0–\u00a012\u00a0h"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61579621933304"
 INSTAGRAM = "https://www.instagram.com/madame.vdk"
@@ -394,8 +394,8 @@ def build():
     print("✓ Tarifs : grille tarifaire We Klean de décembre 2026 (TARIFS, en haut de outils/build.py)")
     if OFFRE["active"] and not ENVOI_API:
         print("⚠️  Envoi des e-mails : ENVOI_API est vide. En ligne, la fenêtre de l'offre et les boutons e-mail restent cachés.")
-    if "ms-vdk" in EMAIL:
-        print("⚠️  E-mail : l'adresse est encore celle de ms-vdk.fr (EMAIL).")
+    if EMAIL.endswith("@weklean.fr"):
+        print("⚠️  E-mail : " + EMAIL + " ne reçoit rien tant que le domaine weklean.fr et sa boîte mail ne sont pas créés.")
 
 
 if __name__ == "__main__":
