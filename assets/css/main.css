@@ -6,10 +6,10 @@
    ========================================================================== */
 
 :root {
-  --fond: #F8F0EC;          /* blanc rosé : fond général (#FAF7F5 jusqu'au 11/12/2026) */
+  --fond: #F7F2EE;          /* blanc chaud : fond général (#FAF7F5 jusqu'au 11/12/2026) */
   --blanc: #FFFFFF;         /* cartes, formulaires */
   --encre: #2B1B22;         /* prune très foncé : textes, sections sombres, pied de page (#14171A, noir, jusqu'au 11/12/2026) */
-  --gris: #6B5860;          /* textes secondaires, gris rosé (#5A6068 jusqu'au 11/12/2026) */
+  --gris: #655B5E;          /* textes secondaires, gris chaud (#5A6068 jusqu'au 11/12/2026) */
   --rose: #A84B67;          /* rose ancien : la seule couleur d'accent */
   --rose-poudre: #EFDCD8;   /* blocs doux */
   --rose-voile: #F3E6E3;    /* emplacements photo, fonds très légers */
@@ -100,8 +100,8 @@ html.anime [data-vu].vu .flacon__brume { animation: pschit 1s var(--net) .15s bo
 }
 .btn svg { flex: none; transition: transform .35s var(--doux); }
 .btn:hover svg:last-child { transform: translateX(3px); }
-.btn--plein { background: var(--rose); color: var(--blanc); }
-.btn--plein:hover { background: var(--encre); color: var(--blanc); }
+.btn--plein { background: var(--encre); color: var(--blanc); }
+.btn--plein:hover { background: var(--rose); color: var(--blanc); }
 .btn--clair { background: var(--blanc); color: var(--encre); }
 .btn--clair:hover { background: var(--encre); color: var(--blanc); }
 .btn--contour { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
@@ -352,8 +352,8 @@ html.anime.intro .hero__oui .flacon__brume { animation-delay: 2.9s; }
 }
 
 /* Bandeau qui défile ------------------------------------------------------ */
-.defilant { --bang: var(--rose-poudre); overflow: hidden; white-space: nowrap; background: var(--rose); color: var(--blanc); padding: clamp(16px, 2vw, 26px) 0; }
-.defilant .flacon__etiquette { fill: var(--rose); opacity: 1; }
+.defilant { overflow: hidden; white-space: nowrap; background: var(--encre); color: var(--blanc); padding: clamp(16px, 2vw, 26px) 0; }
+.defilant .flacon__etiquette { fill: var(--encre); opacity: 1; }
 .defilant .rangs { display: flex; width: max-content; }
 .defilant .rang { display: inline-flex; align-items: baseline; gap: clamp(18px, 2.4vw, 36px); padding-right: clamp(18px, 2.4vw, 36px); font: 600 clamp(26px, 3.6vw, 56px)/1 var(--titres); letter-spacing: -.035em; }
 .defilant b { font-weight: 800; }
@@ -857,7 +857,7 @@ html.lenis, html.lenis body { height: auto; }
    ========================================================================== */
 
 /* Bandeau de l'offre, tout en haut ------------------------------------------ */
-.annonce { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 8px var(--gouttiere); background: var(--rose); color: var(--blanc); font: 500 14px/1.3 var(--texte); text-decoration: none; text-align: center; }
+.annonce { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 8px var(--gouttiere); background: var(--encre); color: var(--blanc); font: 500 14px/1.3 var(--texte); text-decoration: none; text-align: center; }
 .annonce b { font-weight: 700; }
 .annonce svg { flex: none; transition: transform .35s var(--doux); }
 .annonce:hover svg { transform: translateX(3px); }
@@ -998,18 +998,18 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
 }
 
 /* Nos engagements : six cases sur fond encre, chaque question reçoit le grand « oui » au flacon ----- */
-.engagements { --bang: var(--rose-poudre); background: var(--rose); color: var(--blanc); padding-block: clamp(52px, 6vw, 88px); }
-.engagements .bloc__tete p { color: rgba(255, 255, 255, .9); }
-.engagements .bloc__tete .surtitre { display: block; margin-bottom: 10px; color: var(--blanc); }
+.engagements { background: var(--encre); color: var(--blanc); padding-block: clamp(52px, 6vw, 88px); }
+.engagements .bloc__tete p { color: rgba(255, 255, 255, .75); }
+.engagements .bloc__tete .surtitre { display: block; margin-bottom: 10px; color: var(--rose-poudre); }
 .engagements__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 56px); }
 .engagements li {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 8px 16px; align-items: start;
-  padding: clamp(18px, 2vw, 26px) 0; border-top: 1px solid rgba(255, 255, 255, .28); color: rgba(255, 255, 255, .9); font-size: 15.5px; line-height: 1.5;
+  padding: clamp(18px, 2vw, 26px) 0; border-top: 1px solid rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .75); font-size: 15.5px; line-height: 1.5;
 }
 .engagements li h3 { grid-column: 1; font-size: clamp(20px, 1.9vw, 26px); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; color: var(--blanc); }
 .engagements li p { grid-column: 1; margin: 0; }
 .engagements li .oui { grid-column: 2; grid-row: 1 / span 2; font-size: clamp(50px, 5vw, 76px); line-height: .8; color: var(--blanc); }
-.engagements .flacon__etiquette { fill: var(--rose); opacity: 1; }
+.engagements .flacon__etiquette { fill: var(--encre); opacity: 1; }
 @media (max-width: 1000px) { .engagements__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .engagements__liste { grid-template-columns: minmax(0, 1fr); } .engagements li .oui { font-size: 46px; } }
 
@@ -1134,12 +1134,7 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
 }
 
 /* Plus de couleur, moins de vide (11/12/2026) -------------------------------- */
-.bloc--poudre { background: var(--rose-poudre); }
-.bloc--poudre .avap__onglet { background: rgba(255, 255, 255, .5); box-shadow: none; }
-.bloc--poudre .avap__onglet:hover { background: rgba(255, 255, 255, .8); }
-.bloc--poudre .avap__onglet[aria-selected="true"] { background: var(--blanc); box-shadow: inset 0 0 0 2px var(--vif); }
-.bloc--poudre .picto { background: var(--rose-poudre); }
-.bloc--poudre .avap__note { color: var(--encre); opacity: .75; }
+.bloc--blanc .avap__onglet:hover, .bloc--blanc .avap__onglet[aria-selected="true"] { background: var(--fond); }
 /* L'accueil : le titre et les onglets à gauche, la photo à droite (plus de vide au-dessus des onglets) */
 .avap-accueil { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; column-gap: clamp(24px, 4vw, 64px); }
 .avap-accueil .bloc__tete { grid-column: 1; grid-row: 1; display: block; margin-bottom: clamp(20px, 2.4vw, 32px); }
@@ -1152,5 +1147,3 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
   .avap-accueil .bloc__tete, .avap-accueil .avap__onglets, .avap-accueil .avap__scene { grid-column: 1; grid-row: auto; }
   .avap-accueil .avap__scene { margin-top: 16px; }
 }
-.parcours li { background: var(--rose-poudre); box-shadow: none; }
-.parcours li > .picto { background: var(--blanc); }
