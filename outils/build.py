@@ -102,11 +102,13 @@ OFFRE = {
 # Vide : rien n'est envoyé. En local, le site simule l'envoi ; en ligne, la fenêtre et les boutons e-mail restent cachés.
 ENVOI_API = ""
 
-# Couleur : la palette « rose poudré » (dossier du 08/12/2026 ; avant : rose bonbon #E0528A / #F5B6CD, abandonné).
-# VIFS : le rose ancien du « ! », du flacon, des liens et des e-mails. COULEURS : le rose poudré des blocs doux.
+# Couleur : le rose de la version du 07/12/2026, remis le 11/12/2026 à la demande de l'utilisatrice
+# (le rose poudré du dossier du 08/12, #A84B67 / #EFDCD8, a été retiré du site).
+# Le rose est un rose pâle « papier toilette », proche du Pantone 1895 C (à vérifier sur un nuancier papier avant impression ou peinture).
+# VIFS : le rose plus soutenu du « ! », du flacon et des e-mails.
 COULEUR = "rose"
-VIFS = {"rose": "#A84B67"}
-COULEURS = {"rose": "#EFDCD8", "mandarine": "#FF5A1F", "menthe": "#00A66A", "bleu": "#2B50FF", "violet": "#7A3CFF"}
+VIFS = {"rose": "#E0528A"}
+COULEURS = {"rose": "#F5B6CD", "mandarine": "#FF5A1F", "menthe": "#00A66A", "bleu": "#2B50FF", "violet": "#7A3CFF"}
 
 # Logo, voir marque.html. Le mot devient l'objet : "f" (l'éponge), "g" (la maison), "h" (les outils).
 # La bulle : "c" (la bulle), "d" (la bulle de savon), "e" (le flacon).
