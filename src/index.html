@@ -12,15 +12,33 @@ page: index
       <p class="ouverture__intro" data-intro-fondu>Locations saisonnières, bureaux, commerces et domiciles. Toujours le même intervenant, des produits écologiques, un devis gratuit et sans engagement.</p>
       <div class="ouverture__actions" data-intro-fondu>
         <a class="btn btn--plein" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
-        <a class="btn btn--contour" href="{{wa}}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+        <a class="btn btn--contour" href="contact.html">Nous écrire</a>
       </div>
-      <form class="verif" id="verifier" data-cp novalidate data-intro-fondu>
-        <div class="verif__ligne">
-          <label for="cp">Intervenez-vous chez moi&nbsp;?</label>
-          <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Code postal" aria-describedby="cp-aide">
-          <button class="btn btn--rose" type="submit">Vérifier</button>
+      <!-- Deux questions dans la même carte : le code postal, puis le profil. Le devis continue sur sa page (devis.html), sans les reposer. -->
+      <form class="verif questionnaire" id="verifier" action="devis.html" data-depart novalidate data-intro-fondu>
+        <div class="question" data-etape="cp" data-requis data-message="Un code postal compte cinq chiffres, par exemple 69003 ou 75011.">
+          <div class="verif__ligne">
+            <label class="question__q" for="cp">Intervenez-vous chez moi&nbsp;?</label>
+            <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Code postal" data-regle="cp" aria-describedby="cp-aide">
+            <button class="btn btn--rose" type="submit">Vérifier</button>
+          </div>
+          <p class="sr" id="cp-aide">Cinq chiffres, et vous savez si nous venons jusqu’à vous.</p>
+          <p class="question__erreur" role="alert"></p>
         </div>
-        <div class="cp__reponse" aria-live="polite" data-vu data-vu-manuel><p class="sr" id="cp-aide">Cinq chiffres, et vous savez si nous venons jusqu’à vous.</p></div>
+        <div class="question" data-etape="profil" data-requis role="radiogroup" aria-labelledby="verif-profil">
+          <div class="verif__tete">
+            <div class="cp__reponse" aria-live="polite" data-vu data-vu-manuel></div>
+            <button class="questionnaire__retour" type="button" data-parcours-retour hidden>{{icon:arrow}} <span>Retour</span></button>
+          </div>
+          <p class="question__q" id="verif-profil">Votre devis gratuit commence ici. Vous êtes…</p>
+          <div class="puces">
+            <label class="puce"><input type="radio" name="profil" value="location"><span>Propriétaire ou conciergerie</span></label>
+            <label class="puce"><input type="radio" name="profil" value="entreprise"><span>Entreprise ou commerce</span></label>
+            <label class="puce"><input type="radio" name="profil" value="particulier"><span>Particulier</span></label>
+          </div>
+          <p class="question__erreur" role="alert"></p>
+          <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
+        </div>
       </form>
     </div>
     <div class="ouverture__visuel" data-intro-image>
