@@ -552,4 +552,46 @@
 
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   }
+  // ── Avant, après : un curseur par pièce, des onglets quand il y en a plusieurs ──
+  // Le curseur (input range) sert au clavier ; à la souris et au doigt, on fait glisser n'importe où sur la photo.
+  $('[data-avap]').forEach(function (cadre) {
+    var curseur = cadre.querySelector('.avap__curseur'), tient = false;
+    function placer(v) { v = Math.max(0, Math.min(100, v)); cadre.style.setProperty('--pos', v + '%'); curseur.value = Math.round(v); }
+    function suivre(e) { var r = cadre.getBoundingClientRect(); placer((e.clientX - r.left) / r.width * 100); }
+    curseur.addEventListener('input', function () { placer(+curseur.value); });
+    cadre.addEventListener('pointerdown', function (e) { tient = true; cadre.setPointerCapture(e.pointerId); suivre(e); cadre.classList.add('tient'); });
+    cadre.addEventListener('pointermove', function (e) { if (tient) suivre(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { cadre.addEventListener(t, function () { tient = false; cadre.classList.remove('tient'); }); });
+    // Un petit aller-retour du trait, la première fois que la photo arrive à l'écran, pour montrer qu'il bouge.
+    if (!reduit && 'IntersectionObserver' in window) {
+      var vu = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; vu.disconnect();
+        var t0 = null;
+        (function pas(t) {
+          if (tient) return; if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / 1400);
+          placer(50 + Math.sin(k * Math.PI * 2) * 14 * (1 - k));
+          if (k < 1) requestAnimationFrame(pas);
+        })(performance.now());
+      }, { threshold: .6 });
+      vu.observe(cadre);
+    }
+  });
+  $('.avap--onglets').forEach(function (bloc) {
+    var onglets = $('[role="tab"]', bloc);
+    function choisir(o, focus) {
+      onglets.forEach(function (x) {
+        var oui = x === o; x.setAttribute('aria-selected', oui ? 'true' : 'false'); x.tabIndex = oui ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !oui;
+      });
+      if (focus) o.focus();
+    }
+    onglets.forEach(function (o, i) {
+      o.addEventListener('click', function () { choisir(o); });
+      o.addEventListener('keydown', function (e) {
+        var j = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: onglets.length - 1 }[e.key];
+        if (j === undefined) return; e.preventDefault(); choisir(onglets[(j + onglets.length) % onglets.length], true);
+      });
+    });
+  });
 })();

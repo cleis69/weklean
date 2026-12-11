@@ -81,6 +81,16 @@ page: index
   </div>
 </section>
 
+<section class="bloc bloc--accueil" aria-labelledby="avap-t">
+  <div class="wrap">
+    <div class="bloc__tete">
+      <h2 id="avap-t">Avant, après.</h2>
+      <p class="apparait">Faites glisser le curseur sur la photo&nbsp;: la même pièce, avant et après le ménage.</p>
+    </div>
+    {{avant_apres:chambre,cuisine,chantier,canape}}
+  </div>
+</section>
+
 <section class="engagements" aria-labelledby="engagements-t">
   <div class="wrap">
     <div class="bloc__tete">
@@ -105,10 +115,10 @@ page: index
       <p class="apparait">Quatre étapes, puis vous n’y pensez plus.</p>
     </div>
     <ol class="parcours">
-      <li class="apparait"><span class="parcours__n" aria-hidden="true">1</span><h3>Vous nous écrivez</h3><p>WhatsApp, téléphone ou formulaire&nbsp;: où, quoi, à quel rythme.</p></li>
-      <li class="apparait"><span class="parcours__n" aria-hidden="true">2</span><h3>Nous faisons le point</h3><p>Surface, pièces, habitudes, accès.</p></li>
-      <li class="apparait"><span class="parcours__n" aria-hidden="true">3</span><h3>Vous recevez le devis</h3><p>Clair, détaillé, gratuit. Libre à vous de l’accepter.</p></li>
-      <li class="apparait"><span class="parcours__n" aria-hidden="true">4</span><h3>Premier ménage</h3><p>Vous rencontrez votre intervenant. Tout est prêt à l’heure dite.</p></li>
+      <li class="apparait">{{picto:bulle}}<span class="parcours__n" aria-hidden="true">1</span><h3>Vous nous écrivez</h3><p>WhatsApp, téléphone ou formulaire&nbsp;: où, quoi, à quel rythme.</p></li>
+      <li class="apparait">{{picto:liste}}<span class="parcours__n" aria-hidden="true">2</span><h3>Nous faisons le point</h3><p>Surface, pièces, habitudes, accès.</p></li>
+      <li class="apparait">{{picto:devis}}<span class="parcours__n" aria-hidden="true">3</span><h3>Vous recevez le devis</h3><p>Clair, détaillé, gratuit. Libre à vous de l’accepter.</p></li>
+      <li class="apparait">{{picto:menage}}<span class="parcours__n" aria-hidden="true">4</span><h3>Premier ménage</h3><p>Vous rencontrez votre intervenant. Tout est prêt à l’heure dite.</p></li>
     </ol>
   </div>
 </section>

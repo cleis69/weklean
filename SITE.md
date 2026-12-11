@@ -55,6 +55,9 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 | `COULEUR` | couleur du site : `rose` (rose poudré depuis le 8 décembre 2026), ou `mandarine`, `menthe`, `bleu`, `violet`. Le rose du « ! » est dans `VIFS` |
 | `PRIX` | les prix « à partir de » de l’accueil (`{{prix_location}}`, `{{prix_bureaux}}`, `{{prix_domicile}}`, `{{prix_domicile_net}}`), tirés de `TARIFS` |
 | `CLIENTS` | les clients cités sur l’accueil, en noms (Subease Conciergerie, Flateo, Stay&Care). Vide : la section disparaît |
+| `LOGOS_CLIENTS` | le logo de chaque client, pris sur son propre site le 11/12/2026 (`assets/img/clients/`) : Flateo et Stay&Care. Subease reste écrit en toutes lettres (aucun logo trouvé, son site renvoie vers Marianne Conciergerie). ⚠️ À confirmer avec chaque client |
+| `AVANT_APRES` | les curseurs avant / après (`{{avant_apres:chambre,cuisine}}` dans une page) : titre, texte et descriptions de chaque paire. Photos dans `assets/img/avant-apres/<clé>-avant.webp` et `-apres.webp`, au même cadrage. ⚠️ Images d’illustration générées par IA, mention affichée sous la photo : à remplacer par de vraies photos de chantier |
+| `PICTOS` | les pictogrammes des prestations et des étapes (`{{picto:lit}}` dans une page), dessinés au trait dans la pastille rose |
 | `AVIS`, `NOTE_GOOGLE` | vides : rien ne s’affiche. À remplir seulement avec de vrais avis et la vraie note |
 | `LOGO` | `e`, le flacon (**choisi le 03/12/2026**). Les autres pistes restent disponibles : `f` l’éponge, `g` la maison, `h` les outils, `c` la bulle, `d` la bulle de savon, `a`, `b` |
 | `SELECTEUR` | `False` : le sélecteur de logo de la maquette est retiré du site. `True` le remet en bas de page pour comparer. |

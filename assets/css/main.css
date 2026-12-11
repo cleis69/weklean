@@ -1066,3 +1066,67 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
 .appel__offre { margin: 14px 0 0; font-size: 16px; }
 .appel__actions { margin-top: clamp(22px, 3vw, 36px); }
 @media (max-width: 700px) { .appel__carte { grid-template-columns: minmax(0, 1fr); } .appel__oui { justify-self: end; } .appel__oui .oui { font-size: 104px; } }
+
+/* Pictogrammes, logos des clients, avant-après (11/12/2026) ----------------- */
+.picto { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--rose-voile); color: var(--vif); }
+.picto svg { width: 26px; height: 26px; }
+
+/* Les prestations : le pictogramme devant le titre */
+.prestations li:has(> .picto) { grid-template-columns: 52px minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+@media (max-width: 700px) {
+  .prestations li:has(> .picto) { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
+  .prestations li:has(> .picto) p { grid-column: 2 / -1; }
+  .prestations li > .picto { width: 44px; height: 44px; }
+  .prestations li > .picto svg { width: 22px; height: 22px; }
+}
+/* Les étapes : le pictogramme en haut à droite de la carte */
+.parcours li:has(> .picto), .etape:has(> .picto) { position: relative; }
+.parcours li > .picto { position: absolute; top: clamp(16px, 1.6vw, 22px); right: clamp(16px, 1.6vw, 22px); width: 44px; height: 44px; }
+.parcours li > .picto svg { width: 22px; height: 22px; }
+.etape > .picto { position: absolute; top: clamp(22px, 2.2vw, 32px); right: clamp(22px, 2.2vw, 32px); }
+
+/* Les clients : leur logo quand on l'a, sinon leur nom */
+.clients__noms li { min-height: 144px; }
+.clients__noms li.clients__logo { padding: 16px 24px; }
+.clients__logo img { display: block; width: auto; height: auto; max-width: min(100%, 210px); max-height: 116px; }
+@media (max-width: 700px) { .clients__noms li { min-height: 112px; } .clients__logo img { max-height: 92px; } }
+
+/* Avant, après : la photo « avant » est découpée jusqu'au trait (--pos) */
+.avap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.avap:not(.avap--onglets) { display: block; }
+.avap__onglets { display: grid; gap: 10px; }
+.avap__onglet { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; border: 0; border-radius: var(--rayon); background: transparent; box-shadow: inset 0 0 0 1px var(--trait); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color .2s, box-shadow .2s; }
+.avap__onglet:hover { background: var(--blanc); }
+.avap__onglet[aria-selected="true"] { background: var(--blanc); box-shadow: inset 0 0 0 2px var(--vif); }
+.avap__onglet:focus-visible { outline: 3px solid var(--vif); outline-offset: 3px; }
+.avap__onglet b { display: block; margin-bottom: 2px; font: 700 18px/1.25 var(--titres); letter-spacing: -.01em; }
+.avap__onglet small { display: block; color: var(--gris); font-size: 15px; line-height: 1.45; }
+.avap__scene { width: 100%; max-width: 540px; justify-self: end; }
+.avap__vue { margin: 0; }
+.avap__comparer { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--rayon); background: var(--rose-voile); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.avap__comparer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.avap__avant { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.avap__trait { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--blanc); pointer-events: none; }
+.avap__poignee { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--blanc); color: var(--encre); box-shadow: 0 8px 22px -8px rgba(20, 23, 26, .55); transition: transform .2s var(--doux); }
+.avap__poignee svg { width: 22px; height: 22px; }
+.avap__comparer.tient .avap__poignee { transform: scale(1.08); }
+.avap__curseur { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.avap__comparer:has(.avap__curseur:focus-visible) .avap__poignee { outline: 3px solid var(--vif); outline-offset: 3px; }
+.avap__etiquette { position: absolute; top: 14px; padding: 7px 12px; border-radius: 999px; background: rgba(20, 23, 26, .74); color: var(--blanc); font: 700 12px/1 var(--texte); letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+.avap__etiquette--avant { left: 14px; }
+.avap__etiquette--apres { right: 14px; background: var(--blanc); color: var(--encre); }
+.avap__note { margin: 10px 4px 0; color: var(--gris); font-size: 13px; }
+.avap-encart { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(48px, 6vw, 88px); }
+.avap-encart__texte h3 { margin: 10px 0 12px; font-size: clamp(26px, 3vw, 42px); }
+.avap-encart__texte p:last-child { margin: 0; color: var(--gris); }
+.avap-encart .avap__scene { max-width: 500px; }
+@media (max-width: 860px) {
+  .avap, .avap-encart { grid-template-columns: minmax(0, 1fr); }
+  .avap__scene, .avap-encart .avap__scene { justify-self: stretch; max-width: none; }
+  .avap__onglets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .avap__onglet { gap: 10px; padding: 10px 12px; }
+  .avap__onglet .picto { width: 40px; height: 40px; }
+  .avap__onglet .picto svg { width: 20px; height: 20px; }
+  .avap__onglet b { margin: 0; font-size: 15px; }
+  .avap__onglet small { display: none; }
+}

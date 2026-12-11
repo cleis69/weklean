@@ -77,6 +77,13 @@ TARIFS = {
 # Les conciergeries clientes, nommées sur l'accueil (« Ils nous confient leur ménage »), données le 08/12/2026.
 # Vide : la liste disparaît.
 CLIENTS = ["Subease Conciergerie", "Flateo", "Stay&Care"]
+# Leurs logos, repris de leur propre site le 11/12/2026 (assets/img/clients/). Un client sans logo reste écrit en toutes lettres.
+# Flateo : le logo blanc de flateo.fr, mis dans le bleu-vert de son icône. Stay&Care : le logo de stayandcareconciergerie.fr.
+# Subease : pas de logo trouvé (son site renvoie vers Marianne Conciergerie).
+LOGOS_CLIENTS = {
+    "Flateo": ("flateo.webp", 640, 156),
+    "Stay&Care": ("stay-care.webp", 312, 400),
+}
 
 # Les avis clients de l'accueil : seulement de vrais avis, copiés mot pour mot, avec l'accord du client.
 # Exemple : {"texte": "…", "prenom": "Claire", "cas": "Location saisonnière"}. Vide : les cases d'avis disparaissent.
@@ -135,6 +142,58 @@ ICONS = {
     "ig": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
     "mail": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
     "plus": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+}
+
+# Les pictogrammes des prestations et des étapes : trait de 1,7, bouts arrondis, sur une grille de 24.
+_ETOILE = "M12 {y}c.35 1.9 1.25 2.8 3.1 3.1-1.85.3-2.75 1.2-3.1 3.1-.35-1.9-1.25-2.8-3.1-3.1 1.85-.3 2.75-1.2 3.1-3.1z"
+PICTOS = {
+    "menage": '<path d="M10 6.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18 3c.3 1.5 1 2.2 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.3 2.2-1 2.5-2.5z"/>',
+    "lit": '<path d="M3 5.5V19M3 15h18M21 19v-6a2 2 0 0 0-2-2H3"/><rect x="5.5" y="7.5" width="5.5" height="3.5" rx="1.2"/>',
+    "produits": '<path d="M9.5 4.5h4.5l2.5 1.2"/><path d="M12 4.5v3"/><path d="M9 7.5h6a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2z"/><path d="M10 13.5h4"/>',
+    "oeil": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    "saison": '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="' + _ETOILE.format(y="11.6") + '"/>',
+    "bureau": '<rect x="3.5" y="4" width="17" height="11.5" rx="1.8"/><path d="M9 20.5h6M12 15.5v5"/>',
+    "goutte": '<path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/><path d="M9.3 14.3a2.7 2.7 0 0 0 2.7 2.7"/>',
+    "boutique": '<path d="M4.5 11v9.5h15V11"/><path d="M3 9.5 5 4h14l2 5.5a2.5 2.5 0 0 1-4.5 1.4 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 9.5z"/><path d="M10 20.5V16h4v4.5"/>',
+    "cloche": '<path d="M3.5 18h17"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 11V8.5M10.3 8.5h3.4"/>',
+    "couverts": '<path d="M6.5 3v5.5a2.5 2.5 0 0 0 5 0V3M9 3v18"/><path d="M17.5 21V3c-2.2 1.6-3.2 4-3.2 7.2V14h3.2"/>',
+    "immeuble": '<path d="M5.5 20.5V4h9v16.5M14.5 9h4v11.5M3 20.5h18"/><path d="M8.5 8h.01M11.5 8h.01M8.5 12h.01M11.5 12h.01M8.5 16h.01M11.5 16h.01"/>',
+    "vitres": '<rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M12 3.5v17M4 12h16"/><path d="m6.6 9.2 2.6-2.6"/>',
+    "tapis": '<rect x="5" y="4" width="14" height="16" rx="1.2"/><path d="M5 7H3M5 10H3M5 13H3M5 16H3M19 7h2M19 10h2M19 13h2M19 16h2"/><path d="M12 8.5 15 12l-3 3.5L9 12z"/>',
+    "rouleau": '<rect x="3.5" y="3.5" width="13" height="5" rx="1.5"/><path d="M16.5 6h3v5H11v3"/><rect x="9.5" y="14" width="3" height="7" rx="1"/>',
+    "calendrier": '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+    "fer": '<path d="M3 18h17.5v-4a5 5 0 0 0-5-5H8.5C5.4 9 3 13 3 18z"/><path d="M9.5 9V6.5h8V9"/><path d="M6.5 14.5h.01M9.5 14.5h.01"/>',
+    "maison": '<path d="M4 10.8 12 4l8 6.8V20.5H4z"/><path d="' + _ETOILE.format(y="11") + '"/>',
+    "carton": '<path d="M3.5 7.8 12 4l8.5 3.8v8.8L12 20.5l-8.5-3.9z"/><path d="M3.5 7.8 12 11.6l8.5-3.8M12 11.6v8.9M7.8 5.9l8.5 3.8"/>',
+    "canape": '<path d="M5 11V8.5a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8.5V11"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 18v2M19 18v2"/>',
+    "bouclier": '<path d="M12 3.5 19 6v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    "bulle": '<path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 16V6.5A1.5 1.5 0 0 1 4.5 5z"/><path d="M8 11.2h.01M12 11.2h.01M16 11.2h.01"/>',
+    "liste": '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/>',
+    "devis": '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9.2 14.5 2 2 3.8-4"/>',
+    "repere": '<path d="M12 21s7-6 7-11.5a7 7 0 0 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "personne": '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+}
+
+
+# Les avant-après : la même pièce, au même cadrage, avant et après le ménage (assets/img/avant-apres/<clé>-avant.webp, -apres.webp).
+# Images d'illustration, générées le 11/12/2026 : la mention est affichée sous le curseur. À remplacer par de vraies photos de chantier.
+AVANT_APRES = {
+    "chambre": {"titre": "Location saisonnière", "picto": "lit",
+                "texte": "Après le départ des voyageurs : lit refait, serviettes roulées, tout remis en place.",
+                "avant": "Chambre de location au départ des voyageurs : lit défait, serviettes au sol, verres sur le plateau",
+                "apres": "La même chambre après le ménage : lit fait, serviettes roulées, plateau rangé"},
+    "cuisine": {"titre": "Cuisine", "picto": "couverts",
+                "texte": "Vaisselle, plan de travail, crédence et façades : une cuisine qui brille.",
+                "avant": "Cuisine avant le ménage : vaisselle dans l’évier, miettes et taches sur le plan de travail",
+                "apres": "La même cuisine après le ménage : évier vide, plan de travail net"},
+    "chantier": {"titre": "Fin de chantier", "picto": "rouleau",
+                 "texte": "Poussière de plâtre, traces de peinture, vitres : des locaux prêts à vivre.",
+                 "avant": "Pièce rénovée avant le nettoyage de fin de chantier : poussière, gravats et bâche au sol",
+                 "apres": "La même pièce après le nettoyage : parquet et fenêtres nets"},
+    "canape": {"titre": "Canapé et tapis", "picto": "canape",
+               "texte": "Taches et auréoles retirées, sans démonter ni déplacer le canapé.",
+               "avant": "Canapé clair taché et tapis avec une tache, avant le nettoyage",
+               "apres": "Le même canapé et le même tapis après le nettoyage, sans taches"},
 }
 
 # Le « ! » de la proposition B : un trait qui s'affine, et un éclat à la place du point.
@@ -276,7 +335,13 @@ def _clients():
     import html as h
     note = (f'<p class="clients__note">{h.escape(NOTE_GOOGLE["note"])}&nbsp;/&nbsp;5 sur Google · {NOTE_GOOGLE["nombre"]}&nbsp;avis</p>'
             if NOTE_GOOGLE else "")
-    noms = "".join(f"<li>{h.escape(c)}</li>" for c in CLIENTS)
+    def nom(c):
+        if c in LOGOS_CLIENTS:
+            f, lg, ht = LOGOS_CLIENTS[c]
+            return (f'<li class="clients__logo"><img src="assets/img/clients/{f}" alt="{h.escape(c)}" '
+                    f'width="{lg}" height="{ht}" loading="lazy" decoding="async"></li>')
+        return f"<li>{h.escape(c)}</li>"
+    noms = "".join(nom(c) for c in CLIENTS)
     avis = "".join(f'<figure class="avis"><blockquote>{h.escape(a["texte"])}</blockquote>'
                    f'<figcaption>{h.escape(a["prenom"])} · {h.escape(a["cas"])}</figcaption></figure>' for a in AVIS)
     intro = "Les conciergeries qui nous confient le ménage de leurs logements entre deux voyageurs." if CLIENTS else ""
@@ -285,6 +350,42 @@ def _clients():
             + (f'<ul class="clients__noms apparait">{noms}</ul>' if CLIENTS else "")
             + (f'<div class="clients__avis apparait">{avis}</div>' if AVIS else "")
             + "</div></section>")
+
+
+def picto(nom):
+    """Un pictogramme dans sa pastille rose : {{picto:lit}}."""
+    return ('<span class="picto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            'stroke-linecap="round" stroke-linejoin="round">' + PICTOS[nom] + '</svg></span>')
+
+
+def _avant_apres(cles):
+    """{{avant_apres:chambre,cuisine}} : un curseur avant / après par pièce, avec des onglets s'il y en a plusieurs."""
+    import html as h
+    cles = [c.strip() for c in cles.split(",")]
+    plusieurs = len(cles) > 1
+    onglets, vues = "", ""
+    for i, c in enumerate(cles):
+        a = AVANT_APRES[c]
+        idx = f"avap-{c}"
+        if plusieurs:
+            onglets += (f'<button class="avap__onglet" type="button" role="tab" id="{idx}-o" aria-controls="{idx}" '
+                        f'aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">'
+                        f'{picto(a["picto"])}<span><b>{h.escape(a["titre"])}</b><small>{h.escape(a["texte"])}</small></span></button>')
+        cache = " hidden" if i else ""
+        role = f' role="tabpanel" aria-labelledby="{idx}-o"' if plusieurs else ""
+        vues += (f'<figure class="avap__vue" id="{idx}"{role}{cache}>'
+                 f'<div class="avap__comparer" data-avap style="--pos:50%">'
+                 f'<img src="assets/img/avant-apres/{c}-apres.webp" alt="Après : {h.escape(a["apres"])}" width="1200" height="1500" loading="lazy" decoding="async">'
+                 f'<div class="avap__avant"><img src="assets/img/avant-apres/{c}-avant.webp" alt="Avant : {h.escape(a["avant"])}" width="1200" height="1500" loading="lazy" decoding="async"></div>'
+                 f'<span class="avap__etiquette avap__etiquette--avant" aria-hidden="true">Avant</span>'
+                 f'<span class="avap__etiquette avap__etiquette--apres" aria-hidden="true">Après</span>'
+                 f'<span class="avap__trait" aria-hidden="true"><span class="avap__poignee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>'
+                 f'<input class="avap__curseur" type="range" min="0" max="100" value="50" aria-label="{h.escape(a["titre"])} : glisser vers la droite pour voir l’avant, vers la gauche pour voir l’après">'
+                 f'</div>'
+                 + '</figure>')
+    liste = f'<div class="avap__onglets" role="tablist" aria-label="Choisir la pièce">{onglets}</div>' if plusieurs else ""
+    return (f'<div class="avap{" avap--onglets" if plusieurs else ""}">{liste}<div class="avap__scene">{vues}'
+            f'<p class="avap__note">Images d’illustration.</p></div></div>')
 
 
 def faq_jsonld(page):
@@ -308,6 +409,8 @@ def jetons(s):
     s = s.replace("{{clients}}", _clients())
     s = s.replace("{{marque}}", MARQUE).replace("{{oui}}", OUI)
     s = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: ICONS[m.group(1)], s)
+    s = re.sub(r"\{\{picto:(\w+)\}\}", lambda m: picto(m.group(1)), s)
+    s = re.sub(r"\{\{avant_apres:([\w,]+)\}\}", lambda m: _avant_apres(m.group(1)), s)
     s = s.replace("{{logo}}", LOGOS).replace("{{eclat}}", ECLAT).replace("{{flacon_l}}", FLACON_L).replace("{{flacon}}", FLACON).replace("{{defs}}", DEFS)
     for jeton, svg in (("eponge", EPONGE), ("maison_i", MAISON_I), ("maison", MAISON),
                        ("obulle", OBULLE), ("seau", SEAU)):
