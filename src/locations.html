@@ -113,17 +113,6 @@ page: locations
             <label class="puce"><input type="checkbox" name="option" value="urgence"><span>Urgence, dimanche ou jour férié</span></label>
           </div>
         </fieldset>
-        <fieldset class="champ champ--dernier coord">
-          <legend>Vos coordonnées</legend>
-          <div class="coord__grille">
-            <div class="coord__champ" data-envoi-email><label for="sc-email">E-mail <small>pour recevoir le devis</small></label><input class="saisie" id="sc-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></div>
-            <div class="coord__champ"><label for="sc-prenom">Prénom <small>facultatif</small></label><input class="saisie" id="sc-prenom" name="prenom" autocomplete="given-name"></div>
-            <div class="coord__champ"><label for="sc-societe">Société <small>facultatif</small></label><input class="saisie" id="sc-societe" name="societe" autocomplete="organization" maxlength="80"></div>
-            <div class="coord__champ" data-envoi-email><label for="sc-tel">Téléphone <small>facultatif</small></label><input class="saisie" id="sc-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
-            <div class="coord__champ"><label for="sc-cp">Code postal <small>facultatif</small></label><input class="saisie" id="sc-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69003"></div>
-          </div>
-          <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        </fieldset>
       </div>
       <aside class="simu__total">
         <p class="surtitre">Votre estimation</p>
@@ -131,12 +120,8 @@ page: locations
         <ul class="simu__lignes" data-sortie="lignes"></ul>
         <p class="simu__bas" data-sortie="bas"></p>
         <p class="sr" aria-live="polite" data-sortie="annonce"></p>
-        <div class="simu__boutons">
-          <button class="btn btn--clair" type="button" data-envoyer data-envoi-email>{{icon:mail}} Recevoir mon devis par e-mail</button>
-          <button class="btn btn--wa" type="submit">{{icon:wa}} Recevoir mon devis sur WhatsApp</button>
-        </div>
-        <p class="simu__retour" role="status" aria-live="polite" data-envoi-email></p>
-        <p class="simu__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+        <button class="btn btn--clair simu__suite" type="submit">Recevoir mon devis détaillé {{icon:arrow}}</button>
+        <p class="simu__apres">Quelques questions, une à la fois, et votre demande est prête à partir.</p>
         <p class="simu__note">Prix indicatifs hors taxes. Set de linge&nbsp;: draps et serviettes. Urgence (moins de 3&nbsp;h), dimanche ou jour férié&nbsp;: +20&nbsp;% sur le ménage. Remise de 5&nbsp;% dès 20 ménages par mois, 10&nbsp;% dès 50, 15&nbsp;% dès 100. Le devis gratuit confirme le prix.</p>
       </aside>
     </form>

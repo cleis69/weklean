@@ -50,8 +50,7 @@
         <h3>Nous joindre</h3>
         <ul>
           <li><a href="{{tel}}">{{tel_affiche}}</a></li>
-          <li><a href="{{wa}}" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href="mailto:{{email}}">{{email}}</a></li>
+          <li><a href="contact.html">Nous écrire</a></li>
           <li><a href="devis.html">Demander un devis</a></li>
           <!-- offre --><li data-envoi-email><button class="pied__offre" type="button" data-ouvrir-offre>{{offre_Titre}}</button></li><!-- /offre -->
         </ul>
@@ -75,20 +74,34 @@
     </div>
     <div class="offre__corps">
       <p class="surtitre">Offre de bienvenue</p>
-      <form class="offre__form" novalidate>
+      <form class="offre__form questionnaire" novalidate>
         <h2 id="offre-t">{{offre_Titre}}.</h2>
-        <p class="offre__texte">{{offre_Condition}}&nbsp;: laissez vos coordonnées, votre code arrive tout de suite par e-mail.</p>
-        <div class="offre__champs">
-          <p class="offre__champ offre__champ--large"><label for="offre-nom">Nom ou entreprise</label>
-            <input class="saisie" id="offre-nom" name="nom" autocomplete="name" maxlength="80" placeholder="Marie Dupont, ou le nom de votre société" required></p>
-          <p class="offre__champ"><label for="offre-tel">Téléphone</label>
-            <input class="saisie" id="offre-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="06 12 34 56 78" required></p>
-          <p class="offre__champ"><label for="offre-email">E-mail</label>
-            <input class="saisie" id="offre-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="votre@e-mail.fr" required></p>
+        <p class="offre__texte">{{offre_Condition}}&nbsp;: trois questions, et votre code arrive tout de suite par e-mail.</p>
+        <div class="questionnaire__tete">
+          <button class="questionnaire__retour" type="button" data-parcours-retour hidden>{{icon:arrow}} <span>Retour</span></button>
+          <p class="questionnaire__compte" aria-live="polite" data-parcours-compte></p>
         </div>
-        <button class="btn btn--plein offre__envoyer" type="submit">Recevoir mon code {{icon:arrow}}</button>
+        <div class="questionnaire__barre" aria-hidden="true" data-parcours-barre></div>
+        <div class="question" data-etape="nom" data-requis data-message="Indiquez votre nom ou celui de votre entreprise.">
+          <label class="question__q" for="offre-nom">Votre nom, ou celui de votre entreprise&nbsp;?</label>
+          <input class="saisie" id="offre-nom" name="nom" autocomplete="name" maxlength="80" placeholder="Marie Dupont, ou le nom de votre société" data-regle="nom" data-message="Indiquez seulement votre nom ou celui de votre entreprise.">
+          <p class="question__erreur" role="alert"></p>
+          <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
+        </div>
+        <div class="question" data-etape="tel" data-requis data-message="Indiquez votre numéro de téléphone.">
+          <label class="question__q" for="offre-tel">Votre téléphone&nbsp;?</label>
+          <input class="saisie" id="offre-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="06 12 34 56 78" data-regle="tel">
+          <p class="question__erreur" role="alert"></p>
+          <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
+        </div>
+        <div class="question" data-etape="email" data-requis data-message="Indiquez votre adresse e-mail.">
+          <label class="question__q" for="offre-email">Votre e-mail&nbsp;? <small>le code arrive dessus</small></label>
+          <input class="saisie" id="offre-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="votre@e-mail.fr" data-regle="email">
+          <label class="offre__accord"><input type="checkbox" name="offres" value="1"><span>Recevoir aussi les bons plans {{nom}}, un e-mail par mois au plus. Désinscription en un clic.</span></label>
+          <p class="question__erreur" role="alert"></p>
+          <div class="question__suite"><button class="btn btn--plein offre__envoyer" type="submit">Recevoir mon code {{icon:arrow}}</button></div>
+        </div>
         <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="offre__accord"><input type="checkbox" name="offres" value="1"><span>Recevoir aussi les bons plans {{nom}}, un e-mail par mois au plus. Désinscription en un clic.</span></label>
         <p class="offre__erreur" role="alert"></p>
       </form>
       <div class="offre__merci" hidden>
@@ -105,7 +118,7 @@
 <!-- /fenetre --><!-- /offre -->
 <div class="barre" role="region" aria-label="Contact rapide">
   <a class="btn btn--plein" href="devis.html">Devis gratuit {{icon:arrow}}</a>
-  <a class="rond rond--wa" href="{{wa}}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">{{icon:wa}}</a>
+  <a class="rond" href="contact.html" aria-label="Nous écrire">{{icon:mail}}</a>
   <a class="rond" href="{{tel}}" aria-label="Appeler le {{tel_affiche}}">{{icon:tel}}</a>
 </div>
 <script src="assets/js/calculs.js" defer></script>

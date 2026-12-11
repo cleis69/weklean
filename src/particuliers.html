@@ -103,16 +103,6 @@ page: particuliers
             <label class="puce"><input type="checkbox" name="option" value="repassage"><span>Repassage, 1 heure de plus</span></label>
           </div>
         </fieldset>
-        <fieldset class="champ champ--dernier coord">
-          <legend>Vos coordonnées</legend>
-          <div class="coord__grille">
-            <div class="coord__champ" data-envoi-email><label for="sp-email">E-mail <small>pour recevoir le devis</small></label><input class="saisie" id="sp-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></div>
-            <div class="coord__champ"><label for="sp-prenom">Prénom <small>facultatif</small></label><input class="saisie" id="sp-prenom" name="prenom" autocomplete="given-name"></div>
-            <div class="coord__champ" data-envoi-email><label for="sp-tel">Téléphone <small>facultatif</small></label><input class="saisie" id="sp-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
-            <div class="coord__champ"><label for="sp-cp">Code postal <small>facultatif</small></label><input class="saisie" id="sp-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69006"></div>
-          </div>
-          <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        </fieldset>
       </div>
       <aside class="simu__total">
         <p class="surtitre">Votre estimation</p>
@@ -120,12 +110,8 @@ page: particuliers
         <ul class="simu__lignes" data-sortie="lignes"></ul>
         <p class="simu__bas" data-sortie="bas"></p>
         <p class="sr" aria-live="polite" data-sortie="annonce"></p>
-        <div class="simu__boutons">
-          <button class="btn btn--clair" type="button" data-envoyer data-envoi-email>{{icon:mail}} Recevoir mon devis par e-mail</button>
-          <button class="btn btn--wa" type="submit">{{icon:wa}} Recevoir mon devis sur WhatsApp</button>
-        </div>
-        <p class="simu__retour" role="status" aria-live="polite" data-envoi-email></p>
-        <p class="simu__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+        <button class="btn btn--clair simu__suite" type="submit">Recevoir mon devis détaillé {{icon:arrow}}</button>
+        <p class="simu__apres">Quelques questions, une à la fois, et votre demande est prête à partir.</p>
         <p class="simu__note">Forfait calculé sur 52 semaines et lissé sur 12 mois. Prestation ponctuelle&nbsp;: 35&nbsp;€&nbsp;TTC de l’heure, 2&nbsp;h minimum. Prix indicatif, confirmé par un devis gratuit. Crédit d’impôt dans la limite des plafonds légaux.</p>
       </aside>
     </form>

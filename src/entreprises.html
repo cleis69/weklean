@@ -106,17 +106,6 @@ page: entreprises
             <label class="puce" data-besoin="sanitaires"><input type="checkbox" name="option" value="consommables"><span>Papier, savon et sacs fournis</span></label>
           </div>
         </fieldset>
-        <fieldset class="champ champ--dernier coord">
-          <legend>Vos coordonnées</legend>
-          <div class="coord__grille">
-            <div class="coord__champ" data-envoi-email><label for="sb-email">E-mail <small>pour recevoir le devis</small></label><input class="saisie" id="sb-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></div>
-            <div class="coord__champ"><label for="sb-prenom">Prénom <small>facultatif</small></label><input class="saisie" id="sb-prenom" name="prenom" autocomplete="given-name"></div>
-            <div class="coord__champ"><label for="sb-societe">Société <small>facultatif</small></label><input class="saisie" id="sb-societe" name="societe" autocomplete="organization" maxlength="80"></div>
-            <div class="coord__champ" data-envoi-email><label for="sb-tel">Téléphone <small>facultatif</small></label><input class="saisie" id="sb-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
-            <div class="coord__champ"><label for="sb-cp">Code postal <small>facultatif</small></label><input class="saisie" id="sb-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="75011"></div>
-          </div>
-          <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        </fieldset>
       </div>
       <aside class="simu__total">
         <p class="surtitre">Votre estimation</p>
@@ -124,12 +113,8 @@ page: entreprises
         <ul class="simu__lignes" data-sortie="lignes"></ul>
         <p class="simu__bas" data-sortie="bas"></p>
         <p class="sr" aria-live="polite" data-sortie="annonce"></p>
-        <div class="simu__boutons">
-          <button class="btn btn--clair" type="button" data-envoyer data-envoi-email>{{icon:mail}} Recevoir mon devis par e-mail</button>
-          <button class="btn btn--wa" type="submit">{{icon:wa}} Recevoir mon devis sur WhatsApp</button>
-        </div>
-        <p class="simu__retour" role="status" aria-live="polite" data-envoi-email></p>
-        <p class="simu__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+        <button class="btn btn--clair simu__suite" type="submit">Recevoir mon devis détaillé {{icon:arrow}}</button>
+        <p class="simu__apres">Quelques questions, une à la fois, et votre demande est prête à partir.</p>
         <p class="simu__note">Prix indicatifs hors taxes. Hôtels, résidences et fin de chantier&nbsp;: sur devis. Le devis gratuit confirme le prix après visite.</p>
       </aside>
     </form>

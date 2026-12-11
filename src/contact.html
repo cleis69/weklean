@@ -1,0 +1,92 @@
+<!--
+title: Nous écrire · We Klean
+desc: Une question sur le ménage de vos locations saisonnières, de vos bureaux ou de votre domicile, à Lyon ou à Paris ? Écrivez à We Klean : nous vous répondons vite.
+page: contact
+body: sans-appel
+-->
+<section class="tete">
+  <div class="wrap">
+    <p class="surtitre" data-intro-fondu>Nous écrire</p>
+    <h1 data-intro-fondu>Une question&#8239;<b>?</b></h1>
+  </div>
+</section>
+
+<div class="wrap devis">
+  <form class="fiche questionnaire" data-contact data-wa="{{tel_intl}}" novalidate>
+    <div class="questionnaire__tete">
+      <button class="questionnaire__retour" type="button" data-parcours-retour hidden>{{icon:arrow}} <span>Retour</span></button>
+      <p class="questionnaire__compte" aria-live="polite" data-parcours-compte></p>
+    </div>
+    <div class="questionnaire__barre" aria-hidden="true" data-parcours-barre></div>
+
+    <fieldset class="question" data-etape="sujet" data-requis data-titre="Sujet">
+      <legend class="question__q">C’est à quel sujet&nbsp;?</legend>
+      <div class="puces puces--liste">
+        <label class="puce"><input type="radio" name="sujet" value="devis" data-aller="devis.html"><span>Je voudrais un devis</span></label>
+        <label class="puce"><input type="radio" name="sujet" value="question"><span>Une question sur vos services</span></label>
+        <label class="puce"><input type="radio" name="sujet" value="client"><span>Un ménage déjà prévu avec vous</span></label>
+        <label class="puce"><input type="radio" name="sujet" value="equipe"><span>Je voudrais rejoindre l’équipe</span></label>
+        <label class="puce"><input type="radio" name="sujet" value="autre"><span>Autre chose</span></label>
+      </div>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
+    </fieldset>
+
+    <div class="question" data-etape="message" data-si="sujet!=equipe" data-requis data-titre="Message" data-message="Écrivez votre message pour continuer.">
+      <label class="question__q" for="c-message">Votre message</label>
+      <p class="question__aide">Écrivez comme vous parlez, en quelques lignes.</p>
+      <textarea class="saisie" id="c-message" name="message" rows="5" maxlength="1500"></textarea>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
+    </div>
+
+    <div class="question" data-etape="presentation" data-si="sujet=equipe" data-requis data-titre="Présentation" data-message="Dites-nous quelques mots sur vous pour continuer.">
+      <label class="question__q" for="c-presentation">Parlez-nous de vous</label>
+      <p class="question__aide">Votre expérience du ménage, vos disponibilités, si vous avez le permis…</p>
+      <textarea class="saisie" id="c-presentation" name="presentation" rows="5" maxlength="1500"></textarea>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
+    </div>
+
+    <div class="question" data-etape="ville" data-si="sujet=equipe" data-requis data-titre="Ville" data-message="Indiquez votre ville ou votre quartier.">
+      <label class="question__q" for="c-ville">Où habitez-vous&nbsp;?</label>
+      <p class="question__aide">Votre ville ou votre quartier, pour vous proposer des missions près de chez vous.</p>
+      <input class="saisie saisie--moyenne" id="c-ville" name="ville" autocomplete="address-level2" maxlength="80" placeholder="Lyon 7e, Villeurbanne, Paris 11e…">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <div class="question" data-etape="nom" data-requis data-titre="Nom" data-message="Indiquez votre prénom et votre nom.">
+      <label class="question__q" for="c-nom">Votre prénom et votre nom&nbsp;?</label>
+      <input class="saisie saisie--moyenne" id="c-nom" name="nom" autocomplete="name" maxlength="80" data-regle="nom">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <fieldset class="question" data-etape="fin" data-fin>
+      <legend class="question__q">Tout est prêt&#8239;<b>!</b></legend>
+      <p class="question__aide">Relisez votre message, puis envoyez-le sur WhatsApp&nbsp;: il s’ouvre déjà écrit, il ne reste qu’à appuyer sur Envoyer.</p>
+      <dl class="recap" data-recap></dl>
+      <div class="devis__envoi">
+        <button class="btn btn--wa" type="submit">{{icon:wa}} Envoyer sur WhatsApp</button>
+      </div>
+    </fieldset>
+  </form>
+
+  <aside class="rappel">
+    <div>
+      <h2>Comment ça marche</h2>
+      <ul>
+        <li>{{oui}} Quatre questions au plus</li>
+        <li>{{oui}} Votre message part sur WhatsApp, déjà écrit</li>
+        <li>{{oui}} Nous vous répondons aux heures d’ouverture</li>
+      </ul>
+    </div>
+    <div class="rappel__contact">
+      <h2>Par téléphone</h2>
+      <p><a href="{{tel}}">{{tel_affiche}}</a></p>
+      <p class="petit">{{horaires}}</p>
+    </div>
+    <a class="btn btn--plein" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
+  </aside>
+</div>

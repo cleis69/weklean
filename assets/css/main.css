@@ -512,6 +512,64 @@ textarea.saisie { resize: vertical; min-height: 110px; }
 .specialises__lien { margin: clamp(28px, 3vw, 40px) 0 0; }
 @media (max-width: 900px) { .devis { grid-template-columns: minmax(0, 1fr); } .rappel { position: static; } .deux { grid-template-columns: minmax(0, 1fr); } .deux .champ { margin-bottom: clamp(26px, 3vw, 36px); } }
 
+/* Formulaires question par question (devis, nous écrire, offre de bienvenue) ---- */
+/* Sans JavaScript, toutes les questions restent affichées l'une sous l'autre. */
+.questionnaire__tete, .questionnaire__barre, .question__suite { display: none; }
+.questionnaire--actif .questionnaire__tete { display: flex; align-items: center; gap: 12px; min-height: 36px; margin-bottom: 12px; }
+.questionnaire--actif .questionnaire__barre { display: block; height: 4px; border-radius: 4px; background: var(--rose-voile); overflow: hidden; margin-bottom: clamp(26px, 3.4vw, 44px); }
+.questionnaire__barre::after { content: ""; display: block; height: 100%; width: var(--p, 0%); border-radius: inherit; background: var(--rose); transition: width .6s var(--doux); }
+.questionnaire__retour { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; border: 0; background: none; font: 600 15px/1 var(--texte); color: var(--gris); cursor: pointer; }
+.questionnaire__retour svg { transform: rotate(180deg); transition: transform .35s var(--doux); }
+.questionnaire__retour:hover { color: var(--encre); }
+.questionnaire__retour:hover svg { transform: rotate(180deg) translateX(3px); }
+.questionnaire__compte { margin: 0 0 0 auto; font: 600 12.5px/1.3 var(--texte); letter-spacing: .13em; text-transform: uppercase; color: var(--gris); font-variant-numeric: tabular-nums; }
+.question { border: 0; padding: 0; margin: 0 0 clamp(30px, 3.4vw, 44px); min-width: 0; }
+.questionnaire--actif .question { margin: 0; }
+.questionnaire--actif .question:not(.est-active) { display: none; }
+.questionnaire--actif .question.est-active { animation: question-avant .55s var(--doux) both; }
+.questionnaire--actif .question.est-active[data-sens="arriere"] { animation-name: question-arriere; }
+@keyframes question-avant { from { opacity: 0; transform: translateY(18px); } }
+@keyframes question-arriere { from { opacity: 0; transform: translateY(-18px); } }
+.question__q { display: block; padding: 0; margin: 0 0 10px; font: 700 clamp(28px, 3.3vw, 44px)/1.05 var(--titres); letter-spacing: -.04em; text-wrap: balance; }
+.question__q b { color: var(--bang); font-weight: inherit; }
+.question__q:focus { outline: none; }
+.question__q small { font: 400 15px/1.4 var(--texte); letter-spacing: 0; color: var(--gris); margin-left: 6px; }
+.question__aide { margin: 0 0 clamp(18px, 2vw, 26px); font-size: 16.5px; color: var(--gris); }
+.question__q + .puces, .question__q + .saisie, .question__q + textarea { margin-top: clamp(14px, 1.6vw, 20px); }
+.question .puces { gap: 10px; }
+.question .puce span { min-height: 52px; padding: 0 20px; font-size: 16.5px; }
+/* Un choix unique : de grandes lignes, l'une sous l'autre, faciles à toucher. */
+.puces--liste { display: grid; gap: 10px; max-width: 34em; }
+.question .puces--liste .puce span { display: flex; justify-content: space-between; gap: 16px; width: 100%; min-height: 60px; padding: 0 22px; border-radius: 18px; font-weight: 600; font-size: 17px; }
+.puces--liste .puce span::after { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--trait); transition: box-shadow .25s; }
+.puces--liste .puce input:checked + span::after { box-shadow: inset 0 0 0 6px var(--blanc); }
+.question .saisie { font-size: 19px; min-height: 60px; }
+.saisie--moyenne { max-width: 26em; }
+.question .saisie[aria-invalid="true"] { border-color: #B3261E; }
+.questionnaire--actif .question__suite { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: clamp(22px, 2.6vw, 32px); }
+.question[data-requis]:not(:has(.saisie)):not(:has(input:checked)) [data-suivant] { display: none; }   /* un choix à faire : le bouton vient avec le choix */
+.question__passer { padding: 10px 2px; border: 0; background: none; font: 600 16px/1 var(--texte); color: var(--gris); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.question__passer:hover { color: var(--encre); }
+.question__astuce { font-size: 14px; color: var(--gris); }
+@media (hover: none) { .question__astuce { display: none; } }
+.question__erreur { margin: 12px 0 0; font-weight: 600; color: #B3261E; }
+.question__erreur:empty { display: none; }
+/* La dernière étape : le récapitulatif, chaque réponse modifiable, puis l'envoi. */
+.recap { margin: 0; border-top: 1px solid var(--trait); }
+.recap > div { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) auto; gap: 4px 18px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--trait); }
+.recap dt { font-size: 15px; color: var(--gris); }
+.recap dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+.recap button { padding: 4px 0; border: 0; background: none; font: 600 14.5px/1 var(--texte); color: var(--rose); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 560px) { .recap > div { grid-template-columns: minmax(0, 1fr) auto; } .recap dt { grid-column: 1 / -1; } }
+.question .devis__envoi { margin-top: clamp(22px, 2.6vw, 30px); }
+.question .devis__code { margin: 16px 0 0; }
+/* L'estimation apportée par un simulateur, rappelée au-dessus des questions. */
+.estime { margin: 0 0 clamp(22px, 2.6vw, 32px); padding: 16px 20px; border-radius: 18px; background: var(--rose-voile); }
+.estime p { margin: 0; }
+.estime__titre { font: 600 12.5px/1.3 var(--texte); letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.estime__prix { margin-top: 6px !important; font: 700 clamp(19px, 1.8vw, 23px)/1.25 var(--titres); letter-spacing: -.02em; }
+@media (prefers-reduced-motion: reduce) { .questionnaire--actif .question.est-active { animation: none; } .questionnaire__barre::after { transition: none; } }
+
 /* Simulateurs -------------------------------------------------------------- */
 .simu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
 .bloc--blanc .simu .fiche { background: var(--fond); border-color: transparent; }
@@ -752,6 +810,8 @@ textarea.saisie { resize: vertical; min-height: 110px; }
 .coord__grille--devis { margin-bottom: clamp(26px, 3vw, 36px); }
 .saisie[aria-invalid="true"] { border-color: #B3261E; background: #FFF6F5; }
 .simu__boutons { display: grid; gap: 10px; }
+.simu__suite { width: 100%; min-height: 56px; }
+.simu__apres { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .7); }
 .simu__retour { margin: 12px 0 0; font-size: 14.5px; line-height: 1.45; color: #FFB4AB; }
 .simu__retour.est-ok, .simu__code b { color: var(--accent); }
 .simu__code { margin: 12px 0 0; font-size: 14px; color: rgba(255, 255, 255, .7); }
@@ -790,11 +850,12 @@ html.fenetre-ouverte { overflow: hidden; }
 .offre__corps h2:focus { outline: none; }
 .offre__texte { margin-bottom: 20px; font-size: 16.5px; line-height: 1.5; color: var(--gris); }
 .offre__texte b { color: var(--encre); font-weight: 600; word-break: break-all; }
-.offre__champs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-.offre__champ { margin: 0; min-width: 0; }
-.offre__champ--large { grid-column: 1 / -1; }
-.offre__champ label { display: block; margin-bottom: 5px; font-size: 13.5px; font-weight: 600; }
-.offre__envoyer { margin-top: 12px; min-height: 54px; }
+.offre__envoyer { min-height: 54px; }
+.offre .questionnaire--actif .questionnaire__tete { margin: 4px 0 6px; min-height: 30px; }
+.offre .questionnaire--actif .questionnaire__barre { margin-bottom: 18px; }
+.offre .question__q { font-size: clamp(20px, 2vw, 25px); letter-spacing: -.03em; margin-bottom: 12px; }
+.offre .question .saisie { font-size: 17px; min-height: 54px; }
+.offre .questionnaire--actif .question__suite { margin-top: 14px; }
 .offre__accord { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 14px; line-height: 1.4; color: var(--gris); cursor: pointer; }
 .offre__accord input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--vif); }
 .offre__erreur { margin: 10px 0 0; font-size: 14.5px; font-weight: 600; color: #B3261E; }
@@ -823,7 +884,6 @@ html.fenetre-ouverte { overflow: hidden; }
   .offre__corps .surtitre { display: none; }
   .offre__corps h2 { font-size: 27px; margin-bottom: 8px; }
   .offre__texte { font-size: 15.5px; margin-bottom: 14px; }
-  .offre__champs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .offre__envoyer { width: 100%; }
 }
 

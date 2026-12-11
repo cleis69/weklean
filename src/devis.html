@@ -12,82 +12,128 @@ body: sans-appel
 </section>
 
 <div class="wrap devis">
-  <form class="fiche" data-devis data-wa="{{tel_intl}}" novalidate>
-    <fieldset class="champ">
-      <legend>Vous êtes</legend>
-      <div class="puces">
-        <label class="puce"><input type="radio" name="profil" value="Propriétaire ou conciergerie" data-profil="location" checked><span>Propriétaire ou conciergerie</span></label>
+  <form class="fiche questionnaire" data-devis data-wa="{{tel_intl}}" novalidate>
+    <div class="questionnaire__tete">
+      <button class="questionnaire__retour" type="button" data-parcours-retour hidden>{{icon:arrow}} <span>Retour</span></button>
+      <p class="questionnaire__compte" aria-live="polite" data-parcours-compte></p>
+    </div>
+    <div class="questionnaire__barre" aria-hidden="true" data-parcours-barre></div>
+    <div class="estime" data-estimation hidden>
+      <p class="estime__titre">Votre estimation · <span data-estimation-nom></span></p>
+      <p class="estime__prix" data-estimation-prix></p>
+    </div>
+
+    <fieldset class="question" data-etape="profil" data-requis data-titre="Vous êtes">
+      <legend class="question__q">Vous êtes…</legend>
+      <div class="puces puces--liste">
+        <label class="puce"><input type="radio" name="profil" value="Propriétaire ou conciergerie" data-profil="location"><span>Propriétaire ou conciergerie</span></label>
         <label class="puce"><input type="radio" name="profil" value="Entreprise ou commerce" data-profil="entreprise"><span>Entreprise ou commerce</span></label>
         <label class="puce"><input type="radio" name="profil" value="Particulier" data-profil="particulier"><span>Particulier</span></label>
       </div>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
     </fieldset>
-    <fieldset class="champ">
-      <legend>Ce qu’il vous faut <small>plusieurs choix possibles</small></legend>
+
+    <fieldset class="question" data-etape="prestation" data-requis data-titre="Besoin" data-message="Choisissez au moins une prestation.">
+      <legend class="question__q">Ce qu’il vous faut</legend>
+      <p class="question__aide">Plusieurs choix possibles.</p>
       <div class="puces">
         <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Ménage régulier"><span>Ménage régulier</span></label>
-        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Repassage"><span>Repassage</span></label>
-        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Emménagement ou déménagement"><span>Emménagement ou déménagement</span></label>
-        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Canapés"><span>Canapés</span></label>
-        <label class="puce" data-pour="particulier entreprise"><input type="checkbox" name="prestation" value="Moquettes"><span>Moquettes</span></label>
-        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Avant ou après traitement des punaises de lit"><span>Avant ou après un traitement contre les punaises de lit</span></label>
         <label class="puce" data-pour="location"><input type="checkbox" name="prestation" value="Ménage entre deux voyageurs"><span>Ménage entre deux voyageurs</span></label>
-        <label class="puce" data-pour="location"><input type="checkbox" name="prestation" value="Linge de maison"><span>Linge de maison</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Entretien des bureaux"><span>Entretien des bureaux</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Entretien d’un commerce"><span>Entretien d’un commerce</span></label>
+        <label class="puce" data-pour="location"><input type="checkbox" name="prestation" value="Linge de maison"><span>Linge de maison</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Hôtel ou résidence"><span>Hôtel ou résidence</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Restaurant"><span>Restaurant</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Parties communes de copropriété"><span>Copropriété</span></label>
-        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Fin de chantier ou remise en état"><span>Fin de chantier</span></label>
-        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Vitres"><span>Vitres</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Repassage"><span>Repassage</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Emménagement ou déménagement"><span>Emménagement ou déménagement</span></label>
         <label class="puce" data-pour="particulier location"><input type="checkbox" name="prestation" value="Grand nettoyage"><span>Grand nettoyage</span></label>
+        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Vitres"><span>Vitres</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Canapés"><span>Canapés</span></label>
+        <label class="puce" data-pour="particulier entreprise"><input type="checkbox" name="prestation" value="Moquettes"><span>Moquettes</span></label>
+        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Fin de chantier ou remise en état"><span>Fin de chantier</span></label>
+        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Avant ou après traitement des punaises de lit"><span>Avant ou après un traitement contre les punaises de lit</span></label>
       </div>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
     </fieldset>
-    <fieldset class="champ">
-      <legend>À quel rythme&nbsp;?</legend>
-      <div class="puces">
+
+    <fieldset class="question" data-etape="rythme" data-requis data-titre="Rythme">
+      <legend class="question__q">À quel rythme&nbsp;?</legend>
+      <div class="puces puces--liste">
         <label class="puce"><input type="radio" name="rythme" value="Une seule fois"><span>Une seule fois</span></label>
         <label class="puce"><input type="radio" name="rythme" value="Chaque semaine"><span>Chaque semaine</span></label>
         <label class="puce"><input type="radio" name="rythme" value="Tous les quinze jours"><span>Tous les quinze jours</span></label>
-        <label class="puce"><input type="radio" name="rythme" value="Selon les réservations"><span>Selon les réservations</span></label>
         <label class="puce"><input type="radio" name="rythme" value="Plusieurs fois par semaine"><span>Plusieurs fois par semaine</span></label>
+        <label class="puce"><input type="radio" name="rythme" value="Selon les réservations"><span>Selon les réservations</span></label>
+        <label class="puce"><input type="radio" name="rythme" value=""><span>Je ne sais pas encore</span></label>
       </div>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
     </fieldset>
-    <div class="coord__grille coord__grille--devis">
-      <div class="coord__champ">
-        <label for="d-cp">Code postal</label>
-        <input class="saisie" id="d-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69003">
-        <p class="devis__cp" aria-live="polite" data-vu data-vu-manuel></p>
-      </div>
-      <div class="coord__champ">
-        <label for="d-prenom">Prénom <small>facultatif</small></label>
-        <input class="saisie" id="d-prenom" name="prenom" autocomplete="given-name">
-      </div>
-      <div class="coord__champ" data-pour="location entreprise">
-        <label for="d-societe">Société <small>facultatif</small></label>
-        <input class="saisie" id="d-societe" name="societe" autocomplete="organization" maxlength="80">
-      </div>
-      <div class="coord__champ" data-envoi-email>
-        <label for="d-email">E-mail <small>pour recevoir le devis</small></label>
-        <input class="saisie" id="d-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr">
-      </div>
-      <div class="coord__champ" data-envoi-email>
-        <label for="d-tel">Téléphone <small>facultatif</small></label>
-        <input class="saisie" id="d-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
-      </div>
+
+    <div class="question" data-etape="cp" data-requis data-titre="Code postal" data-message="Indiquez votre code postal : cinq chiffres.">
+      <label class="question__q" for="d-cp">Où a lieu le ménage&nbsp;?</label>
+      <p class="question__aide">Votre code postal suffit.</p>
+      <input class="saisie saisie--courte" id="d-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69003" data-regle="cp">
+      <p class="devis__cp" aria-live="polite" data-vu data-vu-manuel></p>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><span class="question__astuce">ou touche Entrée</span></div>
     </div>
+
+    <div class="question" data-etape="detail" data-titre="Précisions">
+      <label class="question__q" for="d-detail">Un mot de plus&nbsp;?</label>
+      <p class="question__aide">Surface, nombre de pièces, accès, date souhaitée… Facultatif.</p>
+      <textarea class="saisie" id="d-detail" name="detail" rows="4" maxlength="1500"></textarea>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><button class="question__passer" type="button" data-passer>Passer</button></div>
+    </div>
+
+    <div class="question" data-etape="prenom" data-titre="Prénom">
+      <label class="question__q" for="d-prenom">Votre prénom&nbsp;?</label>
+      <p class="question__aide">Pour savoir comment vous appeler. Facultatif.</p>
+      <input class="saisie saisie--moyenne" id="d-prenom" name="prenom" autocomplete="given-name" maxlength="40">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <div class="question" data-etape="societe" data-si="profil!=Particulier" data-titre="Société">
+      <label class="question__q" for="d-societe">Le nom de votre société&nbsp;?</label>
+      <p class="question__aide">Ou de votre conciergerie. Facultatif.</p>
+      <input class="saisie saisie--moyenne" id="d-societe" name="societe" autocomplete="organization" maxlength="80">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <div class="question" data-etape="email" data-envoi-email data-titre="E-mail">
+      <label class="question__q" for="d-email">Votre e-mail&nbsp;?</label>
+      <p class="question__aide">Pour recevoir le devis par e-mail. Facultatif si vous l’envoyez sur WhatsApp.</p>
+      <input class="saisie saisie--moyenne" id="d-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" data-regle="email">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <div class="question" data-etape="tel" data-envoi-email data-titre="Téléphone">
+      <label class="question__q" for="d-tel">Votre téléphone&nbsp;?</label>
+      <p class="question__aide">Si vous préférez qu’on vous rappelle. Facultatif.</p>
+      <input class="saisie saisie--moyenne" id="d-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" data-regle="tel">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <fieldset class="question" data-etape="fin" data-fin>
+      <legend class="question__q">Tout est prêt&#8239;<b>!</b></legend>
+      <p class="question__aide">Vérifiez votre demande, puis envoyez-la. Sur WhatsApp, le message s’ouvre déjà écrit&nbsp;: il ne reste qu’à appuyer sur Envoyer.</p>
+      <dl class="recap" data-recap></dl>
+      <p class="devis__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+      <div class="devis__envoi">
+        <button class="btn btn--wa" type="submit">{{icon:wa}} Envoyer sur WhatsApp</button>
+        <button class="btn btn--plein" type="button" data-envoyer data-envoi-email>{{icon:mail}} Envoyer par e-mail</button>
+      </div>
+      <p class="devis__retour" role="status" aria-live="polite" data-envoi-email></p>
+    </fieldset>
     <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="champ">
-      <label for="d-detail">Un mot de plus <small>surface, nombre de pièces, accès…</small></label>
-      <textarea class="saisie" id="d-detail" name="detail" rows="3"></textarea>
-    </div>
-    <p class="devis__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
-    <div class="devis__envoi">
-      <button class="btn btn--plein" type="button" data-envoyer data-envoi-email>{{icon:mail}} Envoyer par e-mail</button>
-      <button class="btn btn--wa" type="submit">{{icon:wa}} Envoyer sur WhatsApp</button>
-      <a class="btn btn--contour" href="{{tel}}">{{icon:tel}} {{tel_affiche}}</a>
-    </div>
-    <p class="devis__retour" role="status" aria-live="polite" data-envoi-email></p>
-    <p class="devis__erreur" role="alert"></p>
   </form>
 
   <aside class="rappel">
@@ -102,9 +148,9 @@ body: sans-appel
     </div>
     <div class="rappel__contact">
       <h2>Nous joindre</h2>
-      <p><a href="{{tel}}">{{tel_affiche}}</a><br><a href="mailto:{{email}}">{{email}}</a></p>
+      <p><a href="{{tel}}">{{tel_affiche}}</a></p>
       <p class="petit">{{horaires}}</p>
     </div>
-    <a class="btn btn--plein" href="{{wa_nu}}" target="_blank" rel="noopener">Plutôt écrire librement {{icon:arrow}}</a>
+    <a class="btn btn--plein" href="contact.html">Une question&nbsp;? Écrivez-nous {{icon:arrow}}</a>
   </aside>
 </div>

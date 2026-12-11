@@ -152,7 +152,8 @@
   function coordonnees(form) {
     var val = function (n) { var i = form.querySelector('[name="' + n + '"]'); return i ? i.value.trim() : ''; };
     var soc = form.querySelector('[name="societe"]');   // caché pour un particulier : on ne l'envoie pas
-    return { email: val('email'), prenom: val('prenom'), societe: soc && !soc.closest('[hidden]') ? soc.value.trim() : '', tel: val('tel'), cp: val('cp').replace(/\s/g, '') };
+    var etape = soc && soc.closest('.question'), horsJeu = etape && form.__parcours && form.__parcours.liste().indexOf(etape) < 0;
+    return { email: val('email'), prenom: val('prenom'), societe: soc && !soc.closest('[hidden]') && !horsJeu ? soc.value.trim() : '', tel: val('tel'), cp: val('cp').replace(/\s/g, '') };
   }
   function retenir(c) { var m = memoire('ok-moi') || {}; ['email', 'prenom', 'societe', 'tel', 'nom'].forEach(function (k) { if (c[k]) m[k] = c[k]; }); memoire('ok-moi', m); }
   function rappeler(form) {
@@ -168,6 +169,7 @@
       var d = donnees(); if (!d) return;
       var c = coordonnees(form);
       if (!EMAIL_OK.test(c.email)) {
+        if (form.__parcours) { form.__parcours.vers(champ, c.email ? 'Cette adresse e-mail semble incomplète.' : 'Indiquez votre e-mail pour recevoir le devis.'); return; }
         champ.setAttribute('aria-invalid', 'true');
         dire(c.email ? 'Cette adresse e-mail semble incomplète.' : 'Indiquez votre e-mail dans « Vos coordonnées » pour recevoir le devis.');
         champ.focus(); return;
@@ -184,10 +186,185 @@
     });
   }
 
-  // ── Demande de devis : un message WhatsApp tout prêt, ou un e-mail ───────
+  // ── Formulaires question par question ────────────────────────────────────
+  // Chaque .question est une question, montrée seule. Un choix unique fait au doigt ou à la souris passe tout seul
+  // à la question suivante ; les autres ont « Continuer » (ou la touche Entrée). Sur une étape :
+  //   data-etape="nom"      son nom (départ, retour depuis le récapitulatif)
+  //   data-requis           réponse obligatoire ; sinon la page propose « Passer »
+  //   data-si="profil=a|b"  posée seulement dans ce cas ; "sujet!=equipe" : sauf dans ce cas
+  //   data-titre="…"        son libellé dans le récapitulatif ; data-fin : la dernière étape (récapitulatif et envoi)
+  // Un champ peut porter data-regle (cp, email, tel, nom). Sans JavaScript, toutes les questions restent affichées.
+  var REGLES = {
+    cp: [function (v) { return /^\d{5}$/.test(v.replace(/\s/g, '')); }, 'Un code postal compte cinq chiffres, par exemple 69003 ou 75011.'],
+    email: [function (v) { return EMAIL_OK.test(v); }, 'Cette adresse e-mail semble incomplète.'],
+    tel: [function (v) { return v.replace(/\D/g, '').length >= 9; }, 'Ce numéro de téléphone semble incomplet.'],
+    nom: [function (v) { return NOM_OK.test(v.replace(/\s+/g, ' ')); }, 'Indiquez seulement un nom, sans lien ni symbole.']
+  };
+  function parcours(form, o) {
+    o = o || {};
+    var etapes = $('.question', form), courante = null, depuisRecap = false, pointeur = 0, delai;
+    var compte = form.querySelector('[data-parcours-compte]'), barre = form.querySelector('[data-parcours-barre]');
+    var retour = form.querySelector('[data-parcours-retour]'), recap = form.querySelector('[data-recap]');
+    var dansFenetre = !!form.closest('dialog');
+    form.classList.add('questionnaire--actif');
+    function valeur(nom) {
+      var c = form.querySelector('[name="' + nom + '"]:checked'); if (c) return c.value;
+      var i = form.querySelector('[name="' + nom + '"]');
+      return i && i.type !== 'radio' && i.type !== 'checkbox' ? i.value : '';
+    }
+    function posee(e) {
+      if (e.hidden || e.hasAttribute('data-ignorer')) return false;
+      var m = (e.getAttribute('data-si') || '').match(/^([\w-]+)(!?=)(.*)$/);
+      if (!m) return true;
+      var dedans = m[3].split('|').indexOf(valeur(m[1])) > -1;
+      return m[2] === '=' ? dedans : !dedans;
+    }
+    function liste() { return etapes.filter(posee); }
+    function champs(e) {
+      return $('input, textarea, select', e).filter(function (i) { return i.type !== 'hidden' && !i.classList.contains('piege') && !i.closest('[hidden]'); });
+    }
+    var choix = function (i) { return i.type === 'radio' || i.type === 'checkbox'; };
+    // Ce qui empêche de passer à la suite : [le champ, le message], ou rien.
+    function faute(e) {
+      var tous = champs(e), coches = tous.filter(choix), textes = tous.filter(function (i) { return !choix(i); });
+      var requis = e.hasAttribute('data-requis');
+      if (!textes.length && coches.length && requis && !coches.some(function (i) { return i.checked; }))
+        return [coches[0], e.getAttribute('data-message') || (coches[0].type === 'checkbox' ? 'Choisissez au moins une réponse.' : 'Choisissez une réponse.')];
+      for (var k = 0; k < textes.length; k++) {
+        var i = textes[k], v = i.value.trim(), r = REGLES[i.getAttribute('data-regle')];
+        if (!v) { if (requis) return [i, e.getAttribute('data-message') || 'Répondez pour passer à la question suivante.']; continue; }
+        if (r && !r[0](v)) return [i, i.getAttribute('data-message') || r[1]];
+      }
+      return null;
+    }
+    function dire(e, texte, champ) {
+      var p = e.querySelector('.question__erreur'); if (p) p.textContent = texte || '';
+      champs(e).forEach(function (i) { i.removeAttribute('aria-invalid'); });
+      if (texte && champ && !choix(champ)) champ.setAttribute('aria-invalid', 'true');
+    }
+    function remplirRecap() {
+      if (!recap) return;
+      recap.textContent = '';
+      var lignes = o.recapAvant ? o.recapAvant() : [];
+      liste().forEach(function (e) {
+        var titre = e.getAttribute('data-titre'); if (!titre) return;
+        var vals = champs(e).filter(function (i) { return !choix(i) || i.checked; }).map(function (i) {
+          if (!choix(i)) return i.value.trim();
+          var t = i.parentNode.querySelector('span'); return t ? t.textContent : i.value;
+        }).filter(Boolean);
+        lignes.push([titre, vals.length ? vals.join(', ') : 'Non précisé', e]);
+      });
+      lignes.forEach(function (l) {
+        var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = l[0]; dd.textContent = l[1]; d.appendChild(dt); d.appendChild(dd);
+        if (l[2]) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = 'Modifier'; b.setAttribute('aria-label', 'Modifier : ' + l[0]);
+          b.addEventListener('click', typeof l[2] === 'function' ? l[2] : function () { depuisRecap = true; montrer(l[2], 'arriere'); });
+          d.appendChild(b);
+        }
+        recap.appendChild(d);
+      });
+    }
+    function montrer(e, sens, calme) {
+      var l = liste(), n = l.indexOf(e), fin = e.hasAttribute('data-fin');
+      var total = l.filter(function (x) { return !x.hasAttribute('data-fin'); }).length;
+      clearTimeout(delai);
+      etapes.forEach(function (x) { x.classList.toggle('est-active', x === e); });
+      e.setAttribute('data-sens', sens || 'avant');
+      courante = e;
+      if (fin) { depuisRecap = false; remplirRecap(); }
+      if (compte) compte.textContent = fin ? 'Dernière étape' : 'Question ' + (n + 1) + ' sur ' + total;
+      if (barre) barre.style.setProperty('--p', (fin ? 100 : Math.round((n + 1) / (total + 1) * 100)) + '%');
+      if (retour) {
+        var debut = n <= 0;
+        retour.hidden = debut && !o.retourDebut;
+        retour.querySelector('span').textContent = debut && o.retourDebut ? o.retourDebut[0] : 'Retour';
+      }
+      if (o.montrer) o.montrer(e);
+      if (calme) return;
+      // Si le haut du formulaire est sorti de l'écran, on y remonte : la question est toujours visible.
+      if (!dansFenetre) {
+        var haut = form.getBoundingClientRect().top;
+        if (haut < 60 || haut > innerHeight * .7) {
+          var y = scrollY + haut - 110;
+          if (window.__lenis) window.__lenis.scrollTo(y, { duration: reduit ? 0 : .8 });
+          else window.scrollTo({ top: y, behavior: reduit ? 'auto' : 'smooth' });
+        }
+      }
+      var champ = fin ? null : champs(e).filter(function (i) { return !choix(i); })[0], q = e.querySelector('.question__q');
+      if (champ) champ.focus({ preventScroll: true });
+      else if (q) { q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); }
+    }
+    function precedente() {
+      var l = liste(), n = l.indexOf(courante);
+      if (n <= 0) { if (o.retourDebut) o.retourDebut[1](); return; }
+      dire(courante, '');
+      montrer(l[n - 1], 'arriere');
+    }
+    function suivante(passer) {
+      var e = courante, f = passer ? null : faute(e);
+      dire(e, f && f[1], f && f[0]);
+      if (f) { if (!choix(f[0])) f[0].focus(); return; }
+      var aller = e.querySelector('input[data-aller]:checked');
+      if (aller) { location.href = aller.getAttribute('data-aller'); return; }
+      var l = liste(), apres = l.slice(l.indexOf(e) + 1);
+      // Après une correction depuis le récapitulatif : retour au récapitulatif, sauf si une question est devenue nécessaire.
+      if (depuisRecap) return montrer(apres.filter(function (x) { return !x.hasAttribute('data-fin') && faute(x); })[0] || l[l.length - 1]);
+      if (apres[0]) montrer(apres[0]);
+      else if (o.soumettre) o.soumettre();
+    }
+    // Entrée passe à la question suivante (Ctrl ou Cmd + Entrée dans un texte long), sans envoyer le formulaire.
+    form.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' || ev.isComposing) return;
+      var t = ev.target;
+      if (t.tagName === 'TEXTAREA' ? !(ev.metaKey || ev.ctrlKey) : t.tagName !== 'INPUT') return;
+      ev.preventDefault();
+      if (!courante.hasAttribute('data-fin')) suivante();
+    });
+    // L'envoi n'a lieu qu'à la dernière étape ; avant, le bouton d'envoi fait passer à la suite.
+    form.addEventListener('submit', function (ev) {
+      var l = liste(), derniere = courante === l[l.length - 1];
+      var f = derniere && !courante.hasAttribute('data-fin') ? faute(courante) : null;
+      if (derniere && !f) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      if (f) { dire(courante, f[1], f[0]); f[0].focus(); } else suivante();
+    });
+    form.addEventListener('pointerdown', function () { pointeur = Date.now(); }, true);
+    form.addEventListener('change', function (ev) { var e = ev.target.closest('.question'); if (e) dire(e, ''); });
+    form.addEventListener('click', function (ev) {
+      var t = ev.target;
+      // Un choix unique fait au doigt ou à la souris : on montre la sélection un instant, puis la question suivante.
+      // Au clavier (flèches), on attend Entrée ou « Continuer ».
+      if (t.type === 'radio' && t.closest('.question') === courante && Date.now() - pointeur < 1500) {
+        clearTimeout(delai); delai = setTimeout(function () { suivante(); }, reduit ? 0 : 280); return;
+      }
+      var b = t.closest('[data-suivant], [data-passer], [data-parcours-retour]');
+      if (!b || !form.contains(b)) return;
+      if (b.hasAttribute('data-parcours-retour')) precedente(); else suivante(b.hasAttribute('data-passer'));
+    });
+    var api = {
+      liste: liste, montrer: montrer, courante: function () { return courante; },
+      // Va à la question qui contient ce champ (ou à cette étape), avec un message si besoin.
+      vers: function (el, texte) {
+        var e = el.classList && el.classList.contains('question') ? el : el.closest('.question'); if (!e) return;
+        depuisRecap = !!(courante && courante.hasAttribute('data-fin'));
+        montrer(e, 'arriere');
+        if (texte) dire(e, texte, el);
+      }
+    };
+    form.__parcours = api;
+    var depart = o.debut ? form.querySelector('[data-etape="' + o.debut + '"]') : null;
+    montrer(depart && posee(depart) ? depart : liste()[0], 'avant', true);
+    return api;
+  }
+
+  // ── Demande de devis : question par question, puis un message WhatsApp tout prêt (ou un e-mail) ──
+  var wa = function (form, lignes) { window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lignes.join('\n')), '_blank', 'noopener'); };
+  var PROFILS = { conciergerie: 'location', bureaux: 'entreprise', particuliers: 'particulier' };
   $('[data-devis]').forEach(function (form) {
     var profils = $('input[name="profil"]', form), puces = $('[data-pour]', form);
-    var cp = form.querySelector('[name="cp"]'), mot = form.querySelector('.devis__cp'), erreur = form.querySelector('.devis__erreur');
+    var cp = form.querySelector('[name="cp"]'), mot = form.querySelector('.devis__cp');
     function filtrer() {
       var p = (profils.filter(function (r) { return r.checked; })[0] || profils[0]).getAttribute('data-profil');
       puces.forEach(function (el) {
@@ -197,46 +374,94 @@
       });
     }
     profils.forEach(function (r) { r.addEventListener('change', filtrer); });
-    // Arrivée depuis une page précise : devis.html#location ou #entreprise
-    var voulu = location.hash.replace('#', '');
-    profils.forEach(function (r) { if (r.getAttribute('data-profil') === voulu) r.checked = true; });
+    // Arrivée depuis un simulateur (devis.html#estimation) : son estimation est gardée dans l'onglet,
+    // les questions déjà réglées par le simulateur ne sont pas reposées.
+    var voulu = location.hash.replace('#', ''), simu = null;
+    if (voulu === 'estimation') { try { simu = JSON.parse(sessionStorage.getItem('ok-simu') || 'null'); } catch (err) {} }
+    if (simu && !(simu.type && Array.isArray(simu.message))) simu = null;
+    if (simu) voulu = PROFILS[simu.type] || '';
+    // Arrivée depuis une page précise (devis.html#location, #entreprise, #particulier) : le profil est déjà choisi.
+    var connu = profils.filter(function (r) { return r.getAttribute('data-profil') === voulu; })[0];
+    if (connu) connu.checked = true;
     filtrer();
+    var revenir = simu ? function () { location.href = (simu.page || 'index.html') + '#simulateur'; } : null;
+    if (simu) {
+      ['profil', 'prestation', 'rythme'].forEach(function (n) { form.querySelector('[data-etape="' + n + '"]').setAttribute('data-ignorer', ''); });
+      var estime = form.querySelector('[data-estimation]');
+      estime.querySelector('[data-estimation-nom]').textContent = simu.nom;
+      estime.querySelector('[data-estimation-prix]').textContent = simu.estimation;
+      estime.hidden = false;
+    }
 
-    function dire() {
+    function zone() {
       var z = lire(cp.value);
       if (!z) { mot.textContent = ''; return; }
-      mot.innerHTML = z.ou ? OUI + 'Nous intervenons ' + z.ou + '.' : 'Nous n’intervenons pas encore dans ce département. Écrivez-nous quand même : nous vous répondrons.';
+      mot.innerHTML = z.ou ? OUI + 'Nous intervenons ' + z.ou + '.' : 'Nous n’intervenons pas encore dans ce département. Écrivez-nous quand même&nbsp;: nous vous répondrons.';
       rejouer(mot);
     }
-    cp.addEventListener('input', dire);
-    try { var garde = sessionStorage.getItem('ok-cp'); if (garde && !cp.value) { cp.value = garde; dire(); } } catch (err) {}
-
+    cp.addEventListener('input', zone);
+    try { var garde = sessionStorage.getItem('ok-cp'); if (garde && !cp.value) { cp.value = garde; zone(); } } catch (err) {}
     rappeler(form);
-    // Ce que demandent les deux envois : au moins une prestation et un code postal.
+
+    var parc = parcours(form, {
+      debut: simu ? 'cp' : connu ? 'prestation' : '',
+      retourDebut: revenir ? ['Retour au simulateur', revenir] : null,
+      recapAvant: function () { return simu ? [['Estimation', simu.nom + ' : ' + simu.estimation, revenir]] : []; }
+    });
+
+    // Ce que demandent les deux envois : une prestation (ou l'estimation d'un simulateur) et un code postal.
     function collecter() {
       var choix = function (nom) { return $('input[name="' + nom + '"]:checked', form).map(function (i) { return i.value; }); };
-      var besoins = choix('prestation'), z = lire(cp.value);
-      if (!besoins.length) { erreur.textContent = 'Choisissez au moins une prestation.'; return null; }
-      if (!z) { erreur.textContent = 'Indiquez votre code postal : cinq chiffres.'; cp.focus(); return null; }
-      erreur.textContent = '';
+      if (!lire(cp.value)) { parc.vers(cp, 'Indiquez votre code postal : cinq chiffres.'); return null; }
+      if (simu) return { type: simu.type, valeurs: simu.valeurs };
+      var besoins = choix('prestation');
+      if (!besoins.length) { parc.vers(form.querySelector('[data-etape="prestation"]'), 'Choisissez au moins une prestation.'); return null; }
       return { type: 'demande', profil: choix('profil')[0], prestations: besoins, rythme: choix('rythme')[0] || '',
                detail: form.querySelector('[name="detail"]').value.trim().slice(0, 1500) };
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = collecter(); if (!d) return;
-      var c = coordonnees(form), code = codeOffre();
-      var lignes = ['Bonjour We Klean, je souhaite un devis.', '', 'Je suis : ' + d.profil, 'Besoin : ' + d.prestations.join(', ')];
-      if (d.rythme) lignes.push('Rythme : ' + d.rythme);
-      lignes.push('Code postal : ' + c.cp);
-      if (c.prenom) lignes.push('Prénom : ' + c.prenom);
-      if (c.societe) lignes.push('Société : ' + c.societe);
-      if (code) lignes.push('Code de bienvenue : ' + code);
-      if (d.detail) lignes.push('', d.detail);
-      window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lignes.join('\n')), '_blank', 'noopener');
+      var c = coordonnees(form), code = codeOffre(), detail = form.querySelector('[name="detail"]').value.trim().slice(0, 1500);
+      var plus = ['Code postal : ' + c.cp];
+      if (c.prenom) plus.push('Prénom : ' + c.prenom);
+      if (c.societe) plus.push('Société : ' + c.societe);
+      if (code) plus.push('Code de bienvenue : ' + code);
+      var lignes;
+      if (simu) {
+        // Le message du simulateur, avec les coordonnées glissées avant la ligne de l'estimation.
+        lignes = simu.message.slice();
+        lignes.splice.apply(lignes, [lignes.length - 2, 0].concat(plus));
+      } else {
+        lignes = ['Bonjour We Klean, je souhaite un devis.', '', 'Je suis : ' + d.profil, 'Besoin : ' + d.prestations.join(', ')];
+        if (d.rythme) lignes.push('Rythme : ' + d.rythme);
+        lignes = lignes.concat(plus);
+      }
+      if (detail) lignes.push('', detail);
+      retenir(c);
+      wa(form, lignes);
     });
     var bEmail = form.querySelector('[data-envoyer]');
     if (bEmail && parEmail) boutonEmail(form, bEmail, form.querySelector('.devis__retour'), collecter);
+  });
+
+  // ── Nous écrire : question par question, puis un message WhatsApp tout prêt ──
+  $('[data-contact]').forEach(function (form) {
+    var candidature = location.hash === '#candidature';
+    if (candidature) form.querySelector('[name="sujet"][value="equipe"]').checked = true;
+    rappeler(form);
+    parcours(form, { debut: candidature ? 'presentation' : '' });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (n) { var i = form.querySelector('[name="' + n + '"]'); return i ? i.value.trim() : ''; };
+      var s = form.querySelector('[name="sujet"]:checked');
+      var lignes = s && s.value === 'equipe'
+        ? ['Bonjour We Klean, je souhaite rejoindre l’équipe.', '', 'Ville : ' + v('ville'), '', v('presentation')]
+        : ['Bonjour We Klean,', '', 'Sujet : ' + (s ? s.parentNode.querySelector('span').textContent : 'autre chose'), '', v('message')];
+      lignes.push('', v('nom').replace(/\s+/g, ' '));
+      retenir({ nom: v('nom') });
+      wa(form, lignes);
+    });
   });
 
   // ── Simulateurs : une estimation tout de suite, le devis par e-mail ou sur WhatsApp ──
@@ -320,21 +545,29 @@
         maj(true);
       });
     });
-    rappeler(form);
+    // De retour du devis, les choix faits avant sont remis dans le simulateur.
+    try {
+      var garde = JSON.parse(sessionStorage.getItem('ok-simu') || 'null');
+      if (garde && garde.type === type && garde.valeurs) Object.keys(garde.valeurs).forEach(function (k) {
+        var v = garde.valeurs[k];
+        $('[name="' + k + '"]', form).forEach(function (i) {
+          if (i.type === 'radio') i.checked = String(v) === i.value;
+          else if (i.type === 'checkbox') i.checked = Array.isArray(v) && v.indexOf(i.value) > -1;
+          else if (!Array.isArray(v)) i.value = v;
+        });
+      });
+    } catch (err) {}
+    // « Recevoir mon devis détaillé » : l'estimation part avec le visiteur vers le formulaire de devis,
+    // qui pose ses questions une à une (code postal, prénom…) puis prépare le message.
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var r = maj(), c = coordonnees(form), code = codeOffre();
-      var lignes = r.message.slice(), fin = lignes.length - 2;
-      var plus = [];
-      if (c.cp) plus.push('Code postal : ' + c.cp);
-      if (c.prenom) plus.push('Prénom : ' + c.prenom);
-      if (c.societe) plus.push('Société : ' + c.societe);
-      if (code) plus.push('Code de bienvenue : ' + code);
-      lignes.splice.apply(lignes, [fin, 0].concat(plus));
-      window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lignes.join('\n')), '_blank', 'noopener');
+      var r = maj(true);
+      try {
+        sessionStorage.setItem('ok-simu', JSON.stringify({ type: type, valeurs: r.valeurs, nom: r.nom, estimation: r.estimation,
+          message: r.message, page: location.pathname.split('/').pop() || 'index.html' }));
+      } catch (err) {}
+      location.href = 'devis.html#estimation';
     });
-    var bEmail = form.querySelector('[data-envoyer]');
-    if (bEmail && parEmail) boutonEmail(form, bEmail, form.querySelector('.simu__retour'), function () { return { type: type, valeurs: lire() }; });
     maj();
   });
 
@@ -351,6 +584,8 @@
     var fFormulaire = fenetre.querySelector('form'), fMerci = fenetre.querySelector('.offre__merci');
     var fErreur = fenetre.querySelector('.offre__erreur'), fBouton = fFormulaire.querySelector('[type="submit"]');
     var fermer = function () { if (fenetre.open) fenetre.close(); };
+    // Trois questions, une à la fois : le nom, le téléphone, l'e-mail. La dernière envoie.
+    var fParcours = parcours(fFormulaire, { soumettre: function () { if (fFormulaire.requestSubmit) fFormulaire.requestSubmit(fBouton); else fBouton.click(); } });
     var ouvrir = function (seule) {
       if (fenetre.open) return;
       var modale = !(seule && feuille.matches);
@@ -358,9 +593,11 @@
       else fenetre.show();
       fenetre.classList.toggle('offre--feuille', !modale);
       rappeler(fFormulaire);
+      // On reprend à la première question sans réponse (nom et téléphone déjà connus dans ce navigateur, par exemple).
+      var vide = $('.saisie', fFormulaire).filter(function (i) { return !i.value; })[0];
+      fParcours.montrer(vide ? vide.closest('.question') : fParcours.liste()[0], 'avant', true);
       if (modale && !feuille.matches && fMerci.hidden) {
-        var vide = $('.saisie', fFormulaire).filter(function (i) { return !i.value; })[0] || fFormulaire.querySelector('.saisie');
-        setTimeout(function () { vide.focus(); }, 60);
+        setTimeout(function () { var c = fParcours.courante().querySelector('.saisie'); if (c) c.focus(); }, 60);
       }
     };
     fenetre.addEventListener('close', function () {

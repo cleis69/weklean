@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=c4d380d2">
+<link rel="stylesheet" href="assets/css/main.css?v=53a127fb">
 <script>
 (function(h){
   h.classList.add('js');
@@ -69,82 +69,128 @@
 </section>
 
 <div class="wrap devis">
-  <form class="fiche" data-devis data-wa="33765756200" novalidate>
-    <fieldset class="champ">
-      <legend>Vous êtes</legend>
-      <div class="puces">
-        <label class="puce"><input type="radio" name="profil" value="Propriétaire ou conciergerie" data-profil="location" checked><span>Propriétaire ou conciergerie</span></label>
+  <form class="fiche questionnaire" data-devis data-wa="33765756200" novalidate>
+    <div class="questionnaire__tete">
+      <button class="questionnaire__retour" type="button" data-parcours-retour hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> <span>Retour</span></button>
+      <p class="questionnaire__compte" aria-live="polite" data-parcours-compte></p>
+    </div>
+    <div class="questionnaire__barre" aria-hidden="true" data-parcours-barre></div>
+    <div class="estime" data-estimation hidden>
+      <p class="estime__titre">Votre estimation · <span data-estimation-nom></span></p>
+      <p class="estime__prix" data-estimation-prix></p>
+    </div>
+
+    <fieldset class="question" data-etape="profil" data-requis data-titre="Vous êtes">
+      <legend class="question__q">Vous êtes…</legend>
+      <div class="puces puces--liste">
+        <label class="puce"><input type="radio" name="profil" value="Propriétaire ou conciergerie" data-profil="location"><span>Propriétaire ou conciergerie</span></label>
         <label class="puce"><input type="radio" name="profil" value="Entreprise ou commerce" data-profil="entreprise"><span>Entreprise ou commerce</span></label>
         <label class="puce"><input type="radio" name="profil" value="Particulier" data-profil="particulier"><span>Particulier</span></label>
       </div>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </fieldset>
-    <fieldset class="champ">
-      <legend>Ce qu’il vous faut <small>plusieurs choix possibles</small></legend>
+
+    <fieldset class="question" data-etape="prestation" data-requis data-titre="Besoin" data-message="Choisissez au moins une prestation.">
+      <legend class="question__q">Ce qu’il vous faut</legend>
+      <p class="question__aide">Plusieurs choix possibles.</p>
       <div class="puces">
         <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Ménage régulier"><span>Ménage régulier</span></label>
-        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Repassage"><span>Repassage</span></label>
-        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Emménagement ou déménagement"><span>Emménagement ou déménagement</span></label>
-        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Canapés"><span>Canapés</span></label>
-        <label class="puce" data-pour="particulier entreprise"><input type="checkbox" name="prestation" value="Moquettes"><span>Moquettes</span></label>
-        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Avant ou après traitement des punaises de lit"><span>Avant ou après un traitement contre les punaises de lit</span></label>
         <label class="puce" data-pour="location"><input type="checkbox" name="prestation" value="Ménage entre deux voyageurs"><span>Ménage entre deux voyageurs</span></label>
-        <label class="puce" data-pour="location"><input type="checkbox" name="prestation" value="Linge de maison"><span>Linge de maison</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Entretien des bureaux"><span>Entretien des bureaux</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Entretien d’un commerce"><span>Entretien d’un commerce</span></label>
+        <label class="puce" data-pour="location"><input type="checkbox" name="prestation" value="Linge de maison"><span>Linge de maison</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Hôtel ou résidence"><span>Hôtel ou résidence</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Restaurant"><span>Restaurant</span></label>
         <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Parties communes de copropriété"><span>Copropriété</span></label>
-        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Fin de chantier ou remise en état"><span>Fin de chantier</span></label>
-        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Vitres"><span>Vitres</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Repassage"><span>Repassage</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Emménagement ou déménagement"><span>Emménagement ou déménagement</span></label>
         <label class="puce" data-pour="particulier location"><input type="checkbox" name="prestation" value="Grand nettoyage"><span>Grand nettoyage</span></label>
+        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Vitres"><span>Vitres</span></label>
+        <label class="puce" data-pour="particulier"><input type="checkbox" name="prestation" value="Canapés"><span>Canapés</span></label>
+        <label class="puce" data-pour="particulier entreprise"><input type="checkbox" name="prestation" value="Moquettes"><span>Moquettes</span></label>
+        <label class="puce" data-pour="entreprise"><input type="checkbox" name="prestation" value="Fin de chantier ou remise en état"><span>Fin de chantier</span></label>
+        <label class="puce" data-pour="particulier location entreprise"><input type="checkbox" name="prestation" value="Avant ou après traitement des punaises de lit"><span>Avant ou après un traitement contre les punaises de lit</span></label>
       </div>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </fieldset>
-    <fieldset class="champ">
-      <legend>À quel rythme&nbsp;?</legend>
-      <div class="puces">
+
+    <fieldset class="question" data-etape="rythme" data-requis data-titre="Rythme">
+      <legend class="question__q">À quel rythme&nbsp;?</legend>
+      <div class="puces puces--liste">
         <label class="puce"><input type="radio" name="rythme" value="Une seule fois"><span>Une seule fois</span></label>
         <label class="puce"><input type="radio" name="rythme" value="Chaque semaine"><span>Chaque semaine</span></label>
         <label class="puce"><input type="radio" name="rythme" value="Tous les quinze jours"><span>Tous les quinze jours</span></label>
-        <label class="puce"><input type="radio" name="rythme" value="Selon les réservations"><span>Selon les réservations</span></label>
         <label class="puce"><input type="radio" name="rythme" value="Plusieurs fois par semaine"><span>Plusieurs fois par semaine</span></label>
+        <label class="puce"><input type="radio" name="rythme" value="Selon les réservations"><span>Selon les réservations</span></label>
+        <label class="puce"><input type="radio" name="rythme" value=""><span>Je ne sais pas encore</span></label>
       </div>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </fieldset>
-    <div class="coord__grille coord__grille--devis">
-      <div class="coord__champ">
-        <label for="d-cp">Code postal</label>
-        <input class="saisie" id="d-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69003">
-        <p class="devis__cp" aria-live="polite" data-vu data-vu-manuel></p>
-      </div>
-      <div class="coord__champ">
-        <label for="d-prenom">Prénom <small>facultatif</small></label>
-        <input class="saisie" id="d-prenom" name="prenom" autocomplete="given-name">
-      </div>
-      <div class="coord__champ" data-pour="location entreprise">
-        <label for="d-societe">Société <small>facultatif</small></label>
-        <input class="saisie" id="d-societe" name="societe" autocomplete="organization" maxlength="80">
-      </div>
-      <div class="coord__champ" data-envoi-email>
-        <label for="d-email">E-mail <small>pour recevoir le devis</small></label>
-        <input class="saisie" id="d-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr">
-      </div>
-      <div class="coord__champ" data-envoi-email>
-        <label for="d-tel">Téléphone <small>facultatif</small></label>
-        <input class="saisie" id="d-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
-      </div>
+
+    <div class="question" data-etape="cp" data-requis data-titre="Code postal" data-message="Indiquez votre code postal : cinq chiffres.">
+      <label class="question__q" for="d-cp">Où a lieu le ménage&nbsp;?</label>
+      <p class="question__aide">Votre code postal suffit.</p>
+      <input class="saisie saisie--courte" id="d-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="69003" data-regle="cp">
+      <p class="devis__cp" aria-live="polite" data-vu data-vu-manuel></p>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="question__astuce">ou touche Entrée</span></div>
     </div>
+
+    <div class="question" data-etape="detail" data-titre="Précisions">
+      <label class="question__q" for="d-detail">Un mot de plus&nbsp;?</label>
+      <p class="question__aide">Surface, nombre de pièces, accès, date souhaitée… Facultatif.</p>
+      <textarea class="saisie" id="d-detail" name="detail" rows="4" maxlength="1500"></textarea>
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="question__passer" type="button" data-passer>Passer</button></div>
+    </div>
+
+    <div class="question" data-etape="prenom" data-titre="Prénom">
+      <label class="question__q" for="d-prenom">Votre prénom&nbsp;?</label>
+      <p class="question__aide">Pour savoir comment vous appeler. Facultatif.</p>
+      <input class="saisie saisie--moyenne" id="d-prenom" name="prenom" autocomplete="given-name" maxlength="40">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <div class="question" data-etape="societe" data-si="profil!=Particulier" data-titre="Société">
+      <label class="question__q" for="d-societe">Le nom de votre société&nbsp;?</label>
+      <p class="question__aide">Ou de votre conciergerie. Facultatif.</p>
+      <input class="saisie saisie--moyenne" id="d-societe" name="societe" autocomplete="organization" maxlength="80">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <div class="question" data-etape="email" data-envoi-email data-titre="E-mail">
+      <label class="question__q" for="d-email">Votre e-mail&nbsp;?</label>
+      <p class="question__aide">Pour recevoir le devis par e-mail. Facultatif si vous l’envoyez sur WhatsApp.</p>
+      <input class="saisie saisie--moyenne" id="d-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" data-regle="email">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <div class="question" data-etape="tel" data-envoi-email data-titre="Téléphone">
+      <label class="question__q" for="d-tel">Votre téléphone&nbsp;?</label>
+      <p class="question__aide">Si vous préférez qu’on vous rappelle. Facultatif.</p>
+      <input class="saisie saisie--moyenne" id="d-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" data-regle="tel">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
+    <fieldset class="question" data-etape="fin" data-fin>
+      <legend class="question__q">Tout est prêt&#8239;<b>!</b></legend>
+      <p class="question__aide">Vérifiez votre demande, puis envoyez-la. Sur WhatsApp, le message s’ouvre déjà écrit&nbsp;: il ne reste qu’à appuyer sur Envoyer.</p>
+      <dl class="recap" data-recap></dl>
+      <p class="devis__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
+      <div class="devis__envoi">
+        <button class="btn btn--wa" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.3-.3-.3-.5-.4z"/></svg> Envoyer sur WhatsApp</button>
+        <button class="btn btn--plein" type="button" data-envoyer data-envoi-email><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg> Envoyer par e-mail</button>
+      </div>
+      <p class="devis__retour" role="status" aria-live="polite" data-envoi-email></p>
+    </fieldset>
     <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="champ">
-      <label for="d-detail">Un mot de plus <small>surface, nombre de pièces, accès…</small></label>
-      <textarea class="saisie" id="d-detail" name="detail" rows="3"></textarea>
-    </div>
-    <p class="devis__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
-    <div class="devis__envoi">
-      <button class="btn btn--plein" type="button" data-envoyer data-envoi-email><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg> Envoyer par e-mail</button>
-      <button class="btn btn--wa" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.3-.3-.3-.5-.4z"/></svg> Envoyer sur WhatsApp</button>
-      <a class="btn btn--contour" href="tel:+33765756200"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 07 65 75 62 00</a>
-    </div>
-    <p class="devis__retour" role="status" aria-live="polite" data-envoi-email></p>
-    <p class="devis__erreur" role="alert"></p>
   </form>
 
   <aside class="rappel">
@@ -159,10 +205,10 @@
     </div>
     <div class="rappel__contact">
       <h2>Nous joindre</h2>
-      <p><a href="tel:+33765756200">07 65 75 62 00</a><br><a href="mailto:contact@weklean.fr">contact@weklean.fr</a></p>
+      <p><a href="tel:+33765756200">07 65 75 62 00</a></p>
       <p class="petit">Du lundi au vendredi, 9 h – 18 h<br>Le samedi, 9 h – 12 h</p>
     </div>
-    <a class="btn btn--plein" href="https://wa.me/33765756200" target="_blank" rel="noopener">Plutôt écrire librement <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn--plein" href="contact.html">Une question&nbsp;? Écrivez-nous <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </aside>
 </div>
 </main>
@@ -218,8 +264,7 @@
         <h3>Nous joindre</h3>
         <ul>
           <li><a href="tel:+33765756200">07 65 75 62 00</a></li>
-          <li><a href="https://wa.me/33765756200?text=Bonjour%20We%20Klean%2C%20je%20souhaite%20un%20devis%20pour%20du%20m%C3%A9nage." target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href="mailto:contact@weklean.fr">contact@weklean.fr</a></li>
+          <li><a href="contact.html">Nous écrire</a></li>
           <li><a href="devis.html">Demander un devis</a></li>
           <!-- offre --><li data-envoi-email><button class="pied__offre" type="button" data-ouvrir-offre>Votre premier ménage offert</button></li><!-- /offre -->
         </ul>
@@ -243,20 +288,34 @@
     </div>
     <div class="offre__corps">
       <p class="surtitre">Offre de bienvenue</p>
-      <form class="offre__form" novalidate>
+      <form class="offre__form questionnaire" novalidate>
         <h2 id="offre-t">Votre premier ménage offert.</h2>
-        <p class="offre__texte">Pour un premier mois de ménage réservé&nbsp;: laissez vos coordonnées, votre code arrive tout de suite par e-mail.</p>
-        <div class="offre__champs">
-          <p class="offre__champ offre__champ--large"><label for="offre-nom">Nom ou entreprise</label>
-            <input class="saisie" id="offre-nom" name="nom" autocomplete="name" maxlength="80" placeholder="Marie Dupont, ou le nom de votre société" required></p>
-          <p class="offre__champ"><label for="offre-tel">Téléphone</label>
-            <input class="saisie" id="offre-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="06 12 34 56 78" required></p>
-          <p class="offre__champ"><label for="offre-email">E-mail</label>
-            <input class="saisie" id="offre-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="votre@e-mail.fr" required></p>
+        <p class="offre__texte">Pour un premier mois de ménage réservé&nbsp;: trois questions, et votre code arrive tout de suite par e-mail.</p>
+        <div class="questionnaire__tete">
+          <button class="questionnaire__retour" type="button" data-parcours-retour hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> <span>Retour</span></button>
+          <p class="questionnaire__compte" aria-live="polite" data-parcours-compte></p>
         </div>
-        <button class="btn btn--plein offre__envoyer" type="submit">Recevoir mon code <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="questionnaire__barre" aria-hidden="true" data-parcours-barre></div>
+        <div class="question" data-etape="nom" data-requis data-message="Indiquez votre nom ou celui de votre entreprise.">
+          <label class="question__q" for="offre-nom">Votre nom, ou celui de votre entreprise&nbsp;?</label>
+          <input class="saisie" id="offre-nom" name="nom" autocomplete="name" maxlength="80" placeholder="Marie Dupont, ou le nom de votre société" data-regle="nom" data-message="Indiquez seulement votre nom ou celui de votre entreprise.">
+          <p class="question__erreur" role="alert"></p>
+          <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="question" data-etape="tel" data-requis data-message="Indiquez votre numéro de téléphone.">
+          <label class="question__q" for="offre-tel">Votre téléphone&nbsp;?</label>
+          <input class="saisie" id="offre-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="06 12 34 56 78" data-regle="tel">
+          <p class="question__erreur" role="alert"></p>
+          <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="question" data-etape="email" data-requis data-message="Indiquez votre adresse e-mail.">
+          <label class="question__q" for="offre-email">Votre e-mail&nbsp;? <small>le code arrive dessus</small></label>
+          <input class="saisie" id="offre-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="votre@e-mail.fr" data-regle="email">
+          <label class="offre__accord"><input type="checkbox" name="offres" value="1"><span>Recevoir aussi les bons plans We Klean, un e-mail par mois au plus. Désinscription en un clic.</span></label>
+          <p class="question__erreur" role="alert"></p>
+          <div class="question__suite"><button class="btn btn--plein offre__envoyer" type="submit">Recevoir mon code <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
         <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="offre__accord"><input type="checkbox" name="offres" value="1"><span>Recevoir aussi les bons plans We Klean, un e-mail par mois au plus. Désinscription en un clic.</span></label>
         <p class="offre__erreur" role="alert"></p>
       </form>
       <div class="offre__merci" hidden>
@@ -273,10 +332,10 @@
 <!-- /fenetre --><!-- /offre -->
 <div class="barre" role="region" aria-label="Contact rapide">
   <a class="btn btn--plein" href="devis.html">Devis gratuit <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="rond rond--wa" href="https://wa.me/33765756200?text=Bonjour%20We%20Klean%2C%20je%20souhaite%20un%20devis%20pour%20du%20m%C3%A9nage." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.3-.3-.3-.5-.4z"/></svg></a>
+  <a class="rond" href="contact.html" aria-label="Nous écrire"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
   <a class="rond" href="tel:+33765756200" aria-label="Appeler le 07 65 75 62 00"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
 </div>
 <script src="assets/js/calculs.js?v=360c84ca" defer></script>
-<script src="assets/js/site.js?v=4888b88b" defer></script>
+<script src="assets/js/site.js?v=7c381685" defer></script>
 </body>
 </html>
