@@ -1,15 +1,18 @@
 /* ==========================================================================
-   ou!klean! — système visuel « ou! »
-   Rose pâle partout (le fond, les grands aplats) · encre pour le texte
-   · un rose plus soutenu (--vif) pour le « ! », le flacon et les petits traits
+   We Klean — le design du 07/12/2026 (remis le 11/12/2026) avec les couleurs du 08/12 :
+   fond blanc cassé, encre pour le texte, rose poudré pour les grands aplats (--accent),
+   rose ancien (--vif) pour le « ! », le flacon et les petits traits
    ========================================================================== */
 
 :root {
-  --linge: #FDEFF4;
+  --linge: #FAF7F5;          /* blanc cassé : fond général (avant le 08/12 : #FDEFF4) */
   --blanc: #FFFFFF;
-  --encre: #0F1419;
-  --gris: #55606B;
-  --trait: rgba(15, 20, 25, .12);
+  --encre: #14171A;
+  --gris: #5A6068;
+  --rose: #A84B67;           /* rose ancien */
+  --rose-poudre: #EFDCD8;    /* rose poudré : les grands aplats */
+  --rose-voile: #F3E6E3;
+  --trait: rgba(20, 23, 26, .12);
   --wa: #25D366;
 
   --titres: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -26,8 +29,8 @@
 
 /* La couleur : --accent (les aplats), --vif (le « ! », le flacon, les traits sur fond clair),
    le texte posé sur l'aplat, et le « ! » posé dessus.
-   Rose : rose pâle « papier toilette » (proche du Pantone 1895 C) et un rose plus soutenu. */
-:root, [data-couleur="rose"]  { --accent: #F5B6CD; --vif: #E0528A; --sur-accent: #0F1419; --contre: #0F1419; }
+   Rose : le rose poudré et le rose ancien du dossier du 08/12/2026 (avant : #F5B6CD et #E0528A). */
+:root, [data-couleur="rose"]  { --accent: var(--rose-poudre); --vif: var(--rose); --sur-accent: var(--encre); --contre: var(--encre); }
 [data-couleur="mandarine"]    { --accent: #FF5A1F; --vif: #FF5A1F; --sur-accent: #0F1419; --contre: #FFFFFF; }
 [data-couleur="menthe"]       { --accent: #00A66A; --vif: #00A66A; --sur-accent: #0F1419; --contre: #FFFFFF; }
 [data-couleur="bleu"]         { --accent: #2B50FF; --vif: #2B50FF; --sur-accent: #FFFFFF; --contre: #0F1419; }

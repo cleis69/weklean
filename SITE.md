@@ -33,7 +33,7 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 |---|---|
 | Idée | Le nom We Klean, avec un vaporisateur rose à la place du « l ». Les questions du client reçoivent toujours la même réponse : « oui » (le « i » y reste un vaporisateur). |
 | Logo | « We K », le vaporisateur à la place du « l », puis « ean! ». Le flacon est aussi haut que le « K ». Le nom s’écrit pareil dans le texte des pages. Le flacon seul fait l’icône d’onglet. |
-| Couleurs | le rose de la version du 07/12/2026, remis le 11/12/2026 : fond `#FDEFF4`, rose pâle `#F5B6CD` (couleur dominante), rose vif `#E0528A` (le « ! », le flacon, les e-mails), texte et boutons noirs. Le rose poudré du dossier du 08/12 (`#A84B67`, `#EFDCD8`, `#FAF7F5`) est retiré du site ; le kit marketing, lui, est encore en rose poudré |
+| Couleurs | palette **« rose poudré »** du dossier du 08/12/2026, gardée le 11/12/2026 sur le design du 07/12 : fond blanc cassé `#FAF7F5`, cartes blanches, encre `#14171A`, gris `#5A6068`, rose ancien `#A84B67` (le « ! », le flacon, les traits), rose poudré `#EFDCD8` (les grands aplats : mur de faïence, « Vos questions », appel final), voile `#F3E6E3`. Le rose bonbon `#F5B6CD` / `#E0528A` n’est plus utilisé |
 | Polices | Bricolage Grotesque (titres, logo) et Figtree (texte), Google Fonts |
 | Haut de page | design du 07/12/2026 : la capsule blanche flottante, sans la bande noire de l’offre (l’offre est dans la pastille du haut de l’accueil). |
 | Signature | le flacon qui pschitte à son arrivée à l’écran (on appuie, la brume part) : rideau d’ouverture, fiche cochée, bandeau qui défile (entre les mots), les « oui » des engagements, du test du code postal et de l’appel final, logo géant du pied de page |
@@ -52,7 +52,7 @@ Le code postal tapé sur l’accueil est repris dans le devis.
 | `OFFRE` | l’offre de bienvenue : `active` (`False` retire la fenêtre et les mentions), `titre`, `condition`, `validite_mois` (3 : durée de validité du code), `fin` (date de fin affichée, ex. `31/03/2027`, vide : pas de date) |
 | `ENVOI_API` | adresse du service d’envoi des e-mails. ⚠️ Vide : en ligne, la fenêtre de l’offre et les boutons e-mail sont cachés (voir `envoi/LISEZ-MOI.md`) |
 | `FORFAIT_PARTICULIERS` | `True` : le forfait mensuel est en ligne. `False` le retire de la page Particuliers (« on ouvrira plus tard ») |
-| `COULEUR` | couleur du site : `rose` (le rose du 07/12/2026, remis le 11/12/2026), ou `mandarine`, `menthe`, `bleu`, `violet`. Le rose du « ! » est dans `VIFS` |
+| `COULEUR` | couleur du site : `rose` (rose poudré depuis le 8 décembre 2026), ou `mandarine`, `menthe`, `bleu`, `violet`. Le rose ancien du « ! » est dans `VIFS` |
 | `PRIX` | les prix « à partir de » de l’accueil (`{{prix_location}}`, `{{prix_bureaux}}`, `{{prix_domicile}}`, `{{prix_domicile_net}}`), tirés de `TARIFS` |
 | `CLIENTS` | les clients cités sur l’accueil, en noms (Subease Conciergerie, Flateo, Stay&Care). Vide : la section disparaît |
 | `AVIS`, `NOTE_GOOGLE` | vides : rien ne s’affiche. À remplir seulement avec de vrais avis et la vraie note |
