@@ -102,9 +102,8 @@ OFFRE = {
 # Vide : rien n'est envoyé. En local, le site simule l'envoi ; en ligne, la fenêtre et les boutons e-mail restent cachés.
 ENVOI_API = ""
 
-# Couleur : la palette « rose poudré » du dossier du 08/12/2026, gardée le 11/12/2026 sur le design du 07/12
-# (avant : rose bonbon #E0528A / #F5B6CD, abandonné).
-# VIFS : le rose ancien du « ! », du flacon, des liens et des e-mails. COULEURS : le rose poudré des grands aplats.
+# Couleur : la palette « rose poudré » (dossier du 08/12/2026 ; avant : rose bonbon #E0528A / #F5B6CD, abandonné).
+# VIFS : le rose ancien du « ! », du flacon, des liens et des e-mails. COULEURS : le rose poudré des blocs doux.
 COULEUR = "rose"
 VIFS = {"rose": "#A84B67"}
 COULEURS = {"rose": "#EFDCD8", "mandarine": "#FF5A1F", "menthe": "#00A66A", "bleu": "#2B50FF", "violet": "#7A3CFF"}

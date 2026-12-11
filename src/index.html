@@ -3,64 +3,31 @@ title: We Klean · Ménage des locations saisonnières, bureaux et commerces à 
 desc: Ménage des locations saisonnières, des bureaux, des commerces et des hôtels à Lyon, à Paris, en Auvergne-Rhône-Alpes et en Île-de-France, et ménage à domicile pour les particuliers. Devis gratuit et sans engagement.
 page: index
 -->
-<section class="hero" data-scenes>
-  <div class="wrap hero__grille">
-    <div class="hero__texte">
-      <!-- offre --><button class="hero__offre" type="button" data-ouvrir-offre data-envoi-email data-intro-fondu><span class="hero__point" aria-hidden="true"></span><span>Offre de bienvenue&nbsp;: <b>{{offre_titre}}</b></span>{{icon:arrow}}</button><!-- /offre -->
-      <h1 class="hero__titre" aria-label="Un logement prêt pour vos prochains voyageurs ? We Klean.">
-        <span class="hero__questions" aria-hidden="true" data-intro-fondu>
-          <span class="hero__q est-la" data-scene="0">Un logement prêt pour vos prochains voyageurs&nbsp;?</span>
-          <span class="hero__q" data-scene="1">Des bureaux nets avant l’arrivée de l’équipe&nbsp;?</span>
-          <span class="hero__q" data-scene="2">Un intérieur impeccable chaque semaine&nbsp;?</span>
-        </span>
-        <span class="hero__oui hero__oui--nom" aria-hidden="true" data-intro><span>We K{{flacon_l}}ean<b>!</b></span></span>
-      </h1>
-      <p class="hero__intro" data-intro-fondu>Le ménage de vos locations saisonnières, de vos bureaux et de vos commerces, à Lyon, à Paris et dans leurs régions. Et chez vous aussi. Devis gratuit, sans engagement.</p>
-      <div class="hero__estimer" data-intro-fondu>
-        <p id="hero-estimer">Votre prix en une minute&nbsp;:</p>
-        <nav class="hero__raccourcis" aria-labelledby="hero-estimer">
-          <a class="est-la" href="locations.html#simulateur" data-scene="0">Location {{icon:arrow}}</a>
-          <a href="entreprises.html#simulateur" data-scene="1">Bureaux {{icon:arrow}}</a>
-          <a href="particuliers.html#forfait" data-scene="2">Domicile {{icon:arrow}}</a>
-        </nav>
-      </div>
-      <div class="hero__actions" data-intro-fondu>
+<!-- Accueil refait le 08/12/2026 d'après la maquette du dossier : titre fixe, cartes « Vous êtes… », une seule FAQ. -->
+<section class="ouverture">
+  <div class="wrap ouverture__grille">
+    <div class="ouverture__texte">
+      <p class="surtitre surtitre--rose" data-intro-fondu>Société de ménage · Lyon et Paris</p>
+      <h1 class="ouverture__titre"><span class="ligne" data-intro><span>Votre ménage fait,</span></span> <span class="ligne" data-intro><span><em>sans y penser.</em></span></span></h1>
+      <p class="ouverture__intro" data-intro-fondu>Locations saisonnières, bureaux, commerces et domiciles. Toujours le même intervenant, des produits écologiques, un devis gratuit et sans engagement.</p>
+      <div class="ouverture__actions" data-intro-fondu>
         <a class="btn btn--plein" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
-        <a class="btn btn--contour" href="{{wa}}" target="_blank" rel="noopener">{{icon:wa}} WhatsApp</a>
+        <a class="btn btn--contour" href="{{wa}}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
       </div>
-      <ul class="hero__garanties" data-intro-fondu>
-        <li>Intervenant attitré</li><li>Remplaçant en cas d’absence</li><li>Sans engagement</li>
-      </ul>
-    </div>
-    <!-- Trois volets, un par métier : celui de la scène s'ouvre, les deux autres restent en bandes étroites, avec leur nom. -->
-    <div class="hero__visuel" data-intro-image>
-      <div class="hero__volets">
-        <a class="hero__volet est-la" data-scene="0" href="locations.html">
-          <img src="assets/img/studio.webp" alt="" width="1200" height="1490" fetchpriority="high">
-          <span class="hero__volet-bande" aria-hidden="true">Locations</span>
-          <span class="hero__volet-nom">Locations saisonnières {{icon:arrow}}</span>
-        </a>
-        <a class="hero__volet" data-scene="1" href="entreprises.html">
-          <img src="assets/img/bureau.webp" alt="" width="1200" height="1490" decoding="async">
-          <span class="hero__volet-bande" aria-hidden="true">Bureaux</span>
-          <span class="hero__volet-nom">Bureaux et commerces {{icon:arrow}}</span>
-        </a>
-        <a class="hero__volet" data-scene="2" href="particuliers.html">
-          <img src="assets/img/salon.webp" alt="" width="2200" height="1244" decoding="async">
-          <span class="hero__volet-bande" aria-hidden="true">Particuliers</span>
-          <span class="hero__volet-nom">Particuliers {{icon:arrow}}</span>
-        </a>
-      </div>
-      <p class="hero__pastille" data-scene="2" aria-hidden="true"><b>50&nbsp;%</b>de crédit d’impôt</p>
-      <div class="hero__fiche" aria-hidden="true">
-        <p class="hero__fiche-tete"><span class="hero__fiche-flacon">{{flacon}}</span>
-          <span class="hero__fiche-titres"><span class="est-la" data-scene="0">Entre deux voyageurs</span><span data-scene="1">Avant l’ouverture</span><span data-scene="2">Chez vous</span></span>
-          <em>C’est fait</em></p>
-        <div class="hero__fiche-listes">
-          <ul class="est-la" data-scene="0"><li style="--i:0">Lit fait, linge changé</li><li style="--i:1">Salle de bain impeccable</li><li style="--i:2">Consommables réassortis</li><li style="--i:3">Prêt pour les voyageurs</li></ul>
-          <ul data-scene="1"><li style="--i:0">Bureaux dépoussiérés</li><li style="--i:1">Sanitaires désinfectés</li><li style="--i:2">Poubelles vidées</li><li style="--i:3">Cuisine rangée</li></ul>
-          <ul data-scene="2"><li style="--i:0">Sols aspirés et lavés</li><li style="--i:1">Salle de bain qui brille</li><li style="--i:2">Cuisine dégraissée</li><li style="--i:3">Linge repassé</li></ul>
+      <form class="verif" id="verifier" data-cp novalidate data-intro-fondu>
+        <div class="verif__ligne">
+          <label for="cp">Intervenez-vous chez moi&nbsp;?</label>
+          <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Code postal" aria-describedby="cp-aide">
+          <button class="btn btn--rose" type="submit">Vérifier</button>
         </div>
+        <div class="cp__reponse" aria-live="polite" data-vu data-vu-manuel><p class="sr" id="cp-aide">Cinq chiffres, et vous savez si nous venons jusqu’à vous.</p></div>
+      </form>
+    </div>
+    <div class="ouverture__visuel" data-intro-image>
+      <div class="ouverture__photo"><img src="assets/img/salon.webp" alt="Salon clair et rangé, coussins en place et sol net" width="2200" height="1244" fetchpriority="high"></div>
+      <div class="inclus" data-vu>
+        <p class="inclus__tete"><span class="inclus__flacon" aria-hidden="true">{{flacon}}</span><span>Inclus à chaque passage</span></p>
+        <ul><li style="--i:0">Intervenant attitré</li><li style="--i:1">Remplaçant en cas d’absence</li><li style="--i:2">Sans engagement</li></ul>
       </div>
     </div>
   </div>
@@ -73,144 +40,133 @@ page: index
   </div>
 </div>
 
-<section class="bloc">
+<section class="bloc bloc--accueil" aria-labelledby="cas-t">
   <div class="wrap">
     <div class="bloc__tete">
-      <h2>Chez vos voyageurs, chez vos équipes, chez vous.</h2>
-      <p class="apparait">Trois métiers, une même exigence&nbsp;: vous ne repassez jamais derrière nous.</p>
+      <h2 id="cas-t">Vous êtes…</h2>
+      <p class="apparait">Choisissez votre cas&nbsp;: prix estimé en une minute, devis confirmé gratuitement.</p>
     </div>
-    <div class="publics">
-      <article class="public">
-        <div class="cadre" data-image data-parallax="6"><img src="assets/img/studio.webp" alt="Studio prêt pour des voyageurs : lit fait, serviettes roulées, clés posées sur la table" width="1200" height="1490" loading="lazy"></div>
-        <h3 class="apparait">Locations saisonnières</h3>
-        <p class="apparait">Entre deux voyageurs, le logement repart à zéro&nbsp;: ménage, lit fait, linge changé.</p>
-        <ul class="apparait"><li>Ménage entre deux voyageurs</li><li>Linge de maison</li><li>Propriétaires et conciergeries</li></ul>
-        <a class="lien" href="locations.html#simulateur">Simuler le prix d’un ménage {{icon:arrow}}</a>
+    <div class="cas">
+      <article class="cas__carte apparait">
+        <div class="cas__photo" data-image data-image-rayon="0px" data-parallax="6"><img src="assets/img/studio.webp" alt="" width="1200" height="1490" loading="lazy"></div>
+        <div class="cas__corps">
+          <p class="surtitre surtitre--rose">Propriétaire ou conciergerie</p>
+          <h3><a href="locations.html#simulateur">Locations saisonnières</a></h3>
+          <p class="cas__texte">Ménage entre deux voyageurs, lit fait, linge changé, consommables réassortis.</p>
+          <p class="cas__prix">À partir de <b>{{prix_location}}&nbsp;€&nbsp;HT</b> le ménage</p>
+          <span class="cas__lien" aria-hidden="true">Estimer le prix d’un ménage {{icon:arrow}}</span>
+        </div>
       </article>
-      <article class="public">
-        <div class="cadre" data-image data-parallax="6"><img src="assets/img/bureau.webp" alt="Salle de réunion vide et nette au petit matin, table en chêne et cloisons vitrées sans une trace" width="1200" height="1490" loading="lazy"></div>
-        <h3 class="apparait">Bureaux et commerces</h3>
-        <p class="apparait">Des locaux propres à l’ouverture, pour vos équipes comme pour vos clients.</p>
-        <ul class="apparait"><li>Bureaux et commerces</li><li>Hôtels et résidences</li><li>Fin de chantier</li></ul>
-        <a class="lien" href="entreprises.html#simulateur">Simuler mon contrat {{icon:arrow}}</a>
+      <article class="cas__carte apparait">
+        <div class="cas__photo" data-image data-image-rayon="0px" data-parallax="6"><img src="assets/img/bureau.webp" alt="" width="1200" height="1490" loading="lazy"></div>
+        <div class="cas__corps">
+          <p class="surtitre surtitre--rose">Entreprise ou commerce</p>
+          <h3><a href="entreprises.html#simulateur">Bureaux et commerces</a></h3>
+          <p class="cas__texte">Des locaux propres à l’ouverture&nbsp;: tôt le matin, le soir ou le week-end.</p>
+          <p class="cas__prix">À partir de <b>{{prix_bureaux}}&nbsp;€&nbsp;HT</b> de l’heure</p>
+          <span class="cas__lien" aria-hidden="true">Estimer mon contrat {{icon:arrow}}</span>
+        </div>
       </article>
-      <article class="public">
-        <div class="cadre" data-image data-parallax="6"><img src="assets/img/chambre.webp" alt="Chambre lumineuse au lit fraîchement fait, draps de lin blanc" width="1200" height="1490" loading="lazy"></div>
-        <h3 class="apparait">Particuliers</h3>
-        <p class="apparait">Le ménage de votre maison ou de votre appartement, tous les quinze jours ou jusqu’à trois fois par semaine, au forfait mensuel.</p>
-        <ul class="apparait"><li>Ménage régulier</li><li>Repassage</li><li>Canapés et moquettes</li><li>Avant et après punaises de lit</li></ul>
-        <a class="lien" href="particuliers.html#forfait">Calculer mon forfait {{icon:arrow}}</a>
+      <article class="cas__carte apparait">
+        <div class="cas__photo" data-image data-image-rayon="0px" data-parallax="6"><img src="assets/img/chambre.webp" alt="" width="1200" height="1490" loading="lazy"></div>
+        <div class="cas__corps">
+          <p class="surtitre surtitre--rose">Particulier</p>
+          <h3><a href="particuliers.html#forfait">Ménage à domicile</a></h3>
+          <p class="cas__texte">Tous les quinze jours ou jusqu’à trois fois par semaine, au forfait mensuel. {{credit}}&nbsp;% de crédit d’impôt.</p>
+          <p class="cas__prix">À partir de <b>{{prix_domicile_net}}&nbsp;€</b> de l’heure après crédit d’impôt</p>
+          <span class="cas__lien" aria-hidden="true">Calculer mon forfait {{icon:arrow}}</span>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="bloc reponses">
+<section class="engagements" aria-labelledby="engagements-t">
   <div class="wrap">
     <div class="bloc__tete">
-      <h2>Vos questions. Une seule réponse.</h2>
-      <p class="apparait">Ce que nous demandent les conciergeries, les bureaux et les commerces avant un premier passage.</p>
+      <h2 id="engagements-t">Vos questions. Une seule réponse.</h2>
+      <p class="apparait"><span class="surtitre surtitre--rose">Nos engagements</span> Ce que nous demandent les conciergeries, les entreprises et les particuliers avant un premier passage.</p>
     </div>
-    <ul>
-      <li class="reponse"><h3>Le devis est-il gratuit&nbsp;?</h3><p>Et sans engagement&nbsp;: vous décidez après l’avoir lu.</p>{{oui}}</li>
-      <li class="reponse"><h3>Toujours la même personne&nbsp;?</h3><p>Un intervenant attitré, qui connaît vos lieux et vos consignes.</p>{{oui}}</li>
-      <li class="reponse"><h3>Et s’il est absent&nbsp;?</h3><p>Nous organisons son remplacement et nous vous prévenons.</p>{{oui}}</li>
-      <li class="reponse"><h3>En dehors de vos heures d’ouverture&nbsp;?</h3><p>Tôt le matin, le soir ou le week-end&nbsp;: quand vos équipes ne sont pas là.</p>{{oui}}</li>
-      <li class="reponse"><h3>Le linge de vos locations&nbsp;?</h3><p>Lit fait, linge changé, consommables réassortis entre deux voyageurs.</p>{{oui}}</li>
-      <li class="reponse"><h3>Une facture par mois&nbsp;?</h3><p>Une facture mensuelle, claire, au nom de votre société.</p>{{oui}}</li>
+    <ul class="engagements__liste">
+      <li class="apparait" data-vu><h3>Le devis est gratuit&nbsp;?</h3>{{oui}}<p>Et sans engagement&nbsp;: vous décidez après l’avoir lu.</p></li>
+      <li class="apparait" data-vu><h3>Toujours la même personne&nbsp;?</h3>{{oui}}<p>Un intervenant attitré, qui connaît vos lieux et vos consignes.</p></li>
+      <li class="apparait" data-vu><h3>Et s’il est absent&nbsp;?</h3>{{oui}}<p>Nous organisons son remplacement et nous vous prévenons.</p></li>
+      <li class="apparait" data-vu><h3>En dehors de vos horaires&nbsp;?</h3>{{oui}}<p>Tôt le matin, le soir ou le week-end.</p></li>
+      <li class="apparait" data-vu><h3>Le linge, aussi&nbsp;?</h3>{{oui}}<p>Lit fait, linge changé entre deux voyageurs.</p></li>
+      <li class="apparait" data-vu><h3>Une facture par mois&nbsp;?</h3>{{oui}}<p>Claire, au nom de votre société ou de votre foyer.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="bloc">
+<section class="bloc bloc--accueil" aria-labelledby="etapes-t">
   <div class="wrap">
     <div class="bloc__tete">
-      <h2>Du premier message au premier ménage.</h2>
+      <h2 id="etapes-t">Comment ça se passe</h2>
       <p class="apparait">Quatre étapes, puis vous n’y pensez plus.</p>
     </div>
-    <ol class="etapes">
-      <li class="etape apparait"><h3>Vous nous écrivez</h3><p>Sur WhatsApp, par téléphone ou avec le formulaire&nbsp;: où, quoi, à quel rythme.</p></li>
-      <li class="etape apparait"><h3>Nous faisons le point</h3><p>Surface, pièces, habitudes, accès&nbsp;: nous prenons le temps de comprendre ce qu’il vous faut.</p></li>
-      <li class="etape apparait"><h3>Vous recevez votre devis</h3><p>Clair, détaillé et gratuit. Vous êtes libre de l’accepter ou non.</p></li>
-      <li class="etape apparait"><h3>Le premier ménage</h3><p>Vous rencontrez votre intervenant. Logement, bureaux ou maison&nbsp;: tout est prêt à l’heure dite.</p></li>
+    <ol class="parcours">
+      <li class="apparait"><span class="parcours__n" aria-hidden="true">1</span><h3>Vous nous écrivez</h3><p>WhatsApp, téléphone ou formulaire&nbsp;: où, quoi, à quel rythme.</p></li>
+      <li class="apparait"><span class="parcours__n" aria-hidden="true">2</span><h3>Nous faisons le point</h3><p>Surface, pièces, habitudes, accès.</p></li>
+      <li class="apparait"><span class="parcours__n" aria-hidden="true">3</span><h3>Vous recevez le devis</h3><p>Clair, détaillé, gratuit. Libre à vous de l’accepter.</p></li>
+      <li class="apparait"><span class="parcours__n" aria-hidden="true">4</span><h3>Premier ménage</h3><p>Vous rencontrez votre intervenant. Tout est prêt à l’heure dite.</p></li>
     </ol>
   </div>
 </section>
 
 {{clients}}
 
-<section class="bloc bloc--blanc" id="zones">
-  <div class="wrap">
-    <div class="bloc__tete">
-      <h2>Lyon, Paris, et tout autour.</h2>
-      <p class="apparait">Deux régions, seize départements. Ailleurs en France&nbsp;: sur demande.</p>
-    </div>
-    <div class="zones">
-      <div class="zones__listes">
-        <div class="zone apparait">
-          <h3>Lyon et Auvergne-Rhône-Alpes</h3>
-          <ul><li>Rhône</li><li>Ain</li><li>Isère</li><li>Loire</li><li>Savoie</li><li>Haute-Savoie</li><li>Drôme</li><li>Ardèche</li></ul>
-        </div>
-        <div class="zone apparait">
-          <h3>Paris et Île-de-France</h3>
-          <ul><li>Paris</li><li>Hauts-de-Seine</li><li>Seine-Saint-Denis</li><li>Val-de-Marne</li><li>Yvelines</li><li>Essonne</li><li>Val-d’Oise</li><li>Seine-et-Marne</li></ul>
-        </div>
+<section class="bloc bloc--accueil" aria-label="Zones et crédit d’impôt">
+  <div class="wrap duo">
+    <div class="duo__carte duo__carte--blanche apparait" id="zones">
+      <h2>Lyon, Paris et alentours</h2>
+      <div class="zone">
+        <h3>Lyon et Auvergne-Rhône-Alpes</h3>
+        <ul><li>Rhône</li><li>Ain</li><li>Isère</li><li>Loire</li><li>Savoie</li><li>Haute-Savoie</li><li>Drôme</li><li>Ardèche</li></ul>
       </div>
-      <form class="cp apparait" data-cp novalidate>
-        <label for="cp">Et chez vous&nbsp;?</label>
-        <div class="cp__ligne">
-          <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Code postal" aria-describedby="cp-aide">
-          <button class="btn btn--clair" type="submit">Vérifier</button>
-        </div>
-        <div class="cp__reponse" aria-live="polite" data-vu data-vu-manuel><p class="cp__attente" id="cp-aide">Cinq chiffres, et vous savez si nous venons jusqu’à vous.</p></div>
-      </form>
+      <div class="zone">
+        <h3>Paris et Île-de-France</h3>
+        <ul><li>Paris</li><li>Hauts-de-Seine</li><li>Seine-Saint-Denis</li><li>Val-de-Marne</li><li>Yvelines</li><li>Essonne</li><li>Val-d’Oise</li><li>Seine-et-Marne</li></ul>
+      </div>
+      <p>Ailleurs en France&nbsp;: sur demande. <a href="#verifier">Vérifier mon code postal</a></p>
     </div>
-  </div>
-</section>
-
-<section class="bloc">
-  <div class="wrap credit">
-    <div>
-      <h2>La moitié vous revient.</h2>
-      <p class="apparait">{{marque}} est déclarée «&nbsp;services à la personne&nbsp;». Pour le ménage et le repassage à votre domicile, 50&nbsp;% de ce que vous payez vous revient en crédit d’impôt, que vous soyez imposable ou non.</p>
-      <p class="apparait">Chaque année, nous vous remettons l’attestation fiscale à joindre à votre déclaration.</p>
-      <p class="petit apparait">Crédit d’impôt accordé dans la limite des plafonds annuels fixés par la loi (article 199 sexdecies du Code général des impôts).</p>
-      <p class="apparait"><a class="lien" href="particuliers.html#credit">Comprendre le crédit d’impôt {{icon:arrow}}</a></p>
-    </div>
-    <div class="moitie apparait" role="img" aria-label="Pour 100 euros de ménage, 50 euros vous reviennent en crédit d’impôt : il vous reste 50 euros à payer.">
-      <p class="moitie__chiffre" aria-hidden="true"><span data-compteur>50</span><small>%</small></p>
+    <div class="duo__carte duo__carte--rose apparait">
+      <p class="surtitre surtitre--rose">Particuliers</p>
+      <h2>{{credit}}&nbsp;% vous revient en crédit d’impôt</h2>
+      <p class="credit-prix" role="img" aria-label="{{prix_domicile}} euros de l’heure, soit {{prix_domicile_net}} euros après crédit d’impôt"><s aria-hidden="true">{{prix_domicile}}&nbsp;€</s> <span aria-hidden="true">→</span> <b aria-hidden="true">{{prix_domicile_net}}&nbsp;€</b> <small aria-hidden="true">de l’heure</small></p>
       <div class="moitie__barre" aria-hidden="true"><i></i><i></i></div>
       <div class="moitie__legende" aria-hidden="true">
-        <div><b>50&nbsp;€</b>ce que le ménage vous coûte vraiment</div>
-        <div><b>50&nbsp;€</b>crédit d’impôt, pour 100&nbsp;€ de ménage</div>
+        <div><b>{{prix_domicile_net}}&nbsp;€</b>ce que vous payez</div>
+        <div><b>{{prix_domicile_net}}&nbsp;€</b>votre crédit d’impôt</div>
       </div>
+      <p>Ménage et repassage à domicile, imposable ou non. Attestation fiscale envoyée chaque année. Dans la limite des plafonds légaux.</p>
+      <a class="lien" href="particuliers.html#credit">Comprendre le crédit d’impôt {{icon:arrow}}</a>
     </div>
   </div>
 </section>
 
-<section class="bloc bloc--blanc">
+<section class="bloc bloc--accueil" aria-labelledby="faq-t">
   <div class="wrap faq">
-    <h2>Questions fréquentes</h2>
+    <h2 id="faq-t">Questions fréquentes</h2>
     <div class="apparait" data-faq>
+      <details>
+        <summary>Comment le prix est-il calculé&nbsp;? {{icon:plus}}</summary>
+        <p>Selon la surface, le rythme et les prestations choisies. Pour une première idée, utilisez nos simulateurs&nbsp;: <a href="locations.html#simulateur">locations saisonnières</a>, <a href="entreprises.html#simulateur">bureaux et commerces</a>, <a href="particuliers.html#forfait">forfait à domicile</a>. Le devis, gratuit, confirme le prix avant toute intervention.</p>
+      </details>
       <details>
         <summary>Travaillez-vous avec les conciergeries&nbsp;? {{icon:plus}}</summary>
         <p>Oui. Nous assurons le ménage entre deux voyageurs et le linge pour les propriétaires comme pour les conciergeries, à Lyon, à Paris et dans leurs régions.</p>
       </details>
       <details>
-        <summary>Comment le prix est-il calculé&nbsp;? {{icon:plus}}</summary>
-        <p>Selon la surface, le rythme et les prestations choisies. Pour une première idée, utilisez nos simulateurs&nbsp;: <a href="particuliers.html#forfait">forfait à domicile</a>, <a href="locations.html#simulateur">locations saisonnières</a>, <a href="entreprises.html#simulateur">bureaux et commerces</a>. Le devis, gratuit, confirme le prix avant toute intervention.</p>
+        <summary>Faut-il être présent pendant le ménage&nbsp;? {{icon:plus}}</summary>
+        <p>Non. Beaucoup de nos clients nous confient une clé, un badge ou un code d’accès&nbsp;: votre intervenant passe à l’heure convenue.</p>
       </details>
       <details>
-        <summary>Dans quelles villes intervenez-vous&nbsp;? {{icon:plus}}</summary>
-        <p>En Auvergne-Rhône-Alpes et en Île-de-France, où nos équipes sont basées. Entrez votre code postal <a href="#zones">un peu plus haut</a>&nbsp;: la réponse est immédiate. Ailleurs en France, nous étudions chaque demande.</p>
+        <summary>Comment fonctionne le crédit d’impôt&nbsp;? {{icon:plus}}</summary>
+        <p>Si vous êtes un particulier et que le ménage a lieu à votre domicile, {{credit}}&nbsp;% des sommes payées dans l’année vous reviennent en crédit d’impôt, que vous soyez imposable ou non, dans la limite des plafonds légaux. Nous vous envoyons l’attestation fiscale chaque année.</p>
       </details>
       <details>
         <summary>Comment demander un devis&nbsp;? {{icon:plus}}</summary>
         <p>Avec <a href="devis.html">le formulaire</a>, qui prépare votre message WhatsApp, ou par téléphone au <a href="{{tel}}">{{tel_affiche}}</a>.</p>
-      </details>
-      <details>
-        <summary>Comment fonctionne le crédit d’impôt&nbsp;? {{icon:plus}}</summary>
-        <p>Si vous êtes un particulier et que le ménage a lieu à votre domicile, 50&nbsp;% des sommes payées dans l’année vous reviennent en crédit d’impôt, dans la limite des plafonds légaux. Nous vous remettons l’attestation fiscale chaque année.</p>
       </details>
     </div>
   </div>
