@@ -427,7 +427,7 @@
   var grand = matchMedia('(min-width: 900px) and (pointer: fine)').matches;
   var E = 'expo.out';
   var attente = document.fonts && document.fonts.ready
-    ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 900); })])
+    ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 300); })])
     : Promise.resolve();
   attente.then(demarrer);
 
@@ -471,14 +471,14 @@
       $('[data-intro-image]').forEach(function (v) {
         var volets = $('.hero__volet', v);
         if (volets.length) tl.from(volets, { yPercent: 16, autoAlpha: 0, duration: 1.4, stagger: .1, clearProps: 'transform,opacity,visibility' }, debut);
-        else $('img', v).forEach(function (img) { tl.from(img, { scale: 1.18, duration: 2.2 }, debut); });
+        else $('img', v).forEach(function (img) { tl.from(img, { scale: 1.08, duration: 1.2 }, debut); });
       });
       $('[data-intro]').forEach(function (t) {
         gsap.set(t, { visibility: 'visible' });
-        tl.from(t.firstElementChild || t, { yPercent: 108, duration: 1.3 }, debut);
+        tl.from(t.firstElementChild || t, { yPercent: 108, duration: .7 }, debut);
       });
       var fondus = $('[data-intro-fondu]');
-      if (fondus.length) { gsap.set(fondus, { visibility: 'visible' }); tl.from(fondus, { y: 28, autoAlpha: 0, duration: 1.1, stagger: .08 }, tl.duration() ? '-=1' : 0); }
+      if (fondus.length) { gsap.set(fondus, { visibility: 'visible' }); tl.from(fondus, { y: 16, autoAlpha: 0, duration: .55, stagger: .05 }, tl.duration() ? '-=.55' : 0); }
     }
 
     // -- la grande photo se referme en carte arrondie ------------------------
