@@ -497,8 +497,6 @@ def build():
     print("✓ Tarifs : grille tarifaire We Klean de décembre 2026 (TARIFS, en haut de outils/build.py)")
     if OFFRE["active"] and not ENVOI_API:
         print("⚠️  Envoi des e-mails : ENVOI_API est vide. En ligne, la fenêtre de l'offre et les boutons e-mail restent cachés.")
-    if EMAIL.endswith("@weklean.fr"):
-        print("⚠️  E-mail : " + EMAIL + " ne reçoit rien tant que le domaine weklean.fr et sa boîte mail ne sont pas créés.")
 
 
 if __name__ == "__main__":

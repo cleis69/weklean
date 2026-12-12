@@ -9,7 +9,7 @@ compatibility_date = "2026-11-01"
 EXPEDITEUR = "contact@weklean.fr"
 EXPEDITEUR_NOM = "We Klean"
 # Reçoit chaque demande de devis et, si NOTIFIER_OFFRE vaut "oui", chaque code de bienvenue envoyé.
-# ⚠️ Ne reçoit rien tant que la boîte mail de weklean.fr n'est pas créée.
+# Boîte Hostinger créée le 12/12/2026.
 DESTINATAIRE = "contact@weklean.fr"
 NOTIFIER_OFFRE = "oui"
 # Numéros des listes Brevo (Contacts > Listes). Vide : le contact n'est rangé dans aucune liste.
