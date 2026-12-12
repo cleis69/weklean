@@ -13,6 +13,7 @@
   --rose: #A84B67;          /* rose ancien : la seule couleur d'accent */
   --rose-poudre: #EFDCD8;   /* blocs doux */
   --rose-voile: #F3E6E3;    /* emplacements photo, fonds très légers */
+  --lin: #ECE2DB;           /* lin : un fond neutre plus soutenu, en alternance avec le blanc (12/12/2026) */
   --trait: rgba(43, 27, 34, .13);
   --wa: #25D366;
 
@@ -1414,3 +1415,8 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
   .une__garanties .picto svg { width: 15px; height: 15px; }
   .une__garanties b { font-size: 12.5px; line-height: 1.2; }
 }
+
+/* Bas de l'accueil : les fonds alternent blanc et lin (12/12/2026), sans rose en plus -------------- */
+.bloc--lin { background: var(--lin); }
+.bloc--blanc .parcours li { background: var(--fond); box-shadow: none; }
+.accueil .appel { padding-top: clamp(40px, 5vw, 72px); }
