@@ -1189,7 +1189,7 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
 .entete__droite { display: contents; }
 
 .accueil { --une-voile: #ECE3DE; }
-.accueil .pilule:not(.pilule--pleine) { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+@media (min-width: 900px) { .accueil .pilule:not(.pilule--pleine) { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; } }
 /* Le bouton de l'en-tête prend la flèche dans un rond blanc, comme le bouton de l'épingle. */
 .accueil .entete__cta { gap: 12px; padding: 0 6px 0 20px; }
 .accueil .entete__cta::after {
@@ -1379,4 +1379,13 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
   .une__garanties .picto { width: 38px; height: 38px; box-shadow: 0 6px 14px -8px rgba(43, 27, 34, .35); }
   .une__garanties b { font-size: 13.5px; line-height: 1.25; }
   .une__garanties small { display: none; }
+}
+
+/* Téléphone, demande du 12/12/2026 : pas d'encoche. L'en-tête garde sa capsule blanche, comme sur les autres pages,
+   et la carte photo commence juste en dessous, avec ses quatre coins arrondis. */
+@media (max-width: 899px) {
+  .une { margin-top: 12px; }
+  .une__encoche { display: none; }
+  .une__photo { height: clamp(220px, 60vw, 380px); }
+  .une__photo::after { background: linear-gradient(0deg, var(--une-voile) 0%, var(--une-voile) 10%, rgba(236, 227, 222, .7) 26%, rgba(236, 227, 222, 0) 48%); }
 }
