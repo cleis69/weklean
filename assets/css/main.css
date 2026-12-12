@@ -903,7 +903,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* En-tête : la capsule flottante de la version d'avant, qui reste en haut sous la bande de l'offre.
    Le menu est visible dès 1 024 px. --------------------------------------------------------------- */
-.entete { position: sticky; top: 0; inset: auto; padding: 10px clamp(10px, 2.4vw, 28px) 0; }
+.entete { position: sticky; inset: auto; top: 0; padding: 10px clamp(10px, 2.4vw, 28px) 0; }
 .pilule { gap: clamp(14px, 1.8vw, 26px); }
 .logo { margin-right: 0; }
 @media (min-width: 1024px) {
