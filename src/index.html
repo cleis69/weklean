@@ -9,6 +9,11 @@ body: accueil
 <section class="une" aria-labelledby="une-t">
   <div class="une__carte">
     <div class="une__photo" data-intro-image><img src="assets/img/salon.webp" alt="Salon clair et rangé, coussins en place et sol net" width="2200" height="1244" fetchpriority="high"></div>
+    <span class="une__faience" aria-hidden="true"></span>
+    <div class="inclus une__inclus" data-vu>
+      <p class="inclus__tete"><span class="inclus__flacon" aria-hidden="true">{{flacon}}</span><span>Inclus à chaque passage</span></p>
+      <ul><li style="--i:0">Intervenant attitré</li><li style="--i:1">Remplaçant en cas d’absence</li><li style="--i:2">Sans engagement</li></ul>
+    </div>
     <span class="une__encoche une__encoche--g" aria-hidden="true"></span>
     <span class="une__encoche une__encoche--d" aria-hidden="true"></span>
     <div class="une__texte">
@@ -32,9 +37,9 @@ body: accueil
       </form>
       <p class="une__ecrire" data-intro-fondu>Une question avant&nbsp;? <a href="contact.html">Écrivez-nous</a></p>
       <ul class="une__garanties" data-intro-fondu>
-        <li>{{picto:personne}}<span><b>Intervenant attitré</b><small>Remplaçant en cas d’absence</small></span></li>
         <li>{{picto:produits}}<span><b>Produits écologiques</b><small>Équipe formée</small></span></li>
-        <li>{{picto:devis}}<span><b>Devis gratuit</b><small>Sans engagement</small></span></li>
+        <li>{{picto:devis}}<span><b>Devis gratuit</b><small>Prix estimé en une minute</small></span></li>
+        <!-- offre --><li>{{picto:menage}}<span><b>1<sup>er</sup> ménage offert</b><small>Aux nouveaux clients</small></span></li><!-- /offre -->
       </ul>
     </div>
   </div>

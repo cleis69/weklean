@@ -1302,3 +1302,25 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
 }
 /* Dans la capsule, la flèche reste visible même avant le choix (sans choix, le message d'erreur s'affiche). */
 .une .une__devis .question .une__choix > .une__suivant[data-suivant] { display: grid; }
+
+/* Repris de l'ancien haut de page (demande du 12/12/2026) : le mur de faïence rose poudré sous le texte,
+   qui s'efface vers la photo, et la fiche « Inclus à chaque passage » posée sur la photo. */
+.une__faience {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 38%, rgba(20, 23, 26, .04)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Cpath d='M0 1H76M0 39H76M1 0V38M39 38V76' stroke='%23fff' stroke-opacity='.7' stroke-width='2' fill='none'/%3E%3Cpath d='M3 4H74M3 42H37M41 42H76' stroke='%23fff' stroke-opacity='.25' stroke-width='2' fill='none'/%3E%3C/svg%3E") 0 0 / 76px 76px,
+    var(--rose-poudre);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 36%, rgba(0, 0, 0, .55) 50%, transparent 64%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 36%, rgba(0, 0, 0, .55) 50%, transparent 64%);
+}
+.une__photo::after { background: linear-gradient(180deg, rgba(43, 27, 34, .14), rgba(43, 27, 34, 0) 26%); }
+.une .une__inclus { left: auto; right: clamp(20px, 2.6vw, 36px); bottom: clamp(20px, 2.6vw, 36px); z-index: 3; width: 300px; }
+.une__garanties sup { font-size: .6em; }
+@media (min-width: 900px) and (max-width: 1199px) { .une .une__inclus { display: none; } }
+@media (max-width: 899px) {
+  .une__faience { top: calc(var(--encoche-h) + clamp(190px, 52vw, 340px) - 40px); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 60px); mask-image: linear-gradient(180deg, transparent 0, #000 60px); }
+  .une__photo::after { background: linear-gradient(0deg, var(--rose-poudre) 0%, rgba(239, 220, 216, 0) 34%), linear-gradient(180deg, rgba(43, 27, 34, .16), rgba(43, 27, 34, 0) 30%); }
+  .une__carte { background: var(--rose-poudre); }
+  .une .une__inclus { display: none; }
+}
