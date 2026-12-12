@@ -424,27 +424,6 @@ html.anime.intro .hero__oui .flacon__brume { animation-delay: 2.9s; }
 @media (max-width: 1000px) { .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .etapes { grid-template-columns: minmax(0, 1fr); } .etape { min-height: 0; } }
 
-/* Les zones et le code postal --------------------------------------------- */
-.zones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-.zones__listes { display: grid; gap: clamp(22px, 3vw, 36px); }
-.zone h3 { font-size: clamp(26px, 2.6vw, 38px); margin-bottom: 14px; }
-.zone ul { display: flex; flex-wrap: wrap; gap: 6px; }
-.zone li { font-size: 14.5px; font-weight: 500; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--trait); background: var(--fond); }
-.cp { background: var(--encre); color: var(--blanc); border-radius: var(--rayon); padding: clamp(24px, 3.2vw, 44px); }
-.cp label { display: block; font: 700 clamp(22px, 2.2vw, 30px)/1.1 var(--titres); letter-spacing: -.03em; margin-bottom: 18px; }
-.cp__ligne { display: flex; gap: 8px; }
-.cp input { flex: 1; min-width: 0; width: 100%; height: 58px; padding: 0 22px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .28); background: transparent; color: var(--blanc); font: 600 22px/1 var(--titres); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
-.cp input::placeholder { color: rgba(255, 255, 255, .4); letter-spacing: .04em; }
-.cp input:focus-visible { outline: none; border-color: var(--blanc); }
-.cp .btn { min-height: 58px; flex: none; }
-.cp .btn--clair:hover { background: var(--accent); color: var(--sur-accent); }
-.cp__reponse { min-height: clamp(150px, 15vw, 210px); display: flex; flex-direction: column; justify-content: flex-end; margin-top: 22px; }
-.cp__reponse .oui, .cp__non { font: 800 clamp(84px, 10vw, 152px)/.8 var(--titres); letter-spacing: -.065em; display: block; margin-bottom: 14px; }
-.cp__non { font-size: clamp(44px, 5vw, 72px); line-height: .95; letter-spacing: -.045em; color: rgba(255, 255, 255, .55); }
-.cp__reponse p { margin: 0; color: rgba(255, 255, 255, .78); }
-.cp__reponse a { color: var(--blanc); font-weight: 600; }
-.cp__attente { color: rgba(255, 255, 255, .45); }
-@media (max-width: 860px) { .zones { grid-template-columns: minmax(0, 1fr); } }
 
 /* Questions fréquentes ---------------------------------------------------- */
 .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -494,8 +473,6 @@ html.anime.intro .hero__oui .flacon__brume { animation-delay: 2.9s; }
 textarea.saisie { resize: vertical; min-height: 110px; }
 .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .deux .champ { margin-bottom: 0; }
-.devis__cp { margin: 10px 0 0; font-size: 15.5px; min-height: 1.5em; color: var(--gris); }
-.devis__cp .oui { font-size: 1.5em; margin-right: 6px; }
 .devis__envoi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(26px, 3vw, 36px); }
 .btn--wa { background: var(--wa); color: var(--encre); }
 .btn--wa:hover { background: var(--encre); color: var(--blanc); }
@@ -763,7 +740,7 @@ textarea.saisie { resize: vertical; min-height: 110px; }
 
 /* Pied de page ------------------------------------------------------------ */
 .pied { background: var(--encre); color: var(--blanc); padding-top: clamp(56px, 7vw, 104px); overflow: hidden; }
-.pied__grille { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px clamp(20px, 3vw, 48px); }
+.pied__grille { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 36px clamp(20px, 3vw, 48px); }
 .pied .logo { font-size: 34px; display: inline-block; }
 .pied__mot { color: rgba(255, 255, 255, .62); max-width: 26em; margin-top: 12px; font-size: 16px; }
 .pied__horaires { color: rgba(255, 255, 255, .62); font-size: 14.5px; margin-top: 14px; max-width: 26em; }
@@ -957,28 +934,14 @@ html { scroll-padding-top: 90px; }
 .ouverture__titre .ligne > span { display: block; }
 .ouverture__intro { max-width: 32em; margin: clamp(18px, 2vw, 26px) 0 0; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; color: var(--gris); }
 .ouverture__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px, 2.4vw, 30px); }
-.verif { max-width: 560px; margin-top: 14px; padding: 10px 10px 10px 20px; border-radius: 18px; background: var(--blanc); box-shadow: 0 0 0 1px var(--trait); }
-.verif__ligne { display: flex; align-items: center; gap: 10px; }
-.verif__ligne label { flex: 1; font-weight: 600; font-size: 15.5px; }
-.verif__ligne input { width: 150px; min-width: 0; height: 46px; padding: 0 14px; border: 1.5px solid var(--trait); border-radius: 12px; background: var(--blanc); font: 600 17px/1 var(--texte); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
-.verif__ligne input::placeholder { color: #8A9097; letter-spacing: 0; font-weight: 500; }
-.verif__ligne input:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; border-color: transparent; }
-.verif .btn { min-height: 46px; padding: 0 20px; border-radius: 12px; }
-/* Deux questions dans la carte : le code postal, puis « Vous êtes… » ; le choix mène au devis. */
-.verif .question__q { margin: 0; font: 600 15.5px/1.35 var(--texte); letter-spacing: 0; }
-.verif__ligne input[aria-invalid="true"] { border-color: #B3261E; }
-.verif .question__erreur { margin: 6px 0 4px; font-size: 14.5px; }
-.verif [data-etape="profil"] { padding: 2px 10px 10px 0; }
-.verif__tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.verif__tete .questionnaire__retour { flex: none; padding: 12px 0 0; font-size: 14px; }
-.verif [data-etape="profil"] .question__q { margin: 14px 0 12px; font-size: 16.5px; }
+.verif { max-width: 560px; margin-top: 14px; padding: 18px 20px 20px; border-radius: 18px; background: var(--blanc); box-shadow: 0 0 0 1px var(--trait); }
+/* Le début du devis : « Vous êtes… » ; le choix ouvre la page devis à la question suivante. */
+.verif .question__q { margin: 0 0 12px; font: 600 16.5px/1.35 var(--texte); letter-spacing: 0; }
+.verif .question .puces { gap: 8px; }
 .verif .question .puce span { min-height: 46px; padding: 0 17px; font-size: 15.5px; }
+.verif .question__erreur { margin: 8px 0 0; font-size: 14.5px; }
 .verif .question__suite { margin-top: 12px; }
-.verif .cp__reponse { display: block; min-height: 0; margin: 0; }
-.verif .cp__reponse:has(.oui, .cp__non) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 0 4px; }
-.verif .cp__reponse .oui, .verif .cp__non { display: inline-block; margin: 0; font: 800 26px/1 var(--titres); letter-spacing: -.05em; color: var(--encre); }
-.verif .cp__reponse p { margin: 0; color: var(--gris); font-size: 15px; }
-.verif .cp__reponse a { color: var(--rose); font-weight: 600; }
+.verif .btn { min-height: 46px; padding: 0 20px; border-radius: 12px; }
 /* La photo posée sur un mur de faïence rose poudré qui file jusqu'au bord de l'écran (repris de la version d'avant). */
 .ouverture__visuel {
   --deborde: calc(var(--gouttiere) + max(0px, (100vw - var(--max) - 2 * var(--gouttiere)) / 2));
@@ -1013,12 +976,9 @@ html { scroll-padding-top: 90px; }
 }
 html.anime .inclus[data-vu]:not(.vu) li::before { transform: scale(0); }
 html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i) * .16s + .5s); }
-/* Petit écran d'ordinateur ou tablette à l'horizontale : le texte prend plus de place, la question passe au-dessus du code postal. */
+/* Petit écran d'ordinateur ou tablette à l'horizontale : le texte prend plus de place. */
 @media (min-width: 900px) and (max-width: 1180px) {
   .ouverture__grille { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; }
-  .verif__ligne { flex-wrap: wrap; }
-  .verif__ligne label { flex-basis: 100%; padding-top: 4px; }
-  .verif__ligne input { flex: 1; width: auto; }
 }
 @media (max-width: 899px) {
   .ouverture__grille { grid-template-columns: minmax(0, 1fr); }
@@ -1030,10 +990,7 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
   .verif { margin-top: 22px; }
 }
 @media (max-width: 520px) {
-  .verif { padding: 8px; border-radius: 16px; }
-  .verif__ligne { flex-wrap: wrap; }
-  .verif__ligne label { flex-basis: 100%; padding: 4px 6px 0; }
-  .verif__ligne input { flex: 1; width: auto; }
+  .verif { padding: 16px 14px 16px; border-radius: 16px; }
 }
 
 /* « Vous êtes… » : les trois cas ------------------------------------------------ */
@@ -1105,6 +1062,14 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
 
 /* Zones et crédit d'impôt, côte à côte ------------------------------------------- */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.duo--seul { grid-template-columns: minmax(0, 1fr); }
+/* Seule sur sa ligne (la carte des zones est partie le 12/12/2026), la carte du crédit d'impôt se range en deux colonnes : le texte, la barre. */
+@media (min-width: 900px) {
+  .duo--seul .duo__carte--rose { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(36px, 5vw, 88px); }
+  .duo--seul .duo__carte--rose > * { grid-column: 1; }
+  .duo--seul .duo__carte--rose .moitie__barre { grid-column: 2; grid-row: 2 / span 2; align-self: end; }
+  .duo--seul .duo__carte--rose .moitie__legende { grid-column: 2; grid-row: 4; }
+}
 .duo__carte { padding: clamp(26px, 3vw, 40px); border-radius: var(--rayon); }
 .duo__carte h2 { margin: 0 0 16px; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -.035em; }
 .duo__carte--blanche { background: var(--blanc); box-shadow: 0 0 0 1px var(--trait); }
@@ -1117,9 +1082,6 @@ html.anime .inclus[data-vu].vu li::before { transition: transform .5s cubic-bezi
 .credit-prix s { font: 800 clamp(28px, 2.6vw, 36px)/1 var(--titres); color: var(--rose); text-decoration-thickness: 3px; }
 .credit-prix b { font: 800 clamp(40px, 4vw, 56px)/1 var(--titres); letter-spacing: -.04em; }
 .credit-prix small { font-size: 16px; font-weight: 600; }
-.duo__carte .zone { margin-bottom: 18px; }
-.duo__carte .zone h3 { margin-bottom: 10px; font: 700 16px/1.3 var(--texte); letter-spacing: 0; }
-.duo__carte .zone li { padding: 6px 12px; font-size: 14px; }
 .duo__carte--rose .moitie__barre { height: 40px; margin: 4px 0 10px; }
 .duo__carte--rose .moitie__barre i:last-child { background: var(--rose); }
 .duo__carte--rose .moitie__legende { margin: 0 0 18px; font-size: 14px; }

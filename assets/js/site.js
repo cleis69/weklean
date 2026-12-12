@@ -49,7 +49,6 @@
   // ── Le « ! » se retourne quand il arrive à l'écran ───────────────────────
   var vus = $('.reponse, .appel h2, .rappel li, [data-vu]');
   vus.forEach(function (el) { el.setAttribute('data-vu', ''); });
-  function rejouer(el) { el.classList.remove('vu'); void el.offsetWidth; el.classList.add('vu'); }
   if ('IntersectionObserver' in window) {
     var oeil = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); oeil.unobserve(e.target); } });
@@ -87,24 +86,6 @@
       a.addEventListener('mouseleave', lacher); a.addEventListener('blur', lacher);
     });
   });
-
-  // ── Code postal : intervenons-nous chez vous ? ───────────────────────────
-  // Départements desservis. Pour en ajouter un : son numéro et la façon de le dire.
-  var ZONES = {
-    '75': 'à Paris', '77': 'en Seine-et-Marne', '78': 'dans les Yvelines', '91': 'dans l’Essonne',
-    '92': 'dans les Hauts-de-Seine', '93': 'en Seine-Saint-Denis', '94': 'dans le Val-de-Marne', '95': 'dans le Val-d’Oise',
-    '01': 'dans l’Ain', '07': 'en Ardèche', '26': 'dans la Drôme', '38': 'en Isère',
-    '42': 'dans la Loire', '69': 'dans le Rhône', '73': 'en Savoie', '74': 'en Haute-Savoie'
-  };
-  function lire(cp) {
-    cp = (cp || '').replace(/\s/g, '');
-    if (!/^\d{5}$/.test(cp)) return null;
-    var d = cp.slice(0, 2);
-    return { cp: cp, dept: d, ou: ZONES[d] || null };
-  }
-  // La réponse « oui » (avec son flacon) est fournie par la page, dans <template id="t-oui">.
-  var gabarit = document.getElementById('t-oui');
-  var OUI = (gabarit ? gabarit.innerHTML : '<span class="sr">Oui.</span>') + ' ';
 
   // ── Envoi par e-mail : devis et code de l'offre ──────────────────────────
   // Le service d'envoi (dossier envoi/) a son adresse dans ENVOI_API (outils/build.py), posée sur <html data-envoi>.
@@ -206,9 +187,6 @@
       return m[2] === '=' ? dedans : !dedans;
     }
     function liste() { return etapes.filter(posee); }
-    // Les questions à parcourir. Une réponse déjà donnée ailleurs (data-deja, le code postal du haut de l'accueil)
-    // n'est pas reposée, mais reste au récapitulatif, où on peut la modifier.
-    function aFaire() { return liste().filter(function (e) { return !e.hasAttribute('data-deja'); }); }
     function champs(e) {
       return $('input, textarea, select', e).filter(function (i) { return i.type !== 'hidden' && !i.classList.contains('piege') && !i.closest('[hidden]'); });
     }
@@ -256,8 +234,7 @@
       });
     }
     function montrer(e, sens, calme) {
-      e.removeAttribute('data-deja');
-      var l = aFaire(), n = l.indexOf(e), fin = e.hasAttribute('data-fin');
+      var l = liste(), n = l.indexOf(e), fin = e.hasAttribute('data-fin');
       var total = l.filter(function (x) { return !x.hasAttribute('data-fin'); }).length;
       clearTimeout(delai);
       etapes.forEach(function (x) { x.classList.toggle('est-active', x === e); });
@@ -287,7 +264,7 @@
       else if (q) { q.setAttribute('tabindex', '-1'); q.focus({ preventScroll: true }); }
     }
     function precedente() {
-      var l = aFaire(), n = l.indexOf(courante);
+      var l = liste(), n = l.indexOf(courante);
       if (n <= 0) { if (o.retourDebut) o.retourDebut[1](); return; }
       dire(courante, '');
       montrer(l[n - 1], 'arriere');
@@ -298,7 +275,7 @@
       if (f) { if (!choix(f[0])) f[0].focus(); return; }
       var aller = e.querySelector('input[data-aller]:checked');
       if (aller) { location.href = aller.getAttribute('data-aller'); return; }
-      var l = aFaire(), apres = l.slice(l.indexOf(e) + 1);
+      var l = liste(), apres = l.slice(l.indexOf(e) + 1);
       // Après une correction depuis le récapitulatif : retour au récapitulatif, sauf si une question est devenue nécessaire.
       if (depuisRecap) return montrer(apres.filter(function (x) { return !x.hasAttribute('data-fin') && faute(x); })[0] || l[l.length - 1]);
       if (apres[0]) montrer(apres[0]);
@@ -314,7 +291,7 @@
     });
     // L'envoi n'a lieu qu'à la dernière étape ; avant, le bouton d'envoi fait passer à la suite.
     form.addEventListener('submit', function (ev) {
-      var l = aFaire(), derniere = courante === l[l.length - 1];
+      var l = liste(), derniere = courante === l[l.length - 1];
       var f = derniere && !courante.hasAttribute('data-fin') ? faute(courante) : null;
       if (derniere && !f) return;
       ev.preventDefault(); ev.stopImmediatePropagation();
@@ -345,31 +322,14 @@
     };
     form.__parcours = api;
     var depart = o.debut ? form.querySelector('[data-etape="' + o.debut + '"]') : null;
-    montrer(depart && posee(depart) && !depart.hasAttribute('data-deja') ? depart : aFaire()[0], 'avant', true);
+    montrer(depart && posee(depart) ? depart : liste()[0], 'avant', true);
     return api;
   }
 
-  // ── Haut de l'accueil : le code postal, puis le profil ; le devis continue sur sa page ──
+  // ── Haut de l'accueil : « Vous êtes… », et le devis continue sur sa page, à la question suivante ──
   $('[data-depart]').forEach(function (form) {
-    var champ = form.querySelector('[name="cp"]'), sortie = form.querySelector('.cp__reponse');
-    function aller() {
-      var p = form.querySelector('[name="profil"]:checked'), z = lire(champ.value);
-      if (!p || !z) return;
-      try { sessionStorage.setItem('ok-cp', z.cp); } catch (err) {}
-      location.href = 'devis.html#' + p.value;
-    }
-    parcours(form, {
-      soumettre: aller,
-      montrer: function (e) {
-        var z = lire(champ.value);
-        if (e.getAttribute('data-etape') !== 'profil' || !z) return;
-        try { sessionStorage.setItem('ok-cp', z.cp); } catch (err) {}
-        sortie.innerHTML = z.ou
-          ? OUI + '<p>Nous intervenons ' + z.ou + ' (' + z.dept + ').</p>'
-          : '<span class="cp__non">Sur demande.</span><p>Nos équipes sont à Lyon et à Paris&nbsp;; ailleurs, nous étudions chaque demande.</p>';
-        rejouer(sortie);
-      }
-    });
+    function aller() { var p = form.querySelector('[name="profil"]:checked'); if (p) location.href = 'devis.html#' + p.value; }
+    parcours(form, { soumettre: aller });
     form.addEventListener('submit', function (e) { e.preventDefault(); aller(); });
   });
 
@@ -378,7 +338,7 @@
   var PROFILS = { conciergerie: 'location', bureaux: 'entreprise', particuliers: 'particulier' };
   $('[data-devis]').forEach(function (form) {
     var profils = $('input[name="profil"]', form), puces = $('[data-pour]', form);
-    var cp = form.querySelector('[name="cp"]'), mot = form.querySelector('.devis__cp');
+    var cp = form.querySelector('[name="cp"]');
     function filtrer() {
       var p = (profils.filter(function (r) { return r.checked; })[0] || profils[0]).getAttribute('data-profil');
       puces.forEach(function (el) {
@@ -407,15 +367,6 @@
       estime.hidden = false;
     }
 
-    function zone() {
-      var z = lire(cp.value);
-      if (!z) { mot.textContent = ''; return; }
-      mot.innerHTML = z.ou ? OUI + 'Nous intervenons ' + z.ou + '.' : 'Nous n’intervenons pas encore dans ce département. Écrivez-nous quand même&nbsp;: nous vous répondrons.';
-      rejouer(mot);
-    }
-    cp.addEventListener('input', zone);
-    try { var garde = sessionStorage.getItem('ok-cp'); if (garde && !cp.value) { cp.value = garde; zone(); } } catch (err) {}
-    if (lire(cp.value)) form.querySelector('[data-etape="cp"]').setAttribute('data-deja', '');   // déjà donné en haut de l'accueil
     rappeler(form);
 
     var parc = parcours(form, {
@@ -427,7 +378,7 @@
     // Ce que demandent les deux envois : une prestation (ou l'estimation d'un simulateur) et un code postal.
     function collecter() {
       var choix = function (nom) { return $('input[name="' + nom + '"]:checked', form).map(function (i) { return i.value; }); };
-      if (!lire(cp.value)) { parc.vers(cp, 'Indiquez votre code postal : cinq chiffres.'); return null; }
+      if (!REGLES.cp[0](cp.value)) { parc.vers(cp, 'Indiquez votre code postal : cinq chiffres.'); return null; }
       if (simu) return { type: simu.type, valeurs: simu.valeurs };
       var besoins = choix('prestation');
       if (!besoins.length) { parc.vers(form.querySelector('[data-etape="prestation"]'), 'Choisissez au moins une prestation.'); return null; }

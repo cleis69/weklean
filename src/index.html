@@ -14,23 +14,10 @@ page: index
         <a class="btn btn--plein" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
         <a class="btn btn--contour" href="contact.html">Nous écrire</a>
       </div>
-      <!-- Deux questions dans la même carte : le code postal, puis le profil. Le devis continue sur sa page (devis.html), sans les reposer. -->
-      <form class="verif questionnaire" id="verifier" action="devis.html" data-depart novalidate data-intro-fondu>
-        <div class="question" data-etape="cp" data-requis data-message="Un code postal compte cinq chiffres, par exemple 69003 ou 75011.">
-          <div class="verif__ligne">
-            <label class="question__q" for="cp">Intervenez-vous chez moi&nbsp;?</label>
-            <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Code postal" data-regle="cp" aria-describedby="cp-aide">
-            <button class="btn btn--rose" type="submit">Vérifier</button>
-          </div>
-          <p class="sr" id="cp-aide">Cinq chiffres, et vous savez si nous venons jusqu’à vous.</p>
-          <p class="question__erreur" role="alert"></p>
-        </div>
-        <div class="question" data-etape="profil" data-requis role="radiogroup" aria-labelledby="verif-profil">
-          <div class="verif__tete">
-            <div class="cp__reponse" aria-live="polite" data-vu data-vu-manuel></div>
-            <button class="questionnaire__retour" type="button" data-parcours-retour hidden>{{icon:arrow}} <span>Retour</span></button>
-          </div>
-          <p class="question__q" id="verif-profil">Votre devis gratuit commence ici. Vous êtes…</p>
+      <!-- Le devis commence ici : « Vous êtes… », et le choix ouvre la page devis à la question suivante. -->
+      <form class="verif questionnaire" action="devis.html" data-depart novalidate data-intro-fondu>
+        <div class="question" data-etape="profil" data-requis role="radiogroup" aria-labelledby="depart-q">
+          <p class="question__q" id="depart-q">Votre devis gratuit commence ici. Vous êtes…</p>
           <div class="puces">
             <label class="puce"><input type="radio" name="profil" value="location"><span>Propriétaire ou conciergerie</span></label>
             <label class="puce"><input type="radio" name="profil" value="entreprise"><span>Entreprise ou commerce</span></label>
@@ -143,20 +130,8 @@ page: index
 
 {{clients}}
 
-<section class="bloc bloc--accueil" aria-label="Zones et crédit d’impôt">
-  <div class="wrap duo">
-    <div class="duo__carte duo__carte--blanche apparait" id="zones">
-      <h2>Lyon, Paris et alentours</h2>
-      <div class="zone">
-        <h3>Lyon et Auvergne-Rhône-Alpes</h3>
-        <ul><li>Rhône</li><li>Ain</li><li>Isère</li><li>Loire</li><li>Savoie</li><li>Haute-Savoie</li><li>Drôme</li><li>Ardèche</li></ul>
-      </div>
-      <div class="zone">
-        <h3>Paris et Île-de-France</h3>
-        <ul><li>Paris</li><li>Hauts-de-Seine</li><li>Seine-Saint-Denis</li><li>Val-de-Marne</li><li>Yvelines</li><li>Essonne</li><li>Val-d’Oise</li><li>Seine-et-Marne</li></ul>
-      </div>
-      <p>Ailleurs en France&nbsp;: sur demande. <a href="#verifier">Vérifier mon code postal</a></p>
-    </div>
+<section class="bloc bloc--accueil" aria-label="Crédit d’impôt">
+  <div class="wrap duo duo--seul">
     <div class="duo__carte duo__carte--rose apparait">
       <p class="surtitre surtitre--rose">Particuliers</p>
       <h2>{{credit}}&nbsp;% vous revient en crédit d’impôt</h2>
