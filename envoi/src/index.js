@@ -202,7 +202,7 @@ function tableau(lignes, couleur = ENCRE) {
 }
 
 function encartCode(code, petit) {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td style="padding:${petit ? '16px 20px' : '24px'};border:2px dashed ${ACCENT};border-radius:16px;background:#F0FAF5;text-align:${petit ? 'left' : 'center'};">
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td style="padding:${petit ? '16px 20px' : '24px'};border:2px dashed ${ACCENT};border-radius:16px;background:#F3E6E3;text-align:${petit ? 'left' : 'center'};">
 ${petit ? `<span style="font-size:14px;color:${GRIS};">Votre code de bienvenue&nbsp;: </span><b style="font:bold 18px/1.2 'Courier New',monospace;letter-spacing:2px;color:${ENCRE};">${code}</b><br><span style="font-size:14px;color:${GRIS};">${esc(majuscule(R.offre.titre))}, ${esc(R.offre.condition)}. Il est déjà joint à votre demande.</span>`
   : `<div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:${GRIS};margin-bottom:8px;">Votre code</div><div style="font:bold 34px/1.1 'Courier New',monospace;letter-spacing:4px;color:${ENCRE};">${code}</div>`}
 </td></tr></table>`;
@@ -266,7 +266,7 @@ ${bouton(wa(lignesWa), 'Confirmer sur WhatsApp')}${bouton(lien(SIMULATEUR[f.type
 function mailEquipe(f, c, code, detail) {
   const qui = [c.prenom, c.societe].filter(Boolean).join(', ') || c.email;
   const sujet = f.demande ? `Nouvelle demande de devis · ${qui}${c.cp ? ` · ${c.cp}` : ''}` : `Nouveau devis simulé · ${f.nom} · ${f.estimation} · ${qui}`;
-  const lignes = [['E-mail', c.email], ['Prénom', c.prenom || '—']].concat(c.societe ? [['Société', c.societe]] : []).concat([['Téléphone', c.tel || '—'], ['Code postal', c.cp || '—']])
+  const lignes = [['E-mail', c.email], ['Prénom', c.prenom || '—']].concat(c.societe ? [['Société', c.societe]] : []).concat([['Téléphone', c.tel ? telLisible(c.tel) : '—'], ['Code postal', c.cp || '—']])
     .concat(code ? [['Code de bienvenue', code]] : [])
     .concat(f.resume)
     .concat(f.demande ? [] : [['Estimation', f.estimation]]);
@@ -275,7 +275,7 @@ function mailEquipe(f, c, code, detail) {
 ${tableau(lignes)}
 ${detail ? `<p style="margin:16px 0 6px;"><b>Son message</b></p><p style="margin:0;padding:14px 16px;border-radius:12px;background:${LINGE};white-space:pre-wrap;">${esc(detail)}</p>` : ''}
 <p style="margin:18px 0 0;">Répondez à cet e-mail pour lui écrire directement.</p>
-${c.tel ? bouton(`tel:${c.tel}`, `Appeler ${esc(c.tel)}`) : ''}`);
+${c.tel ? bouton(`tel:${c.tel}`, `Appeler le ${esc(telLisible(c.tel))}`) : ''}`);
   const texte = `${sujet}\n\n${lignes.map((l) => `${l[0]} : ${l[1]}`).join('\n')}${detail ? `\n\nSon message :\n${detail}` : ''}`;
   return { sujet, html, texte };
 }
