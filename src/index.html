@@ -2,38 +2,40 @@
 title: We Klean · Ménage des locations saisonnières, bureaux et commerces à Lyon et à Paris
 desc: Ménage des locations saisonnières, des bureaux, des commerces et des hôtels à Lyon, à Paris, en Auvergne-Rhône-Alpes et en Île-de-France, et ménage à domicile pour les particuliers. Devis gratuit et sans engagement.
 page: index
+body: accueil
 -->
 <!-- Accueil refait le 08/12/2026 d'après la maquette du dossier : titre fixe, cartes « Vous êtes… », une seule FAQ. -->
-<section class="ouverture">
-  <div class="wrap ouverture__grille">
-    <div class="ouverture__texte">
-      <p class="surtitre surtitre--rose" data-intro-fondu>Société de ménage · Lyon et Paris</p>
-      <h1 class="ouverture__titre"><span class="ligne" data-intro><span>Votre ménage fait,</span></span> <span class="ligne" data-intro><span><em>sans y penser.</em></span></span></h1>
-      <p class="ouverture__intro" data-intro-fondu>Locations saisonnières, bureaux, commerces et domiciles. Toujours le même intervenant, des produits écologiques, un devis gratuit et sans engagement.</p>
-      <div class="ouverture__actions" data-intro-fondu>
-        <a class="btn btn--plein" href="devis.html">Demander un devis gratuit {{icon:arrow}}</a>
-        <a class="btn btn--contour" href="contact.html">Nous écrire</a>
-      </div>
+<!-- Essai du 12/12/2026, d'après une épingle Pinterest : une grande carte photo, le logo et le devis logés dans des encoches. -->
+<section class="une" aria-labelledby="une-t">
+  <div class="une__carte">
+    <div class="une__photo" data-intro-image><img src="assets/img/salon.webp" alt="Salon clair et rangé, coussins en place et sol net" width="2200" height="1244" fetchpriority="high"></div>
+    <span class="une__encoche une__encoche--g" aria-hidden="true"></span>
+    <span class="une__encoche une__encoche--d" aria-hidden="true"></span>
+    <div class="une__texte">
+      <p class="surtitre une__surtitre" data-intro-fondu>Société de ménage · Lyon et Paris</p>
+      <h1 class="une__titre" id="une-t"><span class="ligne" data-intro><span>Votre ménage fait,</span></span> <span class="ligne" data-intro><span><em>sans y penser.</em></span></span></h1>
+      <p class="une__intro" data-intro-fondu>Locations saisonnières, bureaux, commerces et domiciles, avec toujours le même intervenant.</p>
       <!-- Le devis commence ici : « Vous êtes… », et le choix ouvre la page devis à la question suivante. -->
-      <form class="verif questionnaire" action="devis.html" data-depart novalidate data-intro-fondu>
+      <form class="questionnaire une__devis" action="devis.html" data-depart novalidate data-intro-fondu>
         <div class="question" data-etape="profil" data-requis role="radiogroup" aria-labelledby="depart-q">
           <p class="question__q" id="depart-q">Votre devis gratuit commence ici. Vous êtes…</p>
-          <div class="puces">
-            <label class="puce"><input type="radio" name="profil" value="location"><span>Propriétaire ou conciergerie</span></label>
-            <label class="puce"><input type="radio" name="profil" value="entreprise"><span>Entreprise ou commerce</span></label>
-            <label class="puce"><input type="radio" name="profil" value="particulier"><span>Particulier</span></label>
+          <div class="une__choix">
+            <div class="puces">
+              <label class="puce"><input type="radio" name="profil" value="location"><span>Propriétaire ou conciergerie</span></label>
+              <label class="puce"><input type="radio" name="profil" value="entreprise"><span>Entreprise ou commerce</span></label>
+              <label class="puce"><input type="radio" name="profil" value="particulier"><span>Particulier</span></label>
+            </div>
+            <button class="une__suivant" type="button" data-suivant><span class="sr">Continuer</span>{{icon:arrow}}</button>
           </div>
           <p class="question__erreur" role="alert"></p>
-          <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button></div>
         </div>
       </form>
-    </div>
-    <div class="ouverture__visuel" data-intro-image>
-      <div class="ouverture__photo"><img src="assets/img/salon.webp" alt="Salon clair et rangé, coussins en place et sol net" width="2200" height="1244" fetchpriority="high"></div>
-      <div class="inclus" data-vu>
-        <p class="inclus__tete"><span class="inclus__flacon" aria-hidden="true">{{flacon}}</span><span>Inclus à chaque passage</span></p>
-        <ul><li style="--i:0">Intervenant attitré</li><li style="--i:1">Remplaçant en cas d’absence</li><li style="--i:2">Sans engagement</li></ul>
-      </div>
+      <p class="une__ecrire" data-intro-fondu>Une question avant&nbsp;? <a href="contact.html">Écrivez-nous</a></p>
+      <ul class="une__garanties" data-intro-fondu>
+        <li>{{picto:personne}}<span><b>Intervenant attitré</b><small>Remplaçant en cas d’absence</small></span></li>
+        <li>{{picto:produits}}<span><b>Produits écologiques</b><small>Équipe formée</small></span></li>
+        <li>{{picto:devis}}<span><b>Devis gratuit</b><small>Sans engagement</small></span></li>
+      </ul>
     </div>
   </div>
 </section>

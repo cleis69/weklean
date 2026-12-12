@@ -24,6 +24,26 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
   }
 
+  // ── Accueil (essai du 12/12/2026) : les encoches de la carte suivent le logo et le bouton de l'en-tête ──
+  var carte = document.querySelector('.une__carte');
+  var entete = document.querySelector('.entete');
+  if (carte && entete) {
+    var encoches = function () {
+      var c = carte.getBoundingClientRect();
+      var logo = document.querySelector('.logo').getBoundingClientRect();
+      var droite = $('.entete__cta, .burger').filter(function (e) { return e.offsetParent !== null; })
+        .map(function (e) { return e.getBoundingClientRect().left; });
+      var haut = entete.offsetHeight;
+      h.style.setProperty('--haut-entete', haut + 'px');
+      carte.style.setProperty('--encoche-g', Math.round(logo.right - c.left + 20) + 'px');
+      if (droite.length) carte.style.setProperty('--encoche-d', Math.round(c.right - Math.min.apply(null, droite) + 12) + 'px');
+      carte.style.setProperty('--encoche-h', (haut + 6) + 'px');
+    };
+    encoches();
+    addEventListener('resize', encoches);
+    if (document.fonts) document.fonts.ready.then(encoches);
+  }
+
   // ── Proposition de logo (sélecteur de maquette) ─────────────────────────
   var choix = $('.couleurs button');
   function marquer() {
