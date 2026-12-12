@@ -22,7 +22,7 @@ from urllib.parse import quote, urlparse
 # ── Réglages : tout ce qui change d'un coup se règle ici ─────────────────
 # Adresse publique du site. GitHub Pages : https://<compte>.github.io/<dépôt>/
 # Le jour d'un vrai domaine, par exemple "https://weklean.fr/", puis relancez le build.
-SITE_URL = "https://cleis69.github.io/weklean/"
+SITE_URL = "https://weklean.fr/"
 
 # Le nom, là où le flacon ne peut pas être dessiné (onglet, Google, partages, WhatsApp).
 NOM = "We Klean"   # choisi le 06/12/2026 (avant : Queen Klean, Oui Klean)

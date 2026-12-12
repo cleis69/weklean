@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cleis69.github.io/weklean/sitemap.xml
+Sitemap: https://weklean.fr/sitemap.xml
