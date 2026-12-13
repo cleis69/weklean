@@ -107,7 +107,7 @@ OFFRE = {
 # ⚠️ ENVOI DES E-MAILS (devis par e-mail et code de l'offre) : l'adresse du service d'envoi,
 # le dossier envoi/ (Cloudflare Worker + Brevo, voir envoi/LISEZ-MOI.md).
 # Vide : rien n'est envoyé. En local, le site simule l'envoi ; en ligne, la fenêtre et les boutons e-mail restent cachés.
-ENVOI_API = ""
+ENVOI_API = "https://ouiklean-envoi.winter-bonus-4740.workers.dev"   # en service depuis le 13/12/2026
 
 # Couleur : la palette « rose poudré » (dossier du 08/12/2026 ; avant : rose bonbon #E0528A / #F5B6CD, abandonné).
 # VIFS : le rose ancien du « ! », du flacon, des liens et des e-mails. COULEURS : le rose poudré des blocs doux.

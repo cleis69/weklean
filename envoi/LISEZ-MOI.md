@@ -17,16 +17,13 @@ Tant que `ENVOI_API` est vide dans `outils/build.py`, la fenêtre de l’offre e
 
 ## Où on en est (13 décembre 2026)
 
-- ✅ Le service est en ligne sur le compte Cloudflare de l'agence : `https://ouiklean-envoi.winter-bonus-4740.workers.dev`. Il est **inactif** : pas encore de clé Brevo, et le site n’y est pas encore branché. La version en ligne date du 4 décembre : elle n'a pas encore `/contact`, il faut la redéployer.
-- ✅ Le domaine weklean.fr et la boîte contact@weklean.fr existent (Hostinger, 12/12/2026). `EXPEDITEUR` et `DESTINATAIRE` sont déjà réglés dessus.
-- ✅ Formulaires prêts (13/12/2026) : envoi par e-mail puis WhatsApp, testés en local.
-- ⏳ Choix fait : un **compte Brevo neuf, propre à We Klean**. Il n'existe pas encore.
-- Pour tout mettre en service :
-  1. Brevo : étapes 1, 2 et 5 ci-dessous (compte, domaine authentifié, clé API).
-  2. `wrangler.toml` : rien à changer (contact@weklean.fr).
-  3. `outils/build.py` : `ENVOI_API = "https://ouiklean-envoi.winter-bonus-4740.workers.dev"`, puis `python3 outils/build.py`. Le build recopie l’adresse du site (`SITE_URL`, https://weklean.fr/) pour le service, qui l’autorise tout seul.
-  4. Dans ce dossier : `npx wrangler secret put BREVO_API_KEY` (collez la clé), puis `npm run deploy`.
-  5. Publier le site, puis faire un essai réel (section 3, point 4).
+- ✅ **En service.** Le service tourne sur le compte Cloudflare de l'agence : `https://ouiklean-envoi.winter-bonus-4740.workers.dev` (redéployé le 13/12, avec `/offre`, `/devis` et `/contact`). Le site y est branché (`ENVOI_API` dans `outils/build.py`).
+- ✅ **Brevo** : compte propre à We Klean, ouvert avec « Connexion avec Google » sur contact@weklean.fr (pas de mot de passe Brevo), forfait gratuit (300 e-mails par jour). Téléphone vérifié. Expéditeur « We Klean <contact@weklean.fr> » vérifié. Blocage des IP inconnues : désactivé (à laisser ainsi, Cloudflare change d'adresse).
+- ✅ **Clé API** « site We Klean » : accès limité aux e-mails transactionnels et aux contacts, sans date d'expiration, rangée seulement dans Cloudflare (`BREVO_API_KEY`). ⚠️ Brevo désactive une clé restée **90 jours sans servir** : si le site ne reçoit aucune demande pendant trois mois, recréez une clé (*SMTP et API › Clés API*) et refaites `npx wrangler secret put BREVO_API_KEY`.
+- ✅ **DNS chez Hostinger** (13/12) : TXT `@` `brevo-code:…`, CNAME `brevo1._domainkey` → `b1.weklean-fr.dkim.brevo.com`, CNAME `brevo2._domainkey` → `b2.weklean-fr.dkim.brevo.com`, et le DMARC complété : `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com`. Les réglages du site et de la boîte Hostinger n'ont pas bougé.
+- ⏳ **Authentification de weklean.fr dans Brevo** : les quatre réglages sont posés ; le 13/12 au soir, les serveurs DNS de Hostinger servaient encore par moments l'ancien DMARC. Brevo › *Expéditeurs, domaine, IP › Domaines* › « Authentifiez le domaine » : à relancer jusqu'au statut « Authentifié ». D'ici là, Brevo signe avec sa propre signature et les e-mails peuvent tomber dans les indésirables.
+- ✅ **Essai réel** (13/12/2026) : les cinq envois (offre, devis du formulaire, devis d'un simulateur, message, candidature), chacun en version client et en version équipe, ont été remis à deux adresses d'essai (20 e-mails, journal *Transactionnel › Logs*). Pour cet essai, `DESTINATAIRE` avait été remplacé le temps de l'envoi (`npx wrangler deploy --var DESTINATAIRE:adresse`), puis remis sur contact@weklean.fr.
+- Deux contacts d'essai sont restés dans Brevo › *Contacts*, avec un code de bienvenue (les adresses d'essai).
 
 ## 1. Brevo
 
