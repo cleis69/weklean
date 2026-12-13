@@ -152,10 +152,31 @@
   // L'envoi d'un formulaire (devis, message) : la demande part d'abord par e-mail, puis WhatsApp s'ouvre
   // avec le message déjà écrit. WhatsApp s'ouvre dans le même clic, sinon le navigateur le bloquerait.
   // Sans service d'envoi, seul WhatsApp s'ouvre. Un même contenu ne part qu'une fois par e-mail.
+  // WhatsApp s'ouvre directement sur la discussion, par l'appli (whatsapp://) : sur téléphone, et sur ordinateur
+  // quand l'appli WhatsApp y est installée. wa.me passait par une page de WhatsApp (« Continuer vers la discussion ») :
+  // il ne sert plus que de lien de secours sur téléphone ; sur ordinateur, le secours est WhatsApp Web.
+  // Sur ordinateur, l'appli est appelée par un cadre caché : sans appli, rien ne s'affiche et la page reste là.
+  var TELEPHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function whatsApp(numero, texte) {
+    var q = 'phone=' + numero + '&text=' + encodeURIComponent(texte), appli = 'whatsapp://send?' + q;
+    var web = 'https://web.whatsapp.com/send?' + q, wame = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texte);
+    return {
+      ouvrir: function () {
+        if (TELEPHONE) { location.href = appli; return; }
+        var cadre = document.createElement('iframe');
+        cadre.style.display = 'none'; cadre.src = appli; document.body.appendChild(cadre);
+        setTimeout(function () { cadre.remove(); }, 4000);
+      },
+      web: function () { window.open(TELEPHONE ? wame : web, '_blank', 'noopener'); },
+      secours: TELEPHONE ? wame : web,
+      nomSecours: TELEPHONE ? 'Ouvrir WhatsApp' : 'Ouvrir WhatsApp Web'
+    };
+  }
   function envoiPuisWhatsApp(form, chemin, donnees, lignes, quoi) {
-    var lienWa = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lignes.join('\n'));
-    var ouvrirWa = function () { window.open(lienWa, '_blank', 'noopener'); };
-    if (!parEmail) { ouvrirWa(); return; }
+    var wa = whatsApp(form.getAttribute('data-wa'), lignes.join('\n'));
+    var lienWa = wa.secours, ouvrirWa = wa.ouvrir;
+    // Sans service d'envoi, WhatsApp est le seul envoi : sur ordinateur, on passe par WhatsApp Web, qui marche sans appli.
+    if (!parEmail) { if (TELEPHONE) ouvrirWa(); else wa.web(); return; }
     var retour = form.querySelector('.devis__retour'), bouton = form.querySelector('[type="submit"]');
     var piege = form.querySelector('[name="site_web"]');
     donnees.site_web = piege ? piege.value : '';
@@ -178,11 +199,11 @@
       var email = donnees.email || (donnees.contact && donnees.contact.email) || '';
       dire('C’est envoyé : votre ' + quoi + ' nous est arrivé' + (quoi === 'demande' ? 'e' : '') + ' par e-mail'
         + (email && r.copie !== false ? ', et une copie part à ' + email + ' (pensez à regarder dans les indésirables)' : '') + '.'
-        + (r.demo ? ' (Aperçu local : aucun e-mail n’est parti.)' : '') + ' WhatsApp ne s’est pas ouvert ?', true, 'Ouvrir WhatsApp');
+        + (r.demo ? ' (Aperçu local : aucun e-mail n’est parti.)' : '') + ' WhatsApp ne s’est pas ouvert ?', true, wa.nomSecours);
     }).catch(function (r) {
       // Un refus précis (« Trop de demandes… ») est dit tel quel ; une panne, simplement.
       var m = r && r.message && r.message !== ECHEC ? r.message : 'L’e-mail n’est pas parti.';
-      dire(m + ' Envoyez plutôt votre ' + quoi + ' sur WhatsApp, il est prêt :', false, 'ouvrir WhatsApp');
+      dire(m + ' Envoyez plutôt votre ' + quoi + ' sur WhatsApp, il est prêt :', false, wa.nomSecours.charAt(0).toLowerCase() + wa.nomSecours.slice(1));
     }).then(function () { bouton.disabled = false; });
   }
 
