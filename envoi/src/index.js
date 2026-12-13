@@ -217,7 +217,7 @@ const img = (nom) => site('assets/img/email/' + nom);
 const domaine = R.site.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const bang = `<span style="color:${ROSE};">!</span>`;
-const valeur = (v) => (typeof v === 'number' ? `${euros(v)}&nbsp;€` : esc(v));
+const valeur = (v) => (typeof v === 'number' ? `${euros(v)}&nbsp;€` : v && v.html ? v.html : esc(v));   // { html } : déjà prêt (un lien)
 const bonjour = (nom) => (nom ? `Bonjour ${esc(nom)},` : 'Bonjour,');
 const telLien = `<a href="tel:+${R.tel_intl}" style="color:${ENCRE};font-weight:700;text-decoration:underline;white-space:nowrap;">${esc(R.tel_affiche)}</a>`;
 const souligne = (href, texte) => `<a href="${esc(href)}" style="color:${ENCRE};font-weight:700;text-decoration:underline;">${texte}</a>`;
@@ -341,7 +341,9 @@ function cadre({ apercu, sections, equipe = false, etiquette = '' }) {
     return `<tr><td class="marge" style="padding:${s.haut ?? 38}px 34px ${s.bas ?? 38}px;background:${s.fond || BLANC};${bas}">${s.html}</td></tr>`;
   }).join('\n');
   const pied = equipe
-    ? `E-mail envoyé automatiquement par le site ${esc(domaine)}.`
+    ? `<b style="font:800 15px/2 ${TITRE};letter-spacing:-.3px;color:${ENCRE};">${esc(R.nom)}${bang}</b><br>
+Notification interne, envoyée automatiquement par le site ${esc(domaine)}.<br>
+Elle contient des données personnelles&nbsp;: à garder au sein de l’équipe.`
     : `<b style="font:800 15px/2 ${TITRE};letter-spacing:-.3px;color:${ENCRE};">${esc(R.nom)}${bang}</b><br>
 <a href="tel:+${R.tel_intl}" style="color:${GRIS};">${esc(R.tel_affiche)}</a> · <a href="mailto:${esc(R.email)}" style="color:${GRIS};">${esc(R.email)}</a> · <a href="${site()}" style="color:${GRIS};">${esc(domaine)}</a><br>
 Vous recevez cet e-mail à la suite de votre demande sur ${esc(domaine)}. <a href="${site('mentions-legales.html#donnees')}" style="color:${GRIS};text-decoration:underline;">Vos données</a><br>
@@ -501,6 +503,12 @@ ${p(`Bien cordialement,<br><b>L’équipe ${esc(R.nom)}</b>`)}` },
 }
 
 // ── Pour l'équipe ──
+// Une fiche de suivi : le bandeau prune (qui, quand, les boutons pour répondre), les coordonnées cliquables,
+// la demande et le message, puis « À faire ».
+
+const PRUNE_BORD = '#8A7480', POUDRE_TRAIT = '#DFC4BF';
+const lienTel = (t) => ({ html: `<a href="tel:${esc(t)}" style="color:${ENCRE};text-decoration:underline;white-space:nowrap;">${esc(telLisible(t))}</a>` });
+const lienMail = (e) => ({ html: `<a href="mailto:${esc(e)}" style="color:${ENCRE};text-decoration:underline;">${esc(e)}</a>` });
 
 // Comment répondre, selon ce que le visiteur a laissé. Le site ouvre aussi WhatsApp après l'envoi.
 function commentRepondre(email, tel) {
@@ -509,31 +517,71 @@ function commentRepondre(email, tel) {
     : 'Pas d’e-mail ni de téléphone : le site lui a ouvert WhatsApp avec ce message, vous le recevrez là s’il l’envoie.';
 }
 
-function actions({ email, tel, objet }) {
-  return [email && bouton(`mailto:${email}?subject=${encodeURIComponent(objet)}`, 'Répondre par e-mail'),
-    tel && bouton(`tel:${tel}`, `Appeler le ${esc(telLisible(tel))}`, 'clair'),
-    tel && bouton(`https://wa.me/${telIntl(tel)}`, 'WhatsApp', 'clair')].filter(Boolean).join('');
+function boutonPrune(href, texte, plein) {
+  const fond = plein ? `background:${BLANC};` : '';
+  const lien = plein ? `color:${ENCRE};` : `color:${BLANC};border:1.5px solid ${PRUNE_BORD};`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="display:inline-table;margin:0 8px 10px 0;"><tr><td style="border-radius:999px;${fond}"><a href="${esc(href)}" style="display:inline-block;padding:14px 22px;border-radius:999px;${lien}font:700 14.5px/1 ${TEXTE};text-decoration:none;">${texte}&nbsp;&rarr;</a></td></tr></table>`;
 }
-const sousTitre = (morceaux) => `<p style="margin:-6px 0 20px;font:15px/1.5 ${TEXTE};color:${GRIS};">${morceaux.filter(Boolean).map(esc).join(' · ')}</p>`;
-const note = (texte) => ({ fond: VOILE, haut: 22, bas: 24, html: `<p style="margin:0;font:14px/1.55 ${TEXTE};color:${ENCRE};">${texte}</p>` });
+// Le premier bouton est plein : répondre par e-mail, ou appeler d'abord (appel: true, ou sans e-mail).
+function actions({ email, tel, objet, appel = false }) {
+  const appeler = tel && boutonPrune(`tel:${tel}`, `Appeler le ${esc(telLisible(tel))}`, appel || !email);
+  const ecrire = email && boutonPrune(`mailto:${email}?subject=${encodeURIComponent(objet)}`, 'Répondre par e-mail', !appel);
+  return (appel ? [appeler, ecrire] : [ecrire, appeler]).concat([tel && boutonPrune(`https://wa.me/${telIntl(tel)}`, 'WhatsApp')]).filter(Boolean).join('');
+}
+
+// Le haut de la fiche : l'initiale, le nom, les repères (code postal, date, code), le prix s'il y en a un, les boutons.
+function bandeau({ type, qui, sous, puces, prix = '', boutons }) {
+  const initiale = esc(((qui.match(/[A-Za-zÀ-ÖØ-öø-ÿ0-9]/) || ['?'])[0]).toUpperCase());
+  const pastilles = puces.filter(Boolean).map((t) => `<span style="display:inline-block;margin:0 6px 8px 0;padding:8px 12px;border-radius:999px;background:${PRUNE_CLAIR};font:600 12.5px/1 ${TEXTE};color:${VOILE};">${esc(t)}</span>`).join('');
+  return { fond: ENCRE, haut: 32, bas: 26, html: `${surtitre(esc(type), POUDRE)}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 18px;"><tr>
+<td width="66" valign="middle"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="52" height="52" align="center" valign="middle" style="width:52px;height:52px;border-radius:999px;background:${ROSE};font:800 23px/52px ${TITRE};color:${BLANC};">${initiale}</td></tr></table></td>
+<td valign="middle"><div class="h1" style="font:800 32px/1.08 ${TITRE};letter-spacing:-1px;color:${BLANC};">${esc(qui)}</div>${sous ? `<div style="padding-top:6px;font:15px/1.4 ${TEXTE};color:${VOILE};">${esc(sous)}</div>` : ''}</td>
+</tr></table>
+<div>${pastilles}</div>${prix}
+<div style="padding-top:14px;">${boutons}</div>` };
+}
+
+// Le prix du simulateur, dans le bandeau.
+const prixBandeau = (f) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;background:${PRUNE_CLAIR};border-radius:18px;"><tr><td style="padding:18px 20px;">
+<div style="font:700 11.5px/1.3 ${TEXTE};letter-spacing:1.8px;text-transform:uppercase;color:${POUDRE};">Estimation du simulateur</div>
+<div style="padding-top:8px;font:800 36px/1 ${TITRE};letter-spacing:-1.2px;color:${BLANC};">${euros(f.prix)}&nbsp;€ <span style="font:600 15px/1 ${TEXTE};letter-spacing:0;color:${VOILE};">${esc(f.unite)}</span></div>
+<div style="padding-top:8px;font:15px/1.4 ${TEXTE};color:${VOILE};">${esc(f.bas[0])}&nbsp;: <b style="color:${BLANC};white-space:nowrap;">${esc(f.bas[1])}</b></div>
+</td></tr></table>`;
+
+// « À faire » : des cases à cocher, dans l'ordre où on les fait. Les textes sont déjà échappés.
+function aFaire(taches, note) {
+  const lignes = taches.filter(Boolean).map(([t, d]) => `<tr>
+<td width="36" valign="top" style="padding:1px 0 16px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="18" height="18" style="width:18px;height:18px;border:2px solid ${ROSE};border-radius:6px;background:${BLANC};font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+<td valign="top" style="padding:0 0 16px;font:15px/1.5 ${TEXTE};color:${GRIS};"><div style="font:700 16px/1.35 ${TEXTE};color:${ENCRE};">${t}</div>${d || ''}</td></tr>`).join('');
+  return { fond: POUDRE, haut: 32, bas: 30, html: `${surtitre('À faire')}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${lignes}</table>
+${note ? `<p style="margin:0;padding-top:14px;border-top:1px solid ${POUDRE_TRAIT};font:13.5px/1.55 ${TEXTE};color:${GRIS};">${note}</p>` : ''}` };
+}
 
 function mailEquipe(f, c, code, detail) {
   const qui = [c.prenom, c.societe].filter(Boolean).join(', ') || c.email || (c.tel && telLisible(c.tel)) || 'sans nom';
   const sujet = f.demande ? `Nouvelle demande de devis · ${qui}${c.cp ? ` · ${c.cp}` : ''}` : `Nouvelle demande de devis · ${f.nom} · ${f.estimation} · ${qui}`;
   const contact = [['Prénom', c.prenom], ['Société', c.societe], ['Téléphone', c.tel && telLisible(c.tel)], ['E-mail', c.email], ['Code postal', c.cp]].filter((l) => l[1]);
+  const contactHtml = [['Prénom', c.prenom], ['Société', c.societe], ['Téléphone', c.tel && lienTel(c.tel)], ['E-mail', c.email && lienMail(c.email)], ['Code postal', c.cp]].filter((l) => l[1]);
   const demandeL = f.resume.concat(code ? [['Code de bienvenue', code]] : []);
   const profil = (f.resume.find((l) => l[0] === 'Vous êtes') || [])[1];
-  const prix = f.demande ? '' : `<div style="display:inline-block;margin:0 0 20px;padding:11px 16px;border-radius:14px;background:${ENCRE};font:800 17px/1.3 ${TITRE};color:${BLANC};">${esc(f.estimation)}</div>`;
+  const titre = c.prenom || c.societe || qui, prenom = esc(c.prenom || 'le client');
+  const joindre = c.tel && c.email ? `Au ${lienTel(c.tel).html}, ou en répondant à cet e-mail.` : c.tel ? `Au ${lienTel(c.tel).html}.` : esc(commentRepondre(c.email, c.tel));
   const html = cadre({ equipe: true, etiquette: f.demande ? 'Devis' : 'Simulateur', apercu: sujet, sections: [
-    { html: `${surtitre(f.demande ? 'Nouvelle demande de devis' : `Simulateur · ${esc(f.nom)}`)}${h1(esc(qui))}
-${sousTitre([profil, c.cp, `reçue ${recuLe()}`])}${prix}
-<div>${actions({ email: c.email, tel: c.tel, objet: `Votre devis ${R.nom}` })}</div>` },
-    { fond: FOND, html: `${contact.length ? `${surtitre('Contact')}${fiche(contact)}${espace(22)}` : ''}${surtitre('Sa demande')}${fiche(demandeL)}
-${f.demande ? '' : `${espace(22)}${surtitre('Détail du prix')}${fiche(f.lignes.concat([f.bas]))}`}` },
+    bandeau({ type: f.demande ? 'Nouvelle demande de devis' : `Simulateur · ${f.nom}`, qui: titre, sous: [c.prenom && c.societe, profil].filter(Boolean).join(' · '),
+      puces: [c.cp && `Code postal ${c.cp}`, `Reçue ${recuLe()}`, code && `Code ${code}`], prix: f.demande ? '' : prixBandeau(f),
+      boutons: actions({ email: c.email, tel: c.tel, objet: `Votre devis ${R.nom}` }) }),
+    { fond: FOND, html: `${contactHtml.length ? `${surtitre('Coordonnées')}${fiche(contactHtml)}${espace(24)}` : ''}${surtitre('Sa demande')}${fiche(demandeL)}
+${f.demande ? '' : `${espace(24)}${surtitre('Détail du prix')}${fiche(f.lignes.concat([f.bas]))}`}` },
     detail ? { html: `${surtitre('Son message')}${citation(detail)}` } : null,
-    note(`${esc(commentRepondre(c.email, c.tel))}${c.email ? ' Le client a reçu une copie de sa demande par e-mail.' : ''}`),
+    aFaire([
+      [`Contacter ${prenom}`, joindre],
+      ['Préparer le devis', f.demande ? 'À partir de sa demande ci-dessus.' : `À partir de l’estimation du simulateur&nbsp;: ${esc(f.estimation)}.`],
+      code && ['Appliquer le code de bienvenue', `${esc(code)}&nbsp;: ${esc(R.offre.titre)}, ${esc(R.offre.condition)}.`],
+      ['Envoyer le devis', 'Gratuit, détaillé et sans engagement.'],
+    ], c.email ? `${prenom} a reçu une copie de sa demande par e-mail.` : ''),
   ] });
-  const texte = `${f.demande ? 'Nouvelle demande de devis' : `Nouvelle demande de devis après le simulateur (${f.nom})`}, reçue ${recuLe()}.\n\n${contact.concat(demandeL).concat(f.demande ? [] : [['Estimation', f.estimation]]).map((l) => `${l[0]} : ${l[1]}`).join('\n')}${detail ? `\n\nSon message :\n${detail}` : ''}\n\n${commentRepondre(c.email, c.tel)}`;
+  const texte = `${f.demande ? 'Nouvelle demande de devis' : `Nouvelle demande de devis après le simulateur (${f.nom})`}, reçue ${recuLe()}.\n\n${contact.concat(demandeL).concat(f.demande ? [] : [['Estimation', f.estimation]]).map((l) => `${l[0]} : ${l[1]}`).join('\n')}${detail ? `\n\nSon message :\n${detail}` : ''}\n\nÀ faire : contacter ${c.prenom || 'le client'}, préparer le devis${code ? ` (code ${code})` : ''}, l’envoyer.\n${commentRepondre(c.email, c.tel)}`;
   return { sujet, html, texte };
 }
 
@@ -541,13 +589,20 @@ function mailEquipeContact({ sujet, texte, nom, ville, email }) {
   const candidature = sujet === 'equipe';
   const objet = candidature ? `Nouvelle candidature · ${nom}${ville ? ` · ${ville}` : ''}` : `Nouveau message · ${SUJETS[sujet]} · ${nom}`;
   const lignes = [['Nom', nom]].concat(ville ? [['Ville', ville]] : []).concat([['E-mail', email || '—'], ['Sujet', SUJETS[sujet]]]);
-  const titre = candidature ? 'Sa présentation' : 'Son message';
+  const lignesHtml = [['Nom', nom]].concat(ville ? [['Ville', ville]] : []).concat([['E-mail', email ? lienMail(email) : '—'], ['Sujet', SUJETS[sujet]]]);
+  const titre = candidature ? 'Sa présentation' : 'Son message', n = esc(nom);
+  const taches = candidature ? [
+    [`Lire la présentation de ${n}`, ''],
+    ['Proposer un premier échange', email ? 'Si le profil correspond&nbsp;: répondez à cet e-mail pour convenir d’un appel ou d’un entretien.' : esc(commentRepondre(email, ''))],
+    ['Répondre dans tous les cas', 'Même si le profil ne correspond pas&nbsp;: une réponse courte et cordiale.'],
+  ] : [[`Répondre à ${n}`, esc(commentRepondre(email, ''))]];
   const html = cadre({ equipe: true, etiquette: candidature ? 'Candidature' : 'Message', apercu: objet, sections: [
-    { html: `${surtitre(candidature ? 'Nouvelle candidature' : `Nouveau message · ${esc(SUJETS[sujet])}`)}${h1(esc(nom))}
-${sousTitre([ville, `reçu${candidature ? 'e' : ''} ${recuLe()}`])}
-<div>${actions({ email, objet: candidature ? `Votre candidature chez ${R.nom}` : `Votre message à ${R.nom}` })}</div>` },
-    { fond: FOND, html: `${surtitre(titre)}${citation(texte)}${espace(22)}${fiche(lignes)}` },
-    note(`${esc(commentRepondre(email, ''))}${email ? ` ${candidature ? 'La candidate ou le candidat' : 'Le visiteur'} a reçu un accusé de réception.` : ''}`),
+    bandeau({ type: candidature ? 'Nouvelle candidature' : 'Nouveau message', qui: nom, sous: candidature ? '' : SUJETS[sujet],
+      puces: [ville, `Reçu${candidature ? 'e' : ''} ${recuLe()}`],
+      boutons: actions({ email, objet: candidature ? `Votre candidature chez ${R.nom}` : `Votre message à ${R.nom}` }) }),
+    { html: `${surtitre(titre)}${citation(texte)}` },
+    { fond: FOND, html: `${surtitre('Coordonnées')}${fiche(lignesHtml)}` },
+    aFaire(taches, email ? `${n} a reçu un accusé de réception par e-mail.` : ''),
   ] });
   return { sujet: objet, html, texte: `${objet}\n\n${lignes.map((l) => `${l[0]} : ${l[1]}`).join('\n')}\n\n${titre} :\n${texte}\n\n${commentRepondre(email, '')}` };
 }
@@ -555,14 +610,18 @@ ${sousTitre([ville, `reçu${candidature ? 'e' : ''} ${recuLe()}`])}
 function mailEquipeCode({ email, nom, tel }, code, fin, bonsPlans) {
   const sujet = `Nouveau code de bienvenue · ${code} · ${nom}`;
   const lignes = [['Nom ou entreprise', nom], ['Téléphone', telLisible(tel)], ['E-mail', email], ['Code', code], ['Valable jusqu’au', dateLongue(fin)], ['Bons plans', bonsPlans ? 'oui, accepte de les recevoir' : 'non']];
+  const lignesHtml = [['Nom ou entreprise', nom], ['Téléphone', lienTel(tel)], ['E-mail', lienMail(email)], ['Bons plans par e-mail', bonsPlans ? 'oui, accepte de les recevoir' : 'non']];
   const html = cadre({ equipe: true, etiquette: 'Offre', apercu: sujet, sections: [
-    { html: `${surtitre('Nouveau code de bienvenue')}${h1(esc(nom))}
-${sousTitre([code, `reçu ${recuLe()}`])}
-${p('Ce visiteur vient de recevoir son code. Il a laissé son numéro&nbsp;: rappelez-le pour lui proposer un devis.')}
-<div>${actions({ email, tel, objet: `Votre premier ménage offert chez ${R.nom}` })}</div>` },
-    { fond: FOND, html: fiche(lignes) },
+    bandeau({ type: 'Nouveau code de bienvenue', qui: nom, sous: 'vient de recevoir son code de bienvenue',
+      puces: [`Code ${code}`, `Valable jusqu’au ${dateLongue(fin)}`, `Reçu ${recuLe()}`],
+      boutons: actions({ email, tel, appel: true, objet: `Votre premier ménage offert chez ${R.nom}` }) }),
+    { fond: FOND, html: `${surtitre('Coordonnées')}${fiche(lignesHtml)}` },
+    aFaire([
+      [`Rappeler ${esc(nom)}`, `Au ${lienTel(tel).html}, pour lui proposer un devis.`],
+      ['Noter son code', `${esc(code)}&nbsp;: ${esc(R.offre.titre)}, ${esc(R.offre.condition)}, jusqu’au ${esc(dateLongue(fin))}.`],
+    ], ''),
   ] });
-  return { sujet, html, texte: `${sujet}\n\n${lignes.map((l) => `${l[0]} : ${l[1]}`).join('\n')}\n\nRappelez-le pour lui proposer un devis.` };
+  return { sujet, html, texte: `${sujet}\n\n${lignes.map((l) => `${l[0]} : ${l[1]}`).join('\n')}\n\nÀ faire : rappeler ${nom} pour lui proposer un devis.` };
 }
 
 // ── Brevo ──────────────────────────────────────────────────────────────────
