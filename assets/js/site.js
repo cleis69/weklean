@@ -116,10 +116,12 @@
   var parEmail = !!API || demo;
   var EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var NOM_OK = /^[\p{L}\p{N}][\p{L}\p{N}&'’ .,()-]{1,79}$/u;   // nom ou entreprise : pas de lien ni de balise
-  if (!parEmail) $('[data-envoi-email]').forEach(function (el) { el.hidden = true; });
+  // data-envoi-email : seulement avec l'envoi par e-mail ; data-sans-email : seulement sans.
+  $(parEmail ? '[data-sans-email]' : '[data-envoi-email]').forEach(function (el) { el.hidden = true; });
   function envoyer(chemin, donnees) {
     if (demo) return new Promise(function (r) { setTimeout(function () { r({ ok: true, demo: true }); }, 800); });
-    return fetch(API + chemin, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) })
+    // keepalive : l'envoi continue même si le téléphone passe aussitôt sur WhatsApp.
+    return fetch(API + chemin, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok && j.ok !== false; return j; }); });
   }
   var ECHEC = 'L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-nous sur WhatsApp.';
@@ -147,30 +149,41 @@
     var m = memoire('ok-moi') || {};
     ['email', 'prenom', 'societe', 'tel', 'nom'].forEach(function (k) { var i = form.querySelector('[name="' + k + '"]'); if (i && !i.value && m[k]) i.value = m[k]; });
   }
-  // Le bouton « par e-mail » : vérifie l'adresse, envoie, puis dit ce qui s'est passé.
-  function boutonEmail(form, bouton, retour, donnees) {
-    var champ = form.querySelector('[name="email"]');
-    var dire = function (t, ok) { retour.textContent = t; retour.classList.toggle('est-ok', !!ok); };
-    champ.addEventListener('input', function () { champ.removeAttribute('aria-invalid'); });
-    bouton.addEventListener('click', function () {
-      var d = donnees(); if (!d) return;
-      var c = coordonnees(form);
-      if (!EMAIL_OK.test(c.email)) {
-        if (form.__parcours) { form.__parcours.vers(champ, c.email ? 'Cette adresse e-mail semble incomplète.' : 'Indiquez votre e-mail pour recevoir le devis.'); return; }
-        champ.setAttribute('aria-invalid', 'true');
-        dire(c.email ? 'Cette adresse e-mail semble incomplète.' : 'Indiquez votre e-mail dans « Vos coordonnées » pour recevoir le devis.');
-        champ.focus(); return;
-      }
-      var piege = form.querySelector('[name="site_web"]');
-      d.contact = c; d.code = codeOffre(); d.site_web = piege ? piege.value : '';
-      var texte = bouton.innerHTML; bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; dire('');
-      envoyer('/devis', d).then(function (r) {
-        if (!r.ok) throw r;
-        retenir(c);
-        dire('C’est envoyé à ' + c.email + '. Pensez à regarder dans les indésirables.' + (r.demo ? ' (Aperçu local : aucun e-mail n’est parti.)' : ''), true);
-      }).catch(function (r) { dire((r && r.message) || ECHEC); })
-        .then(function () { bouton.disabled = false; bouton.innerHTML = texte; });
-    });
+  // L'envoi d'un formulaire (devis, message) : la demande part d'abord par e-mail, puis WhatsApp s'ouvre
+  // avec le message déjà écrit. WhatsApp s'ouvre dans le même clic, sinon le navigateur le bloquerait.
+  // Sans service d'envoi, seul WhatsApp s'ouvre. Un même contenu ne part qu'une fois par e-mail.
+  function envoiPuisWhatsApp(form, chemin, donnees, lignes, quoi) {
+    var lienWa = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lignes.join('\n'));
+    var ouvrirWa = function () { window.open(lienWa, '_blank', 'noopener'); };
+    if (!parEmail) { ouvrirWa(); return; }
+    var retour = form.querySelector('.devis__retour'), bouton = form.querySelector('[type="submit"]');
+    var piege = form.querySelector('[name="site_web"]');
+    donnees.site_web = piege ? piege.value : '';
+    var cle = JSON.stringify([chemin, donnees]);
+    var dire = function (texte, ok, lien) {
+      retour.textContent = texte; retour.classList.toggle('est-ok', !!ok);
+      if (!lien) return;
+      var a = document.createElement('a');
+      a.href = lienWa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = lien;
+      retour.appendChild(document.createTextNode(' ')); retour.appendChild(a);
+    };
+    if (form.__envoye === cle) { ouvrirWa(); return; }   // déjà arrivé par e-mail : on rouvre seulement WhatsApp
+    if (bouton.disabled) return;
+    var envoi = envoyer(chemin, donnees);
+    ouvrirWa();
+    bouton.disabled = true; dire('Envoi en cours…', true);
+    envoi.then(function (r) {
+      if (!r.ok) throw r;
+      form.__envoye = cle;
+      var email = donnees.email || (donnees.contact && donnees.contact.email) || '';
+      dire('C’est envoyé : votre ' + quoi + ' nous est arrivé' + (quoi === 'demande' ? 'e' : '') + ' par e-mail'
+        + (email && r.copie !== false ? ', et une copie part à ' + email + ' (pensez à regarder dans les indésirables)' : '') + '.'
+        + (r.demo ? ' (Aperçu local : aucun e-mail n’est parti.)' : '') + ' WhatsApp ne s’est pas ouvert ?', true, 'Ouvrir WhatsApp');
+    }).catch(function (r) {
+      // Un refus précis (« Trop de demandes… ») est dit tel quel ; une panne, simplement.
+      var m = r && r.message && r.message !== ECHEC ? r.message : 'L’e-mail n’est pas parti.';
+      dire(m + ' Envoyez plutôt votre ' + quoi + ' sur WhatsApp, il est prêt :', false, 'ouvrir WhatsApp');
+    }).then(function () { bouton.disabled = false; });
   }
 
   // ── Formulaires question par question ────────────────────────────────────
@@ -353,8 +366,7 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); aller(); });
   });
 
-  // ── Demande de devis : question par question, puis un message WhatsApp tout prêt (ou un e-mail) ──
-  var wa = function (form, lignes) { window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lignes.join('\n')), '_blank', 'noopener'); };
+  // ── Demande de devis : question par question, puis l'envoi par e-mail et le message WhatsApp tout prêt ──
   var PROFILS = { conciergerie: 'location', bureaux: 'entreprise', particuliers: 'particulier' };
   $('[data-devis]').forEach(function (form) {
     var profils = $('input[name="profil"]', form), puces = $('[data-pour]', form);
@@ -425,13 +437,12 @@
       }
       if (detail) lignes.push('', detail);
       retenir(c);
-      wa(form, lignes);
+      d.contact = c; d.code = code;
+      envoiPuisWhatsApp(form, '/devis', d, lignes, 'demande');
     });
-    var bEmail = form.querySelector('[data-envoyer]');
-    if (bEmail && parEmail) boutonEmail(form, bEmail, form.querySelector('.devis__retour'), collecter);
   });
 
-  // ── Nous écrire : question par question, puis un message WhatsApp tout prêt ──
+  // ── Nous écrire : question par question, puis l'envoi par e-mail et le message WhatsApp tout prêt ──
   $('[data-contact]').forEach(function (form) {
     var candidature = location.hash === '#candidature';
     if (candidature) form.querySelector('[name="sujet"][value="equipe"]').checked = true;
@@ -445,8 +456,9 @@
         ? ['Bonjour We Klean, je souhaite rejoindre l’équipe.', '', 'Ville : ' + v('ville'), '', v('presentation')]
         : ['Bonjour We Klean,', '', 'Sujet : ' + (s ? s.parentNode.querySelector('span').textContent : 'autre chose'), '', v('message')];
       lignes.push('', v('nom').replace(/\s+/g, ' '));
-      retenir({ nom: v('nom') });
-      wa(form, lignes);
+      retenir({ nom: v('nom'), email: v('email') });
+      envoiPuisWhatsApp(form, '/contact', { sujet: s ? s.value : '', message: v('message'), presentation: v('presentation'),
+        ville: v('ville'), nom: v('nom').replace(/\s+/g, ' '), email: v('email') }, lignes, 'message');
     });
   });
 

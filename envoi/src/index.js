@@ -1,11 +1,13 @@
 // We Klean — le service d'envoi des e-mails (Cloudflare Worker + Brevo).
 //
-//   POST /offre  { email, offres, site_web }                 → le code de bienvenue, par e-mail
-//   POST /devis  { type, valeurs | profil…, contact, code }  → l'estimation au client, la demande à l'équipe
+//   POST /offre    { email, nom, tel, offres, site_web }          → le code de bienvenue, par e-mail
+//   POST /devis    { type, valeurs | profil…, contact, code }      → la demande à l'équipe, une copie au client s'il a laissé son e-mail
+//   POST /contact  { sujet, message | presentation, ville, nom, email } → le message à l'équipe, un accusé de réception au client
 //
+// Sur le site, l'envoi par e-mail part d'abord, puis WhatsApp s'ouvre avec le message déjà écrit.
 // Rien de ce qu'envoie le navigateur n'est recopié tel quel dans un e-mail adressé au client :
 // les prix sont recalculés ici (assets/js/calculs.js), les choix sont pris dans des listes connues,
-// le prénom et le code sont vérifiés. Le texte libre du devis ne part qu'à l'équipe.
+// le prénom et le code sont vérifiés. Les textes libres (devis, message, candidature) ne partent qu'à l'équipe.
 import '../../assets/js/calculs.js';
 import R from '../reglages.json';
 
@@ -25,7 +27,10 @@ const DEMANDE = {
     'Vitres', 'Grand nettoyage'],
   rythme: ['Une seule fois', 'Chaque semaine', 'Tous les quinze jours', 'Selon les réservations', 'Plusieurs fois par semaine'],
 };
+// Les sujets de la page « Nous écrire » (src/contact.html). « Je voudrais un devis » mène au formulaire de devis.
+const SUJETS = { question: 'Une question sur vos services', client: 'Un ménage déjà prévu avec vous', equipe: 'Je voudrais rejoindre l’équipe', autre: 'Autre chose' };
 const SIMULATEUR = { conciergerie: 'locations.html#simulateur', bureaux: 'entreprises.html#simulateur', particuliers: 'particuliers.html#forfait' };
+const ENVOIS = { '/offre': offre, '/devis': devis, '/contact': contact };
 const ECHEC = 'L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez-nous sur WhatsApp.';
 
 export default {
@@ -40,7 +45,7 @@ export default {
         'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
     }
     if (req.method === 'GET' && url.pathname === '/') return json({ ok: true, service: `${R.nom} · envoi des e-mails` }, 200, cors);
-    if (req.method !== 'POST' || !['/offre', '/devis'].includes(url.pathname)) return json({ ok: false, message: 'Adresse inconnue.' }, 404, cors);
+    if (req.method !== 'POST' || !Object.hasOwn(ENVOIS, url.pathname)) return json({ ok: false, message: 'Adresse inconnue.' }, 404, cors);
     if (!permis) return json({ ok: false, message: 'Origine refusée.' }, 403, cors);
 
     if (env.LIMITE) {
@@ -53,7 +58,7 @@ export default {
     if (d.site_web) return json({ ok: true }, 200, cors);   // le champ piège n'est rempli que par les robots
 
     try {
-      const r = url.pathname === '/offre' ? await offre(d, env, ctx) : await devis(d, env, ctx);
+      const r = await ENVOIS[url.pathname](d, env, ctx);
       return json(r, r.ok ? 200 : 400, cors);
     } catch (e) {
       console.error(e && e.stack || e);
@@ -101,9 +106,10 @@ async function offre(d, env, ctx) {
   return { ok: true };
 }
 
+// La demande part toujours à l'équipe ; le client en reçoit une copie s'il a laissé son e-mail.
 async function devis(d, env, ctx) {
+  if (!env.DESTINATAIRE) throw new Error('DESTINATAIRE manquant dans wrangler.toml');
   const c = coordonnees(d.contact);
-  if (!c.email) return { ok: false, message: 'Cette adresse e-mail semble incomplète.' };
   const code = CODE_OK.test(String(d.code || '')) ? d.code : '';
 
   let fiche;
@@ -116,17 +122,40 @@ async function devis(d, env, ctx) {
     fiche = estimation(r);
   }
 
+  const equipe = mailEquipe(fiche, c, code, d.type === 'demande' ? String(d.detail || '').slice(0, 1500) : '');
+  await mail(env, { a: env.DESTINATAIRE, sujet: equipe.sujet, html: equipe.html, texte: equipe.texte,
+    repondre: c.email ? { email: c.email, ...(c.prenom ? { name: c.prenom } : {}) } : null, tags: ['devis-equipe'] });
+  if (!c.email) return { ok: true, copie: false };
   const client = mailClient(fiche, c, code);
-  await mail(env, { a: c.email, nom: c.prenom, sujet: client.sujet, html: client.html, texte: client.texte, tags: ['devis', d.type] });
-  if (env.DESTINATAIRE) {
-    const equipe = mailEquipe(fiche, c, code, d.type === 'demande' ? String(d.detail || '').slice(0, 1500) : '');
-    await mail(env, { a: env.DESTINATAIRE, sujet: equipe.sujet, html: equipe.html, texte: equipe.texte,
-      repondre: { email: c.email, ...(c.prenom ? { name: c.prenom } : {}) }, tags: ['devis-equipe'] });
-  }
+  const copie = await mail(env, { a: c.email, nom: c.prenom, sujet: client.sujet, html: client.html, texte: client.texte, tags: ['devis', d.type] })
+    .then(() => true, (e) => { console.error(e); return false; });   // la demande est arrivée : un échec ici n'annule rien
   if (env.LISTE_DEVIS) {
     ctx.waitUntil(brevo(env, '/contacts', { email: c.email, listIds: [Number(env.LISTE_DEVIS)], updateEnabled: true }).catch(() => {}));
   }
-  return { ok: true };
+  return { ok: true, copie };
+}
+
+// Un message de la page « Nous écrire » : à l'équipe, et un accusé de réception au client s'il a laissé son e-mail.
+async function contact(d, env) {
+  if (!env.DESTINATAIRE) throw new Error('DESTINATAIRE manquant dans wrangler.toml');
+  const sujet = Object.hasOwn(SUJETS, d.sujet) ? d.sujet : '';
+  if (!sujet) return { ok: false, message: 'Choisissez le sujet de votre message.' };
+  const candidature = sujet === 'equipe';
+  const texte = String((candidature ? d.presentation : d.message) || '').trim().slice(0, 1500);
+  if (!texte) return { ok: false, message: candidature ? 'Dites-nous quelques mots sur vous.' : 'Écrivez votre message.' };
+  const nom = String(d.nom || '').trim().replace(/\s+/g, ' ');
+  if (!NOM_OK.test(nom)) return { ok: false, message: 'Indiquez votre prénom et votre nom.' };
+  const ville = candidature ? String(d.ville || '').trim().replace(/\s+/g, ' ').slice(0, 80) : '';
+  const { email } = coordonnees({ email: d.email });
+
+  const m = mailEquipeContact({ sujet, texte, nom, ville, email });
+  await mail(env, { a: env.DESTINATAIRE, sujet: m.sujet, html: m.html, texte: m.texte,
+    repondre: email ? { email, name: nom } : null, tags: [candidature ? 'candidature-equipe' : 'contact-equipe'] });
+  if (!email) return { ok: true, copie: false };
+  const a = mailAccuse(candidature);
+  const copie = await mail(env, { a: email, sujet: a.sujet, html: a.html, texte: a.texte, tags: [candidature ? 'candidature' : 'contact'] })
+    .then(() => true, (e) => { console.error(e); return false; });
+  return { ok: true, copie };
 }
 
 // ── Lecture prudente de ce qu'envoie le navigateur ─────────────────────────
@@ -263,20 +292,61 @@ ${bouton(wa(lignesWa), 'Confirmer sur WhatsApp')}${bouton(lien(SIMULATEUR[f.type
   return { sujet, html, texte };
 }
 
+// Comment répondre, selon ce que le visiteur a laissé. Le site ouvre aussi WhatsApp après l'envoi.
+function commentRepondre(email, tel) {
+  return email ? 'Répondez à cet e-mail pour lui écrire directement.'
+    : tel ? 'Pas d’e-mail : rappelez-le, ou répondez-lui sur WhatsApp s’il vous a écrit.'
+    : 'Pas d’e-mail ni de téléphone : le site lui a ouvert WhatsApp avec ce message, vous le recevrez là s’il l’envoie.';
+}
+
+function encadre(titre, texte) {
+  return `<p style="margin:16px 0 6px;"><b>${esc(titre)}</b></p><p style="margin:0;padding:14px 16px;border-radius:12px;background:${LINGE};white-space:pre-wrap;">${esc(texte)}</p>`;
+}
+
 function mailEquipe(f, c, code, detail) {
-  const qui = [c.prenom, c.societe].filter(Boolean).join(', ') || c.email;
-  const sujet = f.demande ? `Nouvelle demande de devis · ${qui}${c.cp ? ` · ${c.cp}` : ''}` : `Nouveau devis simulé · ${f.nom} · ${f.estimation} · ${qui}`;
-  const lignes = [['E-mail', c.email], ['Prénom', c.prenom || '—']].concat(c.societe ? [['Société', c.societe]] : []).concat([['Téléphone', c.tel ? telLisible(c.tel) : '—'], ['Code postal', c.cp || '—']])
+  const qui = [c.prenom, c.societe].filter(Boolean).join(', ') || c.email || (c.tel && telLisible(c.tel)) || 'sans nom';
+  const sujet = f.demande ? `Nouvelle demande de devis · ${qui}${c.cp ? ` · ${c.cp}` : ''}` : `Nouvelle demande de devis · ${f.nom} · ${f.estimation} · ${qui}`;
+  const lignes = [['E-mail', c.email || '—'], ['Prénom', c.prenom || '—']].concat(c.societe ? [['Société', c.societe]] : []).concat([['Téléphone', c.tel ? telLisible(c.tel) : '—'], ['Code postal', c.cp || '—']])
     .concat(code ? [['Code de bienvenue', code]] : [])
     .concat(f.resume)
     .concat(f.demande ? [] : [['Estimation', f.estimation]]);
+  const intro = (f.demande ? 'Nouvelle demande de devis depuis le site.' : `Nouvelle demande de devis après le simulateur (${f.nom}).`)
+    + (c.email ? ' Le client en reçoit une copie par e-mail.' : '');
   const html = cadre(sujet, `
-<p style="margin:0 0 16px;font-weight:bold;">${esc(f.demande ? 'Nouvelle demande de devis depuis le site.' : `Un visiteur a reçu son estimation par e-mail (${f.nom}).`)}</p>
+<p style="margin:0 0 16px;font-weight:bold;">${esc(intro)}</p>
 ${tableau(lignes)}
-${detail ? `<p style="margin:16px 0 6px;"><b>Son message</b></p><p style="margin:0;padding:14px 16px;border-radius:12px;background:${LINGE};white-space:pre-wrap;">${esc(detail)}</p>` : ''}
-<p style="margin:18px 0 0;">Répondez à cet e-mail pour lui écrire directement.</p>
+${detail ? encadre('Son message', detail) : ''}
+<p style="margin:18px 0 0;">${esc(commentRepondre(c.email, c.tel))}</p>
 ${c.tel ? bouton(`tel:${c.tel}`, `Appeler le ${esc(telLisible(c.tel))}`) : ''}`);
-  const texte = `${sujet}\n\n${lignes.map((l) => `${l[0]} : ${l[1]}`).join('\n')}${detail ? `\n\nSon message :\n${detail}` : ''}`;
+  const texte = `${intro}\n\n${lignes.map((l) => `${l[0]} : ${l[1]}`).join('\n')}${detail ? `\n\nSon message :\n${detail}` : ''}\n\n${commentRepondre(c.email, c.tel)}`;
+  return { sujet, html, texte };
+}
+
+function mailEquipeContact({ sujet, texte, nom, ville, email }) {
+  const candidature = sujet === 'equipe';
+  const objet = candidature ? `Nouvelle candidature · ${nom}${ville ? ` · ${ville}` : ''}` : `Nouveau message · ${SUJETS[sujet]} · ${nom}`;
+  const lignes = [['Sujet', SUJETS[sujet]], ['Nom', nom]].concat(ville ? [['Ville', ville]] : []).concat([['E-mail', email || '—']]);
+  const titre = candidature ? 'Sa présentation' : 'Son message';
+  const html = cadre(objet, `
+<p style="margin:0 0 16px;font-weight:bold;">${candidature ? 'Nouvelle candidature depuis le site.' : 'Nouveau message depuis le site.'}</p>
+${tableau(lignes)}
+${encadre(titre, texte)}
+<p style="margin:18px 0 0;">${esc(commentRepondre(email, ''))}</p>`);
+  return { sujet: objet, html, texte: `${objet}\n\n${lignes.map((l) => `${l[0]} : ${l[1]}`).join('\n')}\n\n${titre} :\n${texte}\n\n${commentRepondre(email, '')}` };
+}
+
+// L'accusé de réception ne reprend rien de ce que le visiteur a écrit.
+function mailAccuse(candidature) {
+  const sujet = `${R.nom} : nous avons bien reçu votre ${candidature ? 'candidature' : 'message'}`;
+  const corps = candidature
+    ? 'Merci de vouloir rejoindre l’équipe. Votre candidature est bien arrivée&nbsp;: nous la lisons et nous revenons vers vous.'
+    : 'Votre message est bien arrivé. Nous vous répondons aux heures d’ouverture, par e-mail ou sur WhatsApp.';
+  const html = cadre(sujet, `
+<p style="margin:0 0 14px;">Bonjour,</p>
+<p style="margin:0 0 18px;">${corps}</p>
+<p style="margin:0 0 14px;">Une précision&nbsp;? Répondez simplement à cet e-mail.</p>
+${bouton(wa([`Bonjour ${R.nom},`]), 'Écrire sur WhatsApp')}${bouton(`tel:+${R.tel_intl}`, `Appeler le ${R.tel_affiche}`, false)}`);
+  const texte = `Bonjour,\n\n${corps.replace(/&nbsp;/g, ' ')}\n\nUne précision ? Répondez à cet e-mail ou appelez le ${R.tel_affiche}.\n\n${R.nom}`;
   return { sujet, html, texte };
 }
 

@@ -3,21 +3,28 @@
 Ce petit service reçoit les demandes du site et envoie les e-mails avec Brevo :
 
 - **`/offre`** : la fenêtre « Votre premier ménage offert ». Le visiteur laisse son nom (ou celui de son entreprise), son téléphone et son e-mail ; il reçoit un code `OUI-XXXXXX`, et vous une copie avec ses coordonnées pour le rappeler. Une adresse déjà inscrite reçoit le même code qu’avant.
-- **`/devis`** : les boutons « Recevoir mon devis par e-mail » des simulateurs et « Envoyer par e-mail » de la page devis. Le client reçoit son estimation, vous recevez une copie (répondre à cet e-mail répond au client).
+- **`/devis`** : le bouton « Envoyer ma demande » de la page devis (on y arrive aussi depuis les simulateurs). Vous recevez la demande à chaque fois ; le client en reçoit une copie s'il a laissé son e-mail (répondre à votre e-mail répond au client).
+- **`/contact`** : le bouton « Envoyer mon message » de la page « Nous écrire » (questions, candidatures). Vous recevez le message ; le client reçoit un accusé de réception s'il a laissé son e-mail. L'accusé ne reprend rien de ce qu'il a écrit.
+
+Sur le site, un envoi part d'abord par e-mail, puis WhatsApp s'ouvre dans le même clic avec le message déjà écrit. Si l'e-mail ne part pas, la page le dit et propose WhatsApp.
 
 Les prix sont recalculés ici avec le même fichier que le site (`assets/js/calculs.js`) : personne ne peut s’envoyer un faux prix.
 L’offre (titre, condition, durée de validité) se règle dans `OFFRE` et les prix dans `TARIFS`, en haut de `outils/build.py` ; le build recopie ces réglages dans `reglages.json`. Après un changement de l’un ou de l’autre : `python3 outils/build.py`, puis `npm run deploy` dans ce dossier, sinon les e-mails gardent les anciens réglages.
 
-Tant que `ENVOI_API` est vide dans `outils/build.py`, la fenêtre de l’offre et les boutons e-mail restent **cachés** sur le site en ligne. En local (`localhost` ou double-clic sur un fichier), ils s’affichent en mode démo : rien n’est envoyé.
+Tant que `ENVOI_API` est vide dans `outils/build.py`, la fenêtre de l’offre et les questions « Votre e-mail ? » restent **cachées** sur le site en ligne, et les formulaires ouvrent seulement WhatsApp. En local (`localhost` ou double-clic sur un fichier), tout s’affiche en mode démo : rien n’est envoyé.
 
-## Où on en est (4 décembre 2026)
+⚠️ Remplir `ENVOI_API` fait aussi apparaître la fenêtre « Votre premier ménage offert » à la première visite (réglée dans `OFFRE`, en haut de `outils/build.py`).
 
-- ✅ Le service est en ligne sur le compte Cloudflare de contact@ultravisionagency.com : `https://ouiklean-envoi.winter-bonus-4740.workers.dev`. Il est **inactif** : pas encore de clé Brevo, et le site n’y est pas encore branché.
-- ⏳ Choix faits : un **compte Brevo neuf, propre à We Klean**, et une **adresse d’envoi sur le domaine We Klean**. Ni le domaine ni les adresses n’existent encore.
-- Le jour où le domaine et l’adresse existent :
+## Où on en est (13 décembre 2026)
+
+- ✅ Le service est en ligne sur le compte Cloudflare de l'agence : `https://ouiklean-envoi.winter-bonus-4740.workers.dev`. Il est **inactif** : pas encore de clé Brevo, et le site n’y est pas encore branché. La version en ligne date du 4 décembre : elle n'a pas encore `/contact`, il faut la redéployer.
+- ✅ Le domaine weklean.fr et la boîte contact@weklean.fr existent (Hostinger, 12/12/2026). `EXPEDITEUR` et `DESTINATAIRE` sont déjà réglés dessus.
+- ✅ Formulaires prêts (13/12/2026) : envoi par e-mail puis WhatsApp, testés en local.
+- ⏳ Choix fait : un **compte Brevo neuf, propre à We Klean**. Il n'existe pas encore.
+- Pour tout mettre en service :
   1. Brevo : étapes 1, 2 et 5 ci-dessous (compte, domaine authentifié, clé API).
-  2. `wrangler.toml` : mettre la nouvelle adresse dans `EXPEDITEUR` et `DESTINATAIRE`.
-  3. `outils/build.py` : `ENVOI_API = "https://ouiklean-envoi.winter-bonus-4740.workers.dev"` (et `SITE_URL` si le site passe sur le nouveau domaine), puis `python3 outils/build.py`. Le build recopie l’adresse du site pour le service, qui l’autorise tout seul.
+  2. `wrangler.toml` : rien à changer (contact@weklean.fr).
+  3. `outils/build.py` : `ENVOI_API = "https://ouiklean-envoi.winter-bonus-4740.workers.dev"`, puis `python3 outils/build.py`. Le build recopie l’adresse du site (`SITE_URL`, https://weklean.fr/) pour le service, qui l’autorise tout seul.
   4. Dans ce dossier : `npx wrangler secret put BREVO_API_KEY` (collez la clé), puis `npm run deploy`.
   5. Publier le site, puis faire un essai réel (section 3, point 4).
 

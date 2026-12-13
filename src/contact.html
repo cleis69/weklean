@@ -63,22 +63,34 @@ body: sans-appel
       <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><span class="question__astuce">ou touche Entrée</span></div>
     </div>
 
+    <div class="question" data-etape="email" data-envoi-email data-titre="E-mail">
+      <label class="question__q" for="c-email">Votre e-mail&nbsp;?</label>
+      <p class="question__aide">Pour recevoir une copie de votre message et notre réponse par e-mail. Facultatif.</p>
+      <input class="saisie saisie--moyenne" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" data-regle="email">
+      <p class="question__erreur" role="alert"></p>
+      <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
+    </div>
+
     <fieldset class="question" data-etape="fin" data-fin>
       <legend class="question__q">Tout est prêt&#8239;<b>!</b></legend>
-      <p class="question__aide">Relisez votre message, puis envoyez-le sur WhatsApp&nbsp;: il s’ouvre déjà écrit, il ne reste qu’à appuyer sur Envoyer.</p>
+      <p class="question__aide" data-sans-email>Relisez votre message, puis envoyez-le sur WhatsApp&nbsp;: il s’ouvre déjà écrit, il ne reste qu’à appuyer sur Envoyer.</p>
+      <p class="question__aide" data-envoi-email>Relisez votre message, puis envoyez-le&nbsp;: il nous arrive aussitôt par e-mail. WhatsApp s’ouvre ensuite avec le message déjà écrit, pour en parler directement avec nous.</p>
       <dl class="recap" data-recap></dl>
       <div class="devis__envoi">
-        <button class="btn btn--wa" type="submit">{{icon:wa}} Envoyer sur WhatsApp</button>
+        <button class="btn btn--wa" type="submit">{{icon:wa}} <span data-sans-email>Envoyer sur WhatsApp</span><span data-envoi-email>Envoyer mon message</span></button>
       </div>
+      <p class="devis__retour" role="status" aria-live="polite" data-envoi-email></p>
     </fieldset>
+    <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
   </form>
 
   <aside class="rappel">
     <div>
       <h2>Comment ça marche</h2>
       <ul>
-        <li>{{oui}} Quatre questions au plus</li>
-        <li>{{oui}} Votre message part sur WhatsApp, déjà écrit</li>
+        <li>{{oui}} Cinq questions au plus</li>
+        <li data-sans-email>{{oui}} Votre message part sur WhatsApp, déjà écrit</li>
+        <li data-envoi-email>{{oui}} Votre message nous arrive par e-mail, puis sur WhatsApp</li>
         <li>{{oui}} Nous vous répondons aux heures d’ouverture</li>
       </ul>
     </div>

@@ -107,7 +107,7 @@ body: sans-appel
 
     <div class="question" data-etape="email" data-envoi-email data-titre="E-mail">
       <label class="question__q" for="d-email">Votre e-mail&nbsp;?</label>
-      <p class="question__aide">Pour recevoir le devis par e-mail. Facultatif si vous l’envoyez sur WhatsApp.</p>
+      <p class="question__aide">Pour recevoir une copie de votre demande, puis votre devis, par e-mail. Facultatif.</p>
       <input class="saisie saisie--moyenne" id="d-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" data-regle="email">
       <p class="question__erreur" role="alert"></p>
       <div class="question__suite"><button class="btn btn--plein" type="button" data-suivant>Continuer {{icon:arrow}}</button><button class="question__passer" type="button" data-passer>Passer</button><span class="question__astuce">ou touche Entrée</span></div>
@@ -123,12 +123,12 @@ body: sans-appel
 
     <fieldset class="question" data-etape="fin" data-fin>
       <legend class="question__q">Tout est prêt&#8239;<b>!</b></legend>
-      <p class="question__aide">Vérifiez votre demande, puis envoyez-la. Sur WhatsApp, le message s’ouvre déjà écrit&nbsp;: il ne reste qu’à appuyer sur Envoyer.</p>
+      <p class="question__aide" data-sans-email>Vérifiez votre demande, puis envoyez-la. Sur WhatsApp, le message s’ouvre déjà écrit&nbsp;: il ne reste qu’à appuyer sur Envoyer.</p>
+      <p class="question__aide" data-envoi-email>Vérifiez votre demande, puis envoyez-la&nbsp;: elle nous arrive aussitôt par e-mail. WhatsApp s’ouvre ensuite avec le message déjà écrit, pour en parler directement avec nous.</p>
       <dl class="recap" data-recap></dl>
       <p class="devis__code" data-code-offre hidden>Code de bienvenue <b></b> joint à votre demande.</p>
       <div class="devis__envoi">
-        <button class="btn btn--wa" type="submit">{{icon:wa}} Envoyer sur WhatsApp</button>
-        <button class="btn btn--plein" type="button" data-envoyer data-envoi-email>{{icon:mail}} Envoyer par e-mail</button>
+        <button class="btn btn--wa" type="submit">{{icon:wa}} <span data-sans-email>Envoyer sur WhatsApp</span><span data-envoi-email>Envoyer ma demande</span></button>
       </div>
       <p class="devis__retour" role="status" aria-live="polite" data-envoi-email></p>
     </fieldset>
