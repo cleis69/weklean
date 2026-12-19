@@ -73,6 +73,7 @@ Le calcul des simulateurs est dans `assets/js/calculs.js`, partagé par le site 
   - Réassort des consommables : 6 €. Compte rendu photo et dégâts signalés : offerts (avant : 5 € en option).
   - Même prix tous les jours : plus de supplément urgence, dimanche ou jour férié depuis le 19/12/2026 (avant : +20 %).
   - Remises de volume : −5 % dès 20 ménages par mois, −10 % dès 50, −15 % dès 100.
+- **Horaires** (`HORAIRES` dans `outils/build.py`, et `openingHoursSpecification` dans `src/index.html`) : 7 jours sur 7, de 8 h à 20 h, sur rendez-vous, depuis le 19/12/2026 (avant : lundi-vendredi 9 h-18 h, samedi 9 h-12 h).
 - **Bureaux et commerces, 32 € HT de l’heure** (avant : 28 €). Même prix à toute heure, week-end et jours fériés compris, depuis le 19/12/2026 (avant : +25 %).
   - Durée : 1 h minimum, 2 h s’il n’y a qu’un passage par semaine (1 h 30 avant le 19/12/2026) ; 15 minutes ajoutées à chaque passage.
   - Vitres intérieures 0,15 € le m², 45 € au moins. Consommables 1,50 € par sanitaire et par passage.

@@ -31,7 +31,7 @@ NOM = "We Klean"   # choisi le 06/12/2026 (avant : Queen Klean, Oui Klean)
 TEL_AFFICHE = "07 65 75 62 00"      # tel qu'on le lit sur le site
 TEL_INTERNATIONAL = "33765756200"   # le même, sans « + » ni espaces (WhatsApp et appel)
 EMAIL = "contact@weklean.fr"        # depuis le 09/12/2026 (avant : contact@ms-vdk.fr). ⚠️ weklean.fr pas encore enregistré ce jour-là
-HORAIRES = "Du lundi au vendredi, 9\u00a0h\u00a0–\u00a018\u00a0h<br>Le samedi, 9\u00a0h\u00a0–\u00a012\u00a0h"
+HORAIRES = "7\u00a0jours sur\u00a07, de\u00a08\u00a0h à\u00a020\u00a0h<br>Sur rendez-vous"   # grille tarifaire finale, 19/12/2026
 FACEBOOK = "https://www.facebook.com/profile.php?id=61579621933304"
 INSTAGRAM = "https://www.instagram.com/madame.vdk"
 
