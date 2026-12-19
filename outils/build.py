@@ -36,8 +36,7 @@ FACEBOOK = "https://www.facebook.com/profile.php?id=61579621933304"
 INSTAGRAM = "https://www.instagram.com/madame.vdk"
 
 # ⚠️ TARIFS : la base des simulateurs et des prix « à partir de » de l'accueil.
-# Repris le 9 décembre 2026 de la grille tarifaire We Klean de décembre 2026, qui fait référence
-# (la même que les plaquettes et les flyers). Un prix qui change sur la grille change ici.
+# Repris de la grille tarifaire We Klean de décembre 2026, version finale (19/12/2026), qui fait référence. Un prix qui change sur la grille change ici.
 TARIFS = {
     # Conciergeries et propriétaires : prix par ménage entre deux voyageurs, en € HT, hors linge.
     # Les conciergeries, qui commandent beaucoup de ménages, descendent avec les remises de volume.
@@ -45,7 +44,7 @@ TARIFS = {
         "menage": {"studio": 45, "t2": 50, "t3": 70, "t4": 110},  # ménage complet, lits faits
         "linge": {"double": 15, "simple": 10},  # par set (draps + serviettes), fourni et lavé
         "reassort": 6,     # réassort des consommables, par ménage
-        "urgence": 20,     # urgence (moins de 3 h), dimanche ou jour férié : + X % sur le ménage
+        "urgence": 0,      # même prix tous les jours. Un supplément en % demanderait aussi sa puce dans src/locations.html
         "remises": [[20, 5], [50, 10], [100, 15]],  # à partir de N ménages par mois : − X %
         "tva": 20,         # taux de TVA, pour afficher aussi le prix TTC (0 : ligne retirée)
         # Le compte rendu photo et le signalement des dégâts sont offerts : une ligne « offert » dans le détail.
@@ -53,12 +52,12 @@ TARIFS = {
     # Bureaux et commerces : prix à l'heure, en € HT.
     "bureaux": {
         "taux": 32,          # tarif horaire. Aussi le « à partir de » de l'accueil.
-        "weekend": 25,       # week-end et jours fériés : + X % (tôt le matin ou le soir : même prix)
+        "weekend": 0,        # week-end et jours fériés : + X % (0 : même prix à toute heure, week-end compris)
         "cadence": {"bureaux": 220, "commerce": 180, "sante": 140},  # m² entretenus en une heure
         "sanitaire": .15,    # heure ajoutée par bloc sanitaire, à chaque passage
         "fixe": .25,         # heure ajoutée à chaque passage : arrivée, chariot, poubelles, fermeture
         "minimum": 1,        # durée minimum d'un passage, en heures
-        "minimum_hebdo": 1.5,  # durée minimum quand il n'y a qu'un passage par semaine
+        "minimum_hebdo": 2,  # durée minimum quand il n'y a qu'un passage par semaine
         "vitres": .15,       # vitres intérieures une fois par mois : € HT par m² de locaux
         "vitres_min": 45,
         "consommables": 1.5, # papier, savon, sacs : € HT par sanitaire et par passage
@@ -345,7 +344,7 @@ def _clients():
     avis = "".join(f'<figure class="avis"><blockquote>{h.escape(a["texte"])}</blockquote>'
                    f'<figcaption>{h.escape(a["prenom"])} · {h.escape(a["cas"])}</figcaption></figure>' for a in AVIS)
     intro = "Les conciergeries qui nous confient le ménage de leurs logements entre deux voyageurs." if CLIENTS else ""
-    return ('<section class="bloc bloc--accueil bloc--lin clients" aria-labelledby="clients-t"><div class="wrap">'
+    return ('<section class="bloc bloc--accueil clients" aria-labelledby="clients-t"><div class="wrap">'
             f'<div class="bloc__tete"><h2 id="clients-t">Ils nous confient leur ménage</h2><div class="apparait"><p>{intro}</p>{note}</div></div>'
             + (f'<ul class="clients__noms apparait">{noms}</ul>' if CLIENTS else "")
             + (f'<div class="clients__avis apparait">{avis}</div>' if AVIS else "")

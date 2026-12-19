@@ -24,7 +24,7 @@
         "simple": 10
       },
       "reassort": 6,
-      "urgence": 20,
+      "urgence": 0,
       "remises": [
         [
           20,
@@ -43,7 +43,7 @@
     },
     "bureaux": {
       "taux": 32,
-      "weekend": 25,
+      "weekend": 0,
       "cadence": {
         "bureaux": 220,
         "commerce": 180,
@@ -52,7 +52,7 @@
       "sanitaire": 0.15,
       "fixe": 0.25,
       "minimum": 1,
-      "minimum_hebdo": 1.5,
+      "minimum_hebdo": 2,
       "vitres": 0.15,
       "vitres_min": 45,
       "consommables": 1.5

@@ -90,7 +90,7 @@
     conciergerie: function (T, v, lib) {
       var t = T.conciergerie, menage = t.menage[v.taille], prix = menage;
       var lignes = [['Ménage complet, lits faits', menage]];
-      // Urgence (moins de 3 h), dimanche ou jour férié : le ménage est majoré, pas le linge ni le réassort.
+      // Supplément urgence, dimanche ou jour férié : seulement si t.urgence n'est pas 0 (même prix tous les jours depuis le 19/12/2026).
       if (v.option.indexOf('urgence') > -1 && t.urgence) { var ur = menage * t.urgence / 100; prix += ur; lignes.push(['Urgence, dimanche ou jour férié, +' + t.urgence + ' %', ur]); }
       // Le linge se compte par set (draps et serviettes) : un prix pour un lit double, un autre pour un lit simple.
       var sets = [], linge = 0;
@@ -132,7 +132,7 @@
       var passages = v.passages * SEMAINES, entretien = heures * t.taux * passages;
       var lignes = [['Entretien mensuel (' + duree(heures) + ' par passage)', entretien], ['Passages par mois', '≈ ' + Math.round(passages)]];
       var mois = entretien;
-      // Le week-end et les jours fériés sont majorés ; tôt le matin, en journée ou le soir, même prix.
+      // Même prix à toute heure, week-end compris : une majoration seulement si t.weekend n'est pas 0.
       if (v.creneau === 'weekend' && t.weekend) { var we = entretien * t.weekend / 100; mois += we; lignes.push(['Week-end et jours fériés, +' + t.weekend + ' %', we]); }
       if (v.option.indexOf('vitres') > -1) { var vi = Math.max(t.vitres_min, v.surface * t.vitres); mois += vi; lignes.push(['Vitres intérieures, une fois par mois', vi]); }
       if (v.option.indexOf('consommables') > -1 && v.sanitaires) { var co = v.sanitaires * t.consommables * passages; mois += co; lignes.push(['Papier, savon et sacs', co]); }

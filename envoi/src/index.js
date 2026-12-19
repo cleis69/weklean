@@ -196,11 +196,11 @@ function nouveauCode() {
 
 // ── Les e-mails ────────────────────────────────────────────────────────────
 // Même allure que la lettre « bons plans » (kit-marketing/emails) : les couleurs et les polices du site,
-// l'en-tête blanc au logo, le bloc prune « Ménage terminé », la fin rose poudré au « oui ».
+// l'en-tête blanc au logo, le bloc encre « Ménage terminé », la fin rose poudré au « oui ».
 // Gmail et Outlook remplacent les polices par Arial : la mise en page tient quand même.
 
-const FOND = '#F7F2EE', BLANC = '#FFFFFF', ENCRE = '#2B1B22', GRIS = '#655B5E', ROSE = '#A84B67', POUDRE = '#EFDCD8', VOILE = '#F3E6E3', TRAIT = '#E6DAD6';
-const PRUNE_TRAIT = '#4A3640', PRUNE_CLAIR = '#3A2730';   // sur le bloc prune
+const FOND = '#FAF7F5', BLANC = '#FFFFFF', ENCRE = '#14171A', GRIS = '#5A6068', ROSE = '#A84B67', POUDRE = '#EFDCD8', VOILE = '#F3E6E3', TRAIT = '#E1E1E1';
+const ENCRE_TRAIT = '#34393E', ENCRE_CLAIR = '#24282C';   // sur le bloc encre
 const TITRE = "'Bricolage Grotesque',Arial,Helvetica,sans-serif", TEXTE = 'Figtree,Arial,Helvetica,sans-serif';
 
 const telLisible = (t) => (/^0\d{9}$/.test(t) ? t.replace(/(\d{2})(?=\d)/g, '$1 ') : t);
@@ -279,15 +279,15 @@ ${lienDevis ? lienFleche(lienDevis, 'Utiliser mon code') : ''}
 </td></tr></table>`;
 }
 
-// Le prix du simulateur, sur le bloc prune.
+// Le prix du simulateur, sur le bloc encre.
 function cartePrix(f) {
-  const ligne = (a, b, i) => `<tr><td style="padding:10px 0;border-top:1px solid ${PRUNE_TRAIT};font:14.5px/1.4 ${TEXTE};color:${VOILE};">${esc(a)}</td><td align="right" style="padding:10px 0 10px 12px;border-top:1px solid ${PRUNE_TRAIT};font:700 14.5px/1.4 ${TEXTE};color:${BLANC};white-space:nowrap;">${valeur(b)}</td></tr>`;
+  const ligne = (a, b, i) => `<tr><td style="padding:10px 0;border-top:1px solid ${ENCRE_TRAIT};font:14.5px/1.4 ${TEXTE};color:${VOILE};">${esc(a)}</td><td align="right" style="padding:10px 0 10px 12px;border-top:1px solid ${ENCRE_TRAIT};font:700 14.5px/1.4 ${TEXTE};color:${BLANC};white-space:nowrap;">${valeur(b)}</td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${ENCRE};border-radius:22px;"><tr><td style="padding:26px 26px 22px;">
 ${surtitre(esc(f.nom), POUDRE)}
 <div style="margin:2px 0 4px;font:800 54px/1 ${TITRE};letter-spacing:-2px;color:${BLANC};">${euros(f.prix)}&nbsp;€</div>
 <div style="margin:0 0 18px;font:15px/1.4 ${TEXTE};color:${VOILE};">${esc(f.unite)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${f.lignes.map((l, i) => ligne(l[0], l[1], i)).join('')}</table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;background:${PRUNE_CLAIR};border-radius:14px;"><tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;background:${ENCRE_CLAIR};border-radius:14px;"><tr>
 <td style="padding:14px 16px;font:700 15px/1.3 ${TEXTE};color:${BLANC};">${esc(f.bas[0])}</td>
 <td align="right" style="padding:14px 16px;font:800 17px/1.3 ${TITRE};color:${POUDRE};white-space:nowrap;">${esc(f.bas[1])}</td>
 </tr></table>
@@ -315,7 +315,7 @@ function blocRapport() {
 function blocFin(titre, texte, boutons) {
   return { fond: POUDRE, html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td class="col" valign="middle">${h2(titre)}${p(texte)}${boutons}</td>
-<td class="col fin-oui" width="170" align="right" valign="middle" style="padding:0 0 0 14px;"><img src="${img('oui.png')}" width="160" alt="Oui." style="display:inline-block;width:160px;height:auto;border:0;"></td>
+<td class="col fin-oui" width="170" align="right" valign="middle" style="padding:0 0 0 14px;"><img src="${img('oui.png?v=2')}" width="160" alt="Oui." style="display:inline-block;width:160px;height:auto;border:0;"></td>
 </tr></table>` };
 }
 
@@ -503,10 +503,10 @@ ${p(`Bien cordialement,<br><b>L’équipe ${esc(R.nom)}</b>`)}` },
 }
 
 // ── Pour l'équipe ──
-// Une fiche de suivi : le bandeau prune (qui, quand, les boutons pour répondre), les coordonnées cliquables,
+// Une fiche de suivi : le bandeau encre (qui, quand, les boutons pour répondre), les coordonnées cliquables,
 // la demande et le message, puis « À faire ».
 
-const PRUNE_BORD = '#8A7480', POUDRE_TRAIT = '#DFC4BF';
+const ENCRE_BORD = '#7D848C', POUDRE_TRAIT = '#DFC4BF';
 const lienTel = (t) => ({ html: `<a href="tel:${esc(t)}" style="color:${ENCRE};text-decoration:underline;white-space:nowrap;">${esc(telLisible(t))}</a>` });
 const lienMail = (e) => ({ html: `<a href="mailto:${esc(e)}" style="color:${ENCRE};text-decoration:underline;">${esc(e)}</a>` });
 
@@ -517,22 +517,22 @@ function commentRepondre(email, tel) {
     : 'Pas d’e-mail ni de téléphone : le site lui a ouvert WhatsApp avec ce message, vous le recevrez là s’il l’envoie.';
 }
 
-function boutonPrune(href, texte, plein) {
+function boutonEncre(href, texte, plein) {
   const fond = plein ? `background:${BLANC};` : '';
-  const lien = plein ? `color:${ENCRE};` : `color:${BLANC};border:1.5px solid ${PRUNE_BORD};`;
+  const lien = plein ? `color:${ENCRE};` : `color:${BLANC};border:1.5px solid ${ENCRE_BORD};`;
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="display:inline-table;margin:0 8px 10px 0;"><tr><td style="border-radius:999px;${fond}"><a href="${esc(href)}" style="display:inline-block;padding:14px 22px;border-radius:999px;${lien}font:700 14.5px/1 ${TEXTE};text-decoration:none;">${texte}&nbsp;&rarr;</a></td></tr></table>`;
 }
 // Le premier bouton est plein : répondre par e-mail, ou appeler d'abord (appel: true, ou sans e-mail).
 function actions({ email, tel, objet, appel = false }) {
-  const appeler = tel && boutonPrune(`tel:${tel}`, `Appeler le ${esc(telLisible(tel))}`, appel || !email);
-  const ecrire = email && boutonPrune(`mailto:${email}?subject=${encodeURIComponent(objet)}`, 'Répondre par e-mail', !appel);
-  return (appel ? [appeler, ecrire] : [ecrire, appeler]).concat([tel && boutonPrune(`https://wa.me/${telIntl(tel)}`, 'WhatsApp')]).filter(Boolean).join('');
+  const appeler = tel && boutonEncre(`tel:${tel}`, `Appeler le ${esc(telLisible(tel))}`, appel || !email);
+  const ecrire = email && boutonEncre(`mailto:${email}?subject=${encodeURIComponent(objet)}`, 'Répondre par e-mail', !appel);
+  return (appel ? [appeler, ecrire] : [ecrire, appeler]).concat([tel && boutonEncre(`https://wa.me/${telIntl(tel)}`, 'WhatsApp')]).filter(Boolean).join('');
 }
 
 // Le haut de la fiche : l'initiale, le nom, les repères (code postal, date, code), le prix s'il y en a un, les boutons.
 function bandeau({ type, qui, sous, puces, prix = '', boutons }) {
   const initiale = esc(((qui.match(/[A-Za-zÀ-ÖØ-öø-ÿ0-9]/) || ['?'])[0]).toUpperCase());
-  const pastilles = puces.filter(Boolean).map((t) => `<span style="display:inline-block;margin:0 6px 8px 0;padding:8px 12px;border-radius:999px;background:${PRUNE_CLAIR};font:600 12.5px/1 ${TEXTE};color:${VOILE};">${esc(t)}</span>`).join('');
+  const pastilles = puces.filter(Boolean).map((t) => `<span style="display:inline-block;margin:0 6px 8px 0;padding:8px 12px;border-radius:999px;background:${ENCRE_CLAIR};font:600 12.5px/1 ${TEXTE};color:${VOILE};">${esc(t)}</span>`).join('');
   return { fond: ENCRE, haut: 32, bas: 26, html: `${surtitre(esc(type), POUDRE)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 18px;"><tr>
 <td width="66" valign="middle"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="52" height="52" align="center" valign="middle" style="width:52px;height:52px;border-radius:999px;background:${ROSE};font:800 23px/52px ${TITRE};color:${BLANC};">${initiale}</td></tr></table></td>
@@ -543,7 +543,7 @@ function bandeau({ type, qui, sous, puces, prix = '', boutons }) {
 }
 
 // Le prix du simulateur, dans le bandeau.
-const prixBandeau = (f) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;background:${PRUNE_CLAIR};border-radius:18px;"><tr><td style="padding:18px 20px;">
+const prixBandeau = (f) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;background:${ENCRE_CLAIR};border-radius:18px;"><tr><td style="padding:18px 20px;">
 <div style="font:700 11.5px/1.3 ${TEXTE};letter-spacing:1.8px;text-transform:uppercase;color:${POUDRE};">Estimation du simulateur</div>
 <div style="padding-top:8px;font:800 36px/1 ${TITRE};letter-spacing:-1.2px;color:${BLANC};">${euros(f.prix)}&nbsp;€ <span style="font:600 15px/1 ${TEXTE};letter-spacing:0;color:${VOILE};">${esc(f.unite)}</span></div>
 <div style="padding-top:8px;font:15px/1.4 ${TEXTE};color:${VOILE};">${esc(f.bas[0])}&nbsp;: <b style="color:${BLANC};white-space:nowrap;">${esc(f.bas[1])}</b></div>
